@@ -608,3 +608,12 @@ Two facts fall out of the build, both new to the docs:
   the NGX channel), **1 MISMATCH** (`EnableCE`/Uninstall-NVIDIAStereo pairing retracted —
   slots 824 vs 56, cross-function), 48 unresolved, 243 x86/x64 not covered (ARM64-only
   checker). Proximity error rate empirically 1/45. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 44 additions (this pass):** new `docs/50-handle-exact-complete.md` — handle-exact
+  checker extended to all arches (backward-window parsing; per-arch slot extraction):
+  **143 MATCH / 1 MISMATCH / 192 unresolved** of 336 sites (ARM64 44/0/49, x64 99/1/114,
+  x86 0/0/29). x86's 0% is structural: open and query live in different functions
+  (wrapper/caller split, walked in nvcuda32 TdrLevel) so within-function slot proof is
+  impossible — agent 2's proximity pairing crossed the boundary. Mismatch: nvsvc64
+  DriverDate (slots 0x40 vs 0x38, retracted). Doc 49's EnableCE mismatch now unresolved
+  under wider backscan (retraction wording stands). Proximity error rate 1/144.
+  Doc 06 §6: 32 ✅ / 0 ⚠️.

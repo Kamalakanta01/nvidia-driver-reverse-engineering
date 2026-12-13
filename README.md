@@ -10,7 +10,7 @@ tokens) is committed.
 
 | | |
 |---|---|
-| Documents | 49 markdown reports, 3 data tables, 2 TSV inventories |
+| Documents | 50 markdown reports, 3 data tables, 2 TSV inventories |
 | Audit matrix | 32 verified coverage rows, 0 unverified (`docs/06-audit-report.md` §6) |
 | Corrections | 7 retractions recorded, each with its reason (§8) |
 | Artefacts | Windows ARM64 621.47 (2 installers), Linux 620.85.02 `.run`, live 595.112.07 system |
@@ -112,6 +112,7 @@ superseded, a new document says what it replaces and why (§8).
 | `47-nvomega-knob-grammar-and-registry.md` | `NVOMEGA_KNOBS` grammar/types recovered from gpucomp's help blob; 527-entry descriptor format decoded; valid names proven hash-bound (MD5 rejected) |
 | `48-encoder-registry-key-traced.md` | encoder registry key traced in `nvwgf2umax`: `RegOpenKeyExW(HKLM, <adapter path>, 0x20019)` — one open serves all ~15 encoder values (closes doc 46 §2.1) |
 | `49-handle-exact-registry-verification.md` | `nvd3dumax` twin open proven identical; handle-exact slot verification of the 336 inferred registry pairs (44 MATCH, 1 retracted false pair) |
+| `50-handle-exact-complete.md` | handle-exact checker completed for all architectures: 143 slot-proven / 1 mismatch / 192 unresolved; x86 pairs proven cross-function (wrapper/caller split) |
 
 ### CUDA, UMD and exports
 
@@ -354,8 +355,8 @@ A PR is ready when all of these are answerable "yes":
 
 These are genuine gaps, good first contributions:
 
-- **Handle-exact pass over x86/x64 registry sites** (243 of 336 remain proximity-based;
-  doc 49) and the 48 unresolved ARM64 slots (slot set beyond window / via register copy).
+- **Interprocedural handle tracking** for the 192 unresolved registry sites (wrapper/caller
+  splits, doc 50 §3) — needs call-graph dataflow, beyond linear windows.
 - **`NVOMEGA_KNOBS` value syntax and knobs-file path** (doc 39 §6) — needs controlled experiments on
   a throwaway install.
 - **Windows miniport/NDIS internals** and **`nvpcf.sys` body** (doc 06 §6 rows ④/⑤).

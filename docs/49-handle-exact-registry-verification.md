@@ -87,3 +87,11 @@ exists to catch; 1 false pair in 93 resolved ARM64 sites bounds the proximity er
 - Nothing was written to any registry (read-only).
 
 Doc 06 §6: 32 ✅ / 0 ⚠️.
+
+## ADDENDUM (2026-12-13, doc 50) — §4 limits closed
+
+The x86/x64 checker is completed in doc 50: 143 slot-proven total (44 ARM64 + 99 x64), 1
+mismatch (nvsvc64 DriverDate, retracted), 192 unresolved. x86 pairs are cross-function by
+construction (open in wrapper, query in caller — walked example in doc 50 §2). §2's EnableCE
+mismatch does not reproduce under the wider backscan and lands in unresolved; its retraction
+wording stands. §4's "243 not covered" is closed.

@@ -732,3 +732,10 @@ Two facts fall out of the build, both new to the docs:
   nvsvc64 17 MATCH scrips the doc-52 r11 class). Four x64 methods now agree on every
   resolved pair (2 standing mismatches total). Combined proven **≥193/336**, x86 25 proven,
   ARM64 69. Registry verification closes at method-limit level. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 61 additions (this pass):** new `docs/68-per-site-union-computed.md` — per-site union
+  finally computed for x64: offset tracker rerun with persisted verdicts (99/1/114, reproduces
+  doc 51) + shape-aware over the 114 unresolved (**2 new MATCH**, nvdisps+nvgames, per-site
+  dump patch missed — binary-level only) = **x64 proven 101 exactly** (union of two methods).
+  Combined **≥195/336 (58%)**, standing mismatches 2, unresolved ~139 (memory-resident/EС-stub/
+  unanchorable classes). Token/anchored unions remain uncomputed (verdicts unpersisted).
+  Doc 06 §6: 32 ✅ / 0 ⚠️.

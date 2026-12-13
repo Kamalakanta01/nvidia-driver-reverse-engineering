@@ -626,3 +626,9 @@ Two facts fall out of the build, both new to the docs:
   4 proven (same-function), 3 false pairings, 22 tainted-path unresolved. Callee-saved
   preservation changed no totals (unresolved x64/ARM64 are not register-copy cases).
   Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 46 additions (this pass):** new `docs/52-r11-frame-handle-proof.md` — the dominant
+  unresolved-x64 pattern identified: `mov r11,rsp` frame switch with `[r11±imm]` phkResult
+  addressing. One site hand-proven MATCH with full arithmetic (`nvsvc64` InstallLocation:
+  phk at r11−0x18 == query `[rsp+0x30]` after push/sub delta). Entry-anchored rsp-delta
+  automation attempted and **failed honestly** (0 MATCH — windows unanchored); totals stand
+  at 148 proven / 5 mismatch / 183 unresolved. Doc 06 §6: 32 ✅ / 0 ⚠️.

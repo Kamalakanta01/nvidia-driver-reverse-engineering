@@ -638,3 +638,10 @@ Two facts fall out of the build, both new to the docs:
   builder scatter-overwrite vs accumulator `+=` via `i%count` (`0x29cb80`); reader40 skips
   B==0, reader32 doesn't. **Doc 43 §3 corrected**: vt1 has 22 entries, [16]–[21] == descriptor
   [0]–[5] (shared tail, main-agent dump-verified). Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 48 additions (this pass):** new `docs/54-external-performance-reports.md` — external
+  evidence sweep (graded): the 1 GB GL shader-cache pruning loop is independently reproduced
+  (NVIDIA forum 336196, inotifywait-captured deletions, internal bug 4932793, still reproducing
+  on 610.43.03 in Jul 2026) and fixed by the system-wide 10 GiB + skip-cleanup pair doc 03
+  already recommends (per-launch does not persist — uniformity requirement corroborated);
+  TU117 undervolt/clock-lock reports converge on +4–5 fps class, no large gains, power-limit
+  increases moot at 50 W default=max. Doc 06 §6: 32 ✅ / 0 ⚠️.

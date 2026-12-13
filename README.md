@@ -10,7 +10,7 @@ tokens) is committed.
 
 | | |
 |---|---|
-| Documents | 53 markdown reports, 3 data tables, 2 TSV inventories |
+| Documents | 54 markdown reports, 3 data tables, 2 TSV inventories |
 | Audit matrix | 32 verified coverage rows, 0 unverified (`docs/06-audit-report.md` §6) |
 | Corrections | 7 retractions recorded, each with its reason (§8) |
 | Artefacts | Windows ARM64 621.47 (2 installers), Linux 620.85.02 `.run`, live 595.112.07 system |
@@ -116,6 +116,7 @@ superseded, a new document says what it replaces and why (§8).
 | `51-interprocedural-handle-tracking.md` | BFS esp-simulation closes the x86 question: pairs are single functions (doc 50 §2 retracted); final 147 slot-proven / 5 mismatches / 184 unresolved |
 | `52-r11-frame-handle-proof.md` | the r11-frame x64 pattern proven by hand (`mov r11,rsp` frame switch, slot match arithmetic); rsp-delta automation needs entry anchoring — recorded honestly |
 | `53-profaggr-record-fields.md` | `PROFAGGR` record layouts determined (32 B: A/B/hits/id; 40 B: +C; float-ratio readers), and doc 43's vtable claim corrected (descriptor is the vtables' shared tail) |
+| `54-external-performance-reports.md` | what others achieved: the 1 GB shader-cache pruning bug independently reproduced (NVIDIA bug 4932793, still open 2026) and TU117 undervolt reports (+4–5 fps class) — graded external evidence |
 
 ### CUDA, UMD and exports
 

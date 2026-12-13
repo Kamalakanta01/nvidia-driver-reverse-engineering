@@ -73,3 +73,11 @@ proximity method's measured error rate on resolvable sites is now **1/144**.
 - Nothing written to any registry (read-only).
 
 Doc 06 §6: 32 ✅ / 0 ⚠️.
+
+## CORRECTION (2026-12-13, doc 51) — §2's x86 conclusion was wrong
+
+§2 claimed the `nvcuda32` `TdrLevel` open/query pair spans a function boundary. Full
+disassembly (doc 51 §1) shows one function: the `ret` is on the error path only, success
+`je`s forward into the query block. Esp-normalized: phk at entry−8 == hKey at entry−8.
+"Cross-function by construction" is retracted for this pair; §3's x86 bucket shrinks to
+"4 proven / 3 false pairings / 22 deeper". Final totals in doc 51 §3.

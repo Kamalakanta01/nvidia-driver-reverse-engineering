@@ -617,3 +617,12 @@ Two facts fall out of the build, both new to the docs:
   DriverDate (slots 0x40 vs 0x38, retracted). Doc 49's EnableCE mismatch now unresolved
   under wider backscan (retraction wording stands). Proximity error rate 1/144.
   Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 45 additions (this pass):** new `docs/51-interprocedural-handle-tracking.md` — BFS
+  esp-simulation (stdcall-cleanup aware) + callee-saved preservation over the 336 registry
+  pairs. **Final: 147 MATCH (44 ARM64 + 99 x64 + 4 x86) / 5 MISMATCH / 184 unresolved.**
+  **Doc 50 §2 retracted**: the nvcuda32 TdrLevel open/query are ONE function (error-path ret
+  only; success je-forwards) — esp-normalized slots both entry−8, slot-proven. EnableCE
+  pairing rejected by all three tracker variants (doc 49 retraction confirmed). x86 now
+  4 proven (same-function), 3 false pairings, 22 tainted-path unresolved. Callee-saved
+  preservation changed no totals (unresolved x64/ARM64 are not register-copy cases).
+  Doc 06 §6: 32 ✅ / 0 ⚠️.

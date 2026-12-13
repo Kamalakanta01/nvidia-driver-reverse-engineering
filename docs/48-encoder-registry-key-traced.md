@@ -90,3 +90,10 @@ in either function names it.
 - No registry value was written or read live (read-only remit).
 
 Correction appended to doc 46 §2.1 via doc 06 round entry. Doc 06 §6: 32 ✅ / 0 ⚠️.
+
+## ADDENDUM (2026-12-13, doc 49) — §5 twin presumption proven
+
+`nvd3dumax.dll`'s encoder open is walked in doc 49 §1: byte-identical mechanism
+(`RegOpenKeyExW` slot `0x181ca20b0`, HKLM literal `0xffffffff80000002` @`0x181a6c208`,
+`samDesired 0x20019`, `phkResult=[sp+0x38]`, same guards). §5's "(Medium)" for the twins is
+upgraded to High for `nvd3dumax`; EC twins remain by agent-2 set-identity.

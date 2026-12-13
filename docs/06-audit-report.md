@@ -600,3 +600,11 @@ Two facts fall out of the build, both new to the docs:
   pool `0xffffffff80000002` @0x1810247c8; subkey = caller-supplied adapter path (single caller
   `0x181021c7c`, struct field +0xb760, `\REGISTRY\MACHINE\` 18-WCHAR prefix stripped at
   `0x1810229f4`); one open serves all ~15 encoder values. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 43 additions (this pass):** new `docs/49-handle-exact-registry-verification.md` —
+  (1) `nvd3dumax` encoder open walked: byte-identical to `nvwgf2umax` (slot 0x181ca20b0, HKLM
+  literal @0x181a6c208, 0x20019, [sp+0x38], same guards) — doc 48 §5 Medium→High.
+  (2) Handle-exact checker over agent 2's 336 proximity-paired sites (45 binaries): ARM64
+  subset 93 sites → **44 MATCH** (phkResult slot == hKey slot, incl. `TdrLevel` in nvcudaa64 and
+  the NGX channel), **1 MISMATCH** (`EnableCE`/Uninstall-NVIDIAStereo pairing retracted —
+  slots 824 vs 56, cross-function), 48 unresolved, 243 x86/x64 not covered (ARM64-only
+  checker). Proximity error rate empirically 1/45. Doc 06 §6: 32 ✅ / 0 ⚠️.

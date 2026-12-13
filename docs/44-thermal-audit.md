@@ -269,6 +269,28 @@ powerprofilesctl set power-saver                 # battery/idle only (slow ramp)
 GUI alternative (same writes, threshold slider, restores AUTO on close):
 `python3 ~/omen-fan-control/omen_fan_gui.py` — do not run both at once.
 
+**Automatic gaming mode (in-daemon):** `fan-policy.py` detects sustained
+dGPU load (≥20 W for 10 s, or ≥10 W with a Proton/Wine/Gamescope process) →
+`GAME-ON`: boost/cap toggle via `/usr/local/bin/powercap-toggle` (sudoers
+NOPASSWD, installed by `~/powercap-wrapper-install.sh`) **first**, then
+`powerprofilesctl set performance`, fans forced MAX while active. Exit
+(<15 W, no game process, 20 s) → balanced + cap restored + temp-driven fans.
+Ordering matters, measured: PPD's performance activation writes per-policy
+`boost=1` and **fails** (`policy11/boost: Invalid argument`) while boost=0 —
+it only succeeded at boot when boost was already on; hence wrapper-on before
+profile-set, and every profile call now logs its rc. Live-tested with a
+synthetic GPU load (glxgears offload, ~26 W): GAME-ON after ~10 s sustained,
+fans MAX at 67 °C, GAME-OFF + fan AUTO ~20 s after load stopped. **Full-chain
+proof (wrapper installed):** during load — `powercap-toggle on rc=0`,
+`powerprofilesctl set performance rc=0`, readbacks `boost=1`,
+profile=`performance`, fans MAX, CPU 68–80 °C / GPU ≤51 °C; after load —
+balanced + toggle-off rc=0, `boost=0`, `scaling_max_freq=2800000` restored,
+fans AUTO, daemon alive throughout. (An early full-chain attempt caught a
+variable-shadowing crash in the daemon — `r` reused for the toggle result —
+whose fail-safe correctly restored everything within 1 s; fixed, hardened
+fan-write path, rerun clean.) Do not run GameMode simultaneously (two profile
+writers).
+
 **Sustained-power tier (tested 2026-12-13 via desktop-terminal sudo):** boost off +
 frequency cap, 12-thread 120 s burns, fan policy live. At **2.8 GHz cap**
 (readback quantizes per-policy, burn avg 2769 MHz): fell from hot start to a

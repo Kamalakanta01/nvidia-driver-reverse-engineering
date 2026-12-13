@@ -530,3 +530,12 @@ Two facts fall out of the build, both new to the docs:
   `push imm32` byte-pattern gave 14/100 false literals on i386; boundary-windowed parsing fixed it.
   Doc 06 §6: 32 ✅ / 0 ⚠️; the "knob family" layer is now closed with only runtime-supplied-name
   sites remaining (by construction).
+- **Round 36 additions (this pass):** new `docs/42-profaggr-body-walked.md` — closes doc 38 §5's
+  `PROFAGGR` limit, with a correction. The 128-bit build-id dwords locate the block at RVA
+  `0xfb6dd` (`cmp ecx,0x41474752 / cmp eax,0x50524f46`, direct `[eax]/+4/+8/+0xc` compares →
+  `push edx; call 0x13e600`). Doc 38's "69-instruction block with prologue" is **retracted**:
+  the callee is a 12-insn allocator wrapper (`push 4; call 0x29c391`, stores VA `0x138f2000` =
+  RVA `0x38f2000`), and the service is a 6-entry `.rdata` descriptor — two 51-insn constructors,
+  36-insn teardown, 4-insn `(end−begin)>>5` count, 16-insn reset, 9-insn reciprocal accessor:
+  a vector-like aggregator over 32-byte records. Correction appended to doc 38 itself. Doc 06 §6:
+  32 ✅ / 0 ⚠️; README §12.8's `PROFAGGR` item closed.

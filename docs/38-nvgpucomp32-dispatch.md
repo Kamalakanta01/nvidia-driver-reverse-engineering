@@ -92,3 +92,14 @@ build identifier.
 - `PROFAGGR`'s 69-instruction body was read at prologue level only.
 - `___jit_debug_register_code@0`'s real body (`0xfa790`) was not walked; it is the standard
   gdb JIT-interface hook.
+## CORRECTION (2026-12-13, doc 42) — §2's last paragraph and §5 limit
+
+§2 described `PROFAGGR`'s block as "69 instructions with a real prologue (`push ebx/esi/edi; mov
+esi,ecx; mov ecx,[ebp+8]; mov edi,[esi]`) before calling `0x1013e600`". Capstone disassembly shows
+that block does not exist: the dispatch-side gate is a direct `push edx; call 0x13e600`
+(`0xfb722`), and the callee is a 12-instruction allocator wrapper (`push 4; call 0x29c391`) that
+stores the address of a 6-entry static descriptor at RVA `0x38f2000`. The six bodies are walked in
+doc 42: two 51-insn constructors, a 36-insn teardown, a 4-insn `(end−begin)>>5` count, a 16-insn
+reset, and a 9-insn reciprocal-multiply accessor — a vector-like profiling aggregator over 32-byte
+records. §5's "read at prologue level only" limit is closed; the descriptor page `0x1544d0xx`
+limit stands.

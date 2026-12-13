@@ -495,3 +495,8 @@ Two facts fall out of the build, both new to the docs:
   **LLVM internals** (`TypeSize::op…`, `EVT::getVectorNumElements()`; 6,208 `llvm.*` strings — the
   library embeds LLVM). Open item ③'s "shared helpers" are now identified; the two knobs are new,
   undocumented, and unverified as to value syntax — do not set blindly.
+- **Round 33 additions (this pass):** doc 39 §7 added — the two new knobs are **verified live on the
+  installed `libnvidia-gpucomp.so.595.112.07`** (string RVAs `0x4ee53e0`/`0x4244170`, `lea` sites
+  `0x4162fc4`/`0x339104`, both `call 0x314bb0` → GOT `0x58805d8` → `.rela.plt` symbol `getenv`).
+  `RUBIN` is absent from 595, dating that enum's addition to between 595 and 620. Doc 06 §6: 32 ✅ /
+  0 ⚠️, with the compiler-knobs row corrected per doc 39.

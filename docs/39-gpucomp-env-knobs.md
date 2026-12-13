@@ -91,3 +91,17 @@ Also present: `NVVM_DEBUG_INFO_{NONE,LINE_INFO,DWARF}` and `NVVM_VERTEX_MODE_{SI
 - Doc 20's `0x15a6480`/`0x480ebe0`/`0x4810000` disassemble from inner labels rather than clean
   function starts — they are reachable from the table entries but their exact entry state is not
   independently verified.
+## 7. Verified on the machine this audit runs on
+
+The same check against the **installed** `libnvidia-gpucomp.so.595.112.07` (94,079,960 B,
+`/usr/lib/x86_64-linux-gnu/`):
+
+| knob | string RVA | `lea` site | call | PLT resolution |
+|---|---|---|---|---|
+| `NVOMEGA_KNOBS` | `0x4ee53e0` | `0x4162fc4` | `call 0x314bb0` | → GOT `0x58805d8` → **`getenv`** |
+| `LIBNVVM_DISABLE_CONCURRENT_API` | `0x4244170` | `0x339104` | `call 0x314bb0` | → GOT `0x58805d8` → **`getenv`** |
+
+(`0x314bb0`'s PLT stub was resolved through its GOT relocation to `getenv`; both sites call the same
+slot.) So **both knobs are live on the installed 595.112.07 driver**, not just the 620 package. The
+`RUBIN` architecture string is **absent** from 595 — the arch ladder gained it between 595 and 620,
+which dates that enum's introduction.

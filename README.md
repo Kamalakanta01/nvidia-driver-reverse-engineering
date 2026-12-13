@@ -10,7 +10,7 @@ tokens) is committed.
 
 | | |
 |---|---|
-| Documents | 64 markdown reports, 3 data tables, 2 TSV inventories |
+| Documents | 65 markdown reports, 3 data tables, 2 TSV inventories |
 | Audit matrix | 32 verified coverage rows, 0 unverified (`docs/06-audit-report.md` §6) |
 | Corrections | 7 retractions recorded, each with its reason (§8) |
 | Artefacts | Windows ARM64 621.47 (2 installers), Linux 620.85.02 `.run`, live 595.112.07 system |
@@ -127,6 +127,7 @@ superseded, a new document says what it replaces and why (§8).
 | `62-ebp-interprocedural-closure.md` | ebp-aware x86 closure: a capstone decimal-immediate regex bug was hiding 5 matches; x86 now 18/0/11, combined proven ≥161/336 |
 | `63-unified-bfs-x86-closure.md` | unified esp+ebp BFS over the hard x86 subset: 9 more proven, 0 mismatches; combined proven core ≥168/336, x86 effectively closed |
 | `64-token-interprocedural-x64.md` | token-based interprocedural BFS (handle identity through helper calls): 72 MATCH / 0 mismatch corroboration; helper-return class still unobserved in any proven pair |
+| `65-token-arm64-and-depth2.md` | ARM64 token-BFS (47 MATCH) + x64 depth-2 = depth-1 (identical): registry tracking closes at method-limit level; combined proven ≥171/336 |
 
 ### CUDA, UMD and exports
 

@@ -712,3 +712,10 @@ Two facts fall out of the build, both new to the docs:
   threading: no proven pair actually needs it (all resolved pairs are intra-function slot flow
   under token semantics too). Combined proven ≥168/336, standing mismatches 2.
   Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 58 additions (this pass):** new `docs/65-token-arm64-and-depth2.md` — ARM64 token BFS
+  (x0 threading, EC stub-map, depth-1 inline): **47 MATCH / 0 MISMATCH / 46 unresolved** of 93
+  (nvd3dumax 20 MATCH carries it; nvapia64_impl 0/19 resists — struct-field handles).
+  x64 depth-2 rerun: **identical to depth-1 (72/0/142)** — no site needs a second inline level.
+  Helper-return class: unobserved in every proven pair across 4 tracker generations (all
+  intra-function slot flow). Combined proven ≥171/336, standing mismatches 2 (EnableCE,
+  DriverDate). Registry tracking closes at method-limit level. Doc 06 §6: 32 ✅ / 0 ⚠️.

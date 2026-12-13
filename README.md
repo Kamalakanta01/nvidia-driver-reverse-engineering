@@ -292,8 +292,8 @@ feels faster" performance claims, or tuning advice without a mechanism.
 ### 12.3 Setup
 
 ```bash
-git clone https://github.com/Kamalakanta01/nvidia-driver-audit
-cd nvidia-driver-audit
+git clone https://github.com/Kamalakanta01/nvidia-driver-reverse-engineering
+cd nvidia-driver-reverse-engineering
 
 # Python tooling used by the docs
 python3 -m venv .venv && . .venv/bin/activate

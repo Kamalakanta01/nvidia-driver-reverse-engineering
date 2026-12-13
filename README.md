@@ -10,7 +10,7 @@ tokens) is committed.
 
 | | |
 |---|---|
-| Documents | 66 markdown reports, 3 data tables, 2 TSV inventories |
+| Documents | 67 markdown reports, 3 data tables, 2 TSV inventories |
 | Audit matrix | 32 verified coverage rows, 0 unverified (`docs/06-audit-report.md` §6) |
 | Corrections | 7 retractions recorded, each with its reason (§8) |
 | Artefacts | Windows ARM64 621.47 (2 installers), Linux 620.85.02 `.run`, live 595.112.07 system |
@@ -129,6 +129,7 @@ superseded, a new document says what it replaces and why (§8).
 | `64-token-interprocedural-x64.md` | token-based interprocedural BFS (handle identity through helper calls): 72 MATCH / 0 mismatch corroboration; helper-return class still unobserved in any proven pair |
 | `65-token-arm64-and-depth2.md` | ARM64 token-BFS (47 MATCH) + x64 depth-2 = depth-1 (identical): registry tracking closes at method-limit level; combined proven ≥171/336 |
 | `66-shape-aware-arm64-closure.md` | shape-aware slot keys (struct-field handles): ARM64 69 MATCH (nvapia64_impl 0→14); combined proven ≥193/336 |
+| `67-shape-aware-x64-closure.md` | shape-aware tracking ported to x64: 68 MATCH corroboration, r11 class script-resolved; registry verification closes at method-limit level |
 
 ### CUDA, UMD and exports
 

@@ -726,3 +726,9 @@ Two facts fall out of the build, both new to the docs:
   PathPrefix (retracted pairing). EnableCE now unresolved (retraction stands). Combined
   proven **≥193/336**, standing mismatches **2**. Doc 65 §4 memory-resident class closed
   for ARM64. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 60 additions (this pass):** new `docs/67-shape-aware-x64-closure.md` — shape-aware
+  slot keys ported to x64 (base-reg+disp, rsp-delta, versioned identities): **68 MATCH /
+  0 MISMATCH / 102 unresolved** over 170 reached sites (EC hybrids excluded by stream model;
+  nvsvc64 17 MATCH scrips the doc-52 r11 class). Four x64 methods now agree on every
+  resolved pair (2 standing mismatches total). Combined proven **≥193/336**, x86 25 proven,
+  ARM64 69. Registry verification closes at method-limit level. Doc 06 §6: 32 ✅ / 0 ⚠️.

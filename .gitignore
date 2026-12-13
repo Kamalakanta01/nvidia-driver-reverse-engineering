@@ -15,3 +15,8 @@ tools/src-595.112.07/
 # --- Editor/OS noise ---
 .DS_Store
 *.swp
+# --- Consolidated artifacts (moved from scattered locations 2026-12-13) ---
+# Extracted payloads, zword samples, work products, tooling: local only,
+# same non-redistribution rule as the installers above. Old paths are
+# symlinks back to here so tool configs keep working.
+artifacts/

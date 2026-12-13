@@ -10,7 +10,7 @@ tokens) is committed.
 
 | | |
 |---|---|
-| Documents | 59 markdown reports, 3 data tables, 2 TSV inventories |
+| Documents | 60 markdown reports, 3 data tables, 2 TSV inventories |
 | Audit matrix | 32 verified coverage rows, 0 unverified (`docs/06-audit-report.md` §6) |
 | Corrections | 7 retractions recorded, each with its reason (§8) |
 | Artefacts | Windows ARM64 621.47 (2 installers), Linux 620.85.02 `.run`, live 595.112.07 system |
@@ -122,6 +122,7 @@ superseded, a new document says what it replaces and why (§8).
 | `57-entry-anchored-x64-tracking.md` | entry-anchored BFS rsp-delta tracking resolves the r11-frame x64 class (73 MATCH standalone); methods complementary, doc 51's 147 stands as floor |
 | `58-slot77-store-isolated.md` | the exact slot-77 store in gpucomp's knob setter (`call 0x2d6d170` @0x2d762e1, type-8 dispatch) — doc 47 §6 closed |
 | `59-hash-and-interprocedural-limits.md` | hash identification attempted and rejected (FNV/djb2/sdbm/MD5/xxh64) + remaining registry sites classified (ebp-frame/wrapper/tainted classes) |
+| `60-ebp-aware-x86-tracking.md` | ebp-aware x86 tracking: 13/13 resolvable MATCH; doc 59's wrapper exemplar retracted (stack-check stub); combined proven core ≥156 sites |
 
 ### CUDA, UMD and exports
 
@@ -364,8 +365,8 @@ A PR is ready when all of these are answerable "yes":
 
 These are genuine gaps, good first contributions:
 
-- **True interprocedural tracking** for the 184 unresolved registry sites (handle returned in
-  `rax`/`x0`, stored by caller — doc 51 §5) — needs call-graph dataflow.
+- **True interprocedural tracking** for the ~178 unresolved registry sites (helper-set phk
+  chains — docs 51/57/60) — needs call-graph dataflow beyond frame-local methods.
 - **`NVOMEGA_KNOBS` value syntax and knobs-file path** (doc 39 §6) — needs controlled experiments on
   a throwaway install.
 - **Windows miniport/NDIS internals** and **`nvpcf.sys` body** (doc 06 §6 rows ④/⑤).

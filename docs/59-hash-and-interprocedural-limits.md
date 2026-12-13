@@ -54,3 +54,12 @@ rejection set (§1) and the unresolved class census (§2). No totals change.
 - Nothing on the live system was touched (read-only throughout).
 
 Doc 06 §6: 32 ✅ / 0 ⚠️.
+
+## CORRECTION (2026-12-13, doc 60) — §2 wrapper-return exemplar
+
+The `nvsmartmax` "wrapper-return" exemplar is wrong: `0x1002016f` is a stack-check stub
+(MPX `bnd` prologue), and the pair is intra-function ebp-frame (`[ebp-0x24]` both sides,
+byte-verified). ebp-aware tracking (doc 60) resolves 13/13 x86 sites with 0 mismatches;
+doc 59 §2's class table retains ebp-frame (now handled) and tainted long-range; the
+wrapper-return class is unproven-as-exemplified. Doc 51's 3 x86 BFS mismatches also fall
+(esp-normalization artifacts).

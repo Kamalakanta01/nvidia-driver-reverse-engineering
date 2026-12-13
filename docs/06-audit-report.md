@@ -675,3 +675,11 @@ Two facts fall out of the build, both new to the docs:
   wrapper-return opens (helper call, handle in eax), tainted long-range — structural classes
   needing ebp-aware interprocedural analysis. Totals unchanged: 147 proven / 5 mismatch /
   184 unresolved. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 53 additions (this pass):** new `docs/60-ebp-aware-x86-tracking.md` — ebp-aware
+  slot tracking over the 29 x86 sites: **13 MATCH / 0 MISMATCH / 16 unresolved**. Doc 59's
+  wrapper-return exemplar retracted (the "wrapper" 0x1002016f is an MPX stack-check stub;
+  pair is intra-function [ebp-0x24]==[ebp-0x24], byte-verified). Two tracker bugs fixed
+  (op_str prefix truncation; truthy-string branch — both manufactured false verdicts).
+  Doc 51's 3 x86 BFS mismatches fall as esp-normalization artifacts. Combined proven core
+  ≥156 sites (44 ARM64 + ≥99 x64 + 13 x86); standing mismatches: 2 (EnableCE, DriverDate).
+  Doc 06 §6: 32 ✅ / 0 ⚠️.

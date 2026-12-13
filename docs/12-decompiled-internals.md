@@ -121,3 +121,11 @@ Consequences for the existing docs:
 - gpucomp: the entry dispatcher and tag set are decompiled; the nine service tables themselves
   (130 MB of closed code) are not decompiled function-by-function. The interface *shape*, the
   callers and the Windows counterparts are established.
+## CORRECTION (2026-12-13, doc 55) — §1's "plain WDM / return 0 stubs"
+
+§1 described nvpcf's init as plain WDM with `sub_140039240`/`sub_140039148` "literally
+`return 0` … stub-level code". Byte evidence (main-agent): both begin `pacibsp` with full
+prologues — **104 and 59 instructions to `ret`**: standard KMDF bind stubs returning status.
+nvpcf is a **KMDF driver** (EvtDriverDeviceAdd `0x140005650`, EvtIoDeviceControl
+`0x1400078b0` with exactly 3 IOCTLs `0x00320000/04/08`); no MajorFunction table is written.
+The zword pseudocode's `return 0` carried its own unauthenticated-cache note. Doc 55 §3.

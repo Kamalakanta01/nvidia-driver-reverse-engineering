@@ -645,3 +645,12 @@ Two facts fall out of the build, both new to the docs:
   already recommends (per-launch does not persist — uniformity requirement corroborated);
   TU117 undervolt/clock-lock reports converge on +4–5 fps class, no large gains, power-limit
   increases moot at 50 W default=max. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 49 additions (this pass):** new `docs/55-miniport-nvpcf-interiors.md` — rows ④⑤
+  closed. **No NDIS miniport exists** in the package (sole network import: nvlddmkm→NETIO.SYS
+  NMR provider; main-agent sweep-verified). Miniport interiors walked (PORTCLS gates, IOCTL
+  forwarding, power imports). **nvpcf**: KMDF driver, no MajorFunction writes, exactly 3 user
+  IOCTLs (0x00320000 admin-gated, 04/08 state-gated — main-agent verified compares
+  @0x1400079c8/e4/f4), outbound _DSM + opaque 0x08DE0008 to \Device\NvAdminDevice, registry
+  pcfKey* policy surface, no CTGP constants. **Doc 12 §1 corrected** (KMDF not WDM; bind
+  stubs are 104/59-insn pacibsp bodies, not `return 0` — main-agent byte-verified).
+  Doc 06 §6: 32 ✅ / 0 ⚠️; rows ④⑤ closed.

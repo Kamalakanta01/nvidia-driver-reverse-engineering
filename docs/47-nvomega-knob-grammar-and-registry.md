@@ -128,3 +128,11 @@ The setter is `0x2d751d0`: descriptor type (≤0x13) dispatches via jump table @
 Slot 77 is type 8 → handler `0x2d76220`; the store is `call 0x2d6d170` at `0x2d762e1`
 (dst = writtenEntry+8, src = parsed string). Types 6/7 share a handler. §6's "exact store
 not isolated" is closed; `0x2d6d170` internals and full type-name mapping remain open.
+
+## CORRECTION (2026-12-13, doc 61) — §3 "hash-bound" was wrong
+
+The descriptor blob prefixes are not hashes: blob A/B hold transform-obfuscated name and
+description strings, decoded by the registry's own copy routine `0x2d6ced0`
+(per-byte: `((17-105i) ^ c) + (-41-73i)`). All 527 names enumerated in doc 61 (slot 77 =
+`KnobsFile` ✓). §3's MD5 rejection was correct but aimed at the wrong model; doc 59 §1's
+six-family search is likewise superseded. Names are statically enumerable after all.

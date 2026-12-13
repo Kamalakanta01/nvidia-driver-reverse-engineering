@@ -683,3 +683,10 @@ Two facts fall out of the build, both new to the docs:
   Doc 51's 3 x86 BFS mismatches fall as esp-normalization artifacts. Combined proven core
   ≥156 sites (44 ARM64 + ≥99 x64 + 13 x86); standing mismatches: 2 (EnableCE, DriverDate).
   Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 54 additions (this pass):** new `docs/61-nvomega-knob-names-enumerated.md` — BREAKTHROUGH:
+  descriptor blobs A/B are transform-obfuscated plaintext (names/descriptions), decoded by the
+  registry's own copy routine `0x2d6ced0` (per-byte ((17-105i)^c)+(-41-73i)). All **527 knob
+  names enumerated** (527 distinct, 0 non-ASCII; type histogram 1:245 bool, 3:131 int, 18:43
+  budget, 8:11 string incl. slot77 KnobsFile, 19:1 When). Doc 47 §3 "hash-bound/impossible"
+  and doc 59 §1 premise **retracted** (wrong model, not wrong execution). Full table appended
+  in doc 61. Safety unchanged: do not set blind. Doc 06 §6: 32 ✅ / 0 ⚠️.

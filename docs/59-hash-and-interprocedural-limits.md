@@ -63,3 +63,9 @@ byte-verified). ebp-aware tracking (doc 60) resolves 13/13 x86 sites with 0 mism
 doc 59 §2's class table retains ebp-frame (now handled) and tainted long-range; the
 wrapper-return class is unproven-as-exemplified. Doc 51's 3 x86 BFS mismatches also fall
 (esp-normalization artifacts).
+
+## CORRECTION (2026-12-13, doc 61) — §1 wrong model
+
+The "hash" search assumed hashed names. The blob is transform-obfuscated plaintext
+(decoder = the registry's own `0x2d6ced0`); all 527 names decode cleanly (doc 61).
+§1's candidate rejections stand as executed, but the premise is retracted.

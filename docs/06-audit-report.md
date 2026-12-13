@@ -632,3 +632,9 @@ Two facts fall out of the build, both new to the docs:
   phk at r11−0x18 == query `[rsp+0x30]` after push/sub delta). Entry-anchored rsp-delta
   automation attempted and **failed honestly** (0 MATCH — windows unanchored); totals stand
   at 148 proven / 5 mismatch / 183 unresolved. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 47 additions (this pass):** new `docs/53-profaggr-record-fields.md` — PROFAGGR record
+  fields determined (agent C + main-agent verification): 32 B = {u64 A, u64 B, u64 hits, u64 id},
+  40 B = same + u64 C; readers emit B/A (and B/C) float ratios (`divsd` verified @0x1404b5);
+  builder scatter-overwrite vs accumulator `+=` via `i%count` (`0x29cb80`); reader40 skips
+  B==0, reader32 doesn't. **Doc 43 §3 corrected**: vt1 has 22 entries, [16]–[21] == descriptor
+  [0]–[5] (shared tail, main-agent dump-verified). Doc 06 §6: 32 ✅ / 0 ⚠️.

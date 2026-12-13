@@ -116,3 +116,11 @@ byte-exact observations.
   sizes is undecidable from these bodies alone.
 
 Correction appended to doc 42. Doc 06 §6: 32 ✅ / 0 ⚠️.
+
+## CORRECTION (2026-12-13, doc 53) — §3 vtable claims
+
+§3 said vtable1 "has 10 entries, none of them the descriptor's [2]–[5]". A dump of
+`0x38f1fc0` (main-agent verified) shows **22 entries**, with [16]–[21] byte-identical to
+descriptor [0]–[5]: the descriptor at RVA `0x38f2000` is the **shared tail** of both vtables
+(vt1+0x40 = vt2+0x20), not a separate table. §3's factory differences (sentinel sizes,
+vtable pointers) stand. §6's record-fields limit is closed by doc 53.

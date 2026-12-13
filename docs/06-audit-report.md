@@ -667,3 +667,11 @@ Two facts fall out of the build, both new to the docs:
   type 0x08, namelen 9) → handler 0x2d76220; **store = `call 0x2d6d170` @0x2d762e1**,
   dst writtenEntry+8. Types 6/7 share handler 0x2d753b8. Doc 47 §6 closed.
   Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 52 additions (this pass):** new `docs/59-hash-and-interprocedural-limits.md` — both
+  continuations end in proven limits: (1) NVOMEGA name-hash identification: MD5/FNV-1a/FNV-1/
+  djb2/sdbm/xxh64(seed0, vector-validated) all rejected for 7 slot-77 candidates vs both blob
+  prefixes; FNV primes exist only in the T1 accessor region, Murmur constants absent.
+  (2) Remaining 184 registry sites classified by obstruction: ebp-frame (`push [ebp-imm]` arg1),
+  wrapper-return opens (helper call, handle in eax), tainted long-range — structural classes
+  needing ebp-aware interprocedural analysis. Totals unchanged: 147 proven / 5 mismatch /
+  184 unresolved. Doc 06 §6: 32 ✅ / 0 ⚠️.

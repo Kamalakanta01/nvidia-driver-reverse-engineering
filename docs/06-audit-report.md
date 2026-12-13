@@ -690,3 +690,10 @@ Two facts fall out of the build, both new to the docs:
   budget, 8:11 string incl. slot77 KnobsFile, 19:1 When). Doc 47 §3 "hash-bound/impossible"
   and doc 59 §1 premise **retracted** (wrong model, not wrong execution). Full table appended
   in doc 61. Safety unchanged: do not set blind. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 55 additions (this pass):** new `docs/62-ebp-interprocedural-closure.md` — decimal-
+  immediate regex bug found (capstone prints `[ebp - 4]` not `[ebp - 0x4]`; every 0x-anchored
+  slot pattern silently missed small offsets). x86 ebp-aware rerun: **18 MATCH / 0 MISMATCH /
+  11 unresolved** (was 13/0/16); walked exemplars GOOP + EnableRID72201 intra-function MATCH.
+  Same fix on x64 tracker: no change (r11/anchor classes are the x64 blockers). Combined
+  proven core **≥161/336**, standing mismatches **2**. Wrapper-return class: no confirmed
+  instance (all walked cases were frame-local: esp/ebp/r11). Doc 06 §6: 32 ✅ / 0 ⚠️.

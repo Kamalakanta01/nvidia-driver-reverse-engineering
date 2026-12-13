@@ -79,3 +79,11 @@ tracker artifacts (§3). Net: **2 standing mismatches**, both previously retract
 - Nothing written to any registry (read-only).
 
 Doc 06 §6: 32 ✅ / 0 ⚠️.
+
+## ADDENDUM (2026-12-13, doc 62) — §3's remaining 16 shrinks to 11
+
+The residual x86 unresolved were partly a capstone decimal-immediate regex bug
+(`[ebp - 4]` not `[ebp - 0x4]`): slots with small offsets never matched. Fixed:
+18 MATCH / 0 MISMATCH / 11 unresolved. The walked exemplars (nvd3dum GOOP, nvsmartmaxapp
+EnableRID72201) are intra-function ebp-frame matches. Doc 59's wrapper-return class has no
+confirmed instance remaining.

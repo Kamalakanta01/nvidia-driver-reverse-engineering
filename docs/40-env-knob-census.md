@@ -146,4 +146,6 @@ are still the levers with a mechanism that pays.
   pointer from a caller (e.g. the CUDA runtime handing names down) is outside this census.
 - Values and syntax for all of these were not recovered; only that each name is looked up.
 - `libcuda.so`, `libnvoptix.so`, the 32-bit members and the `libnvidia-nvvm70` shim were **not**
-  scanned in this pass.
+  scanned in this pass. **Closed in doc 41**, which extends the census to every user-mode member of
+  the package (both architectures; 848 lookups / 809 literal total) and retracts doc 07's "libcuda
+  has no env knobs".

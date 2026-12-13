@@ -514,3 +514,19 @@ Two facts fall out of the build, both new to the docs:
   could not see any of these) — correction appended to doc 07 itself. Safety read recorded in doc 40
   §4: no new performance lever; `__RM_NO_VERSION_CHECK` is the one knob here not safe to experiment
   with. Doc 39 §6's "other libraries not re-scanned" limit is closed.
+- **Round 35 additions (this pass):** new `docs/41-getenv-census-complete.md` — the knob census is
+  now **complete for the whole user-mode set**: every x86-64 member (libcuda 107/104, opencl 117/113,
+  tileiras 18/15, nvoptix 77/73, nvvm70 16/16, vksc-core 14/14, glvkspirv 7/7, ngx 19/19, ml 58/56,
+  GLX 2/2, EGL 7/5, gtk2/3 6/6, glsi 15/15, api 8/8, cfg 8/7, fbc 74/74, encode 2/2, tls+opticalflow
+  0) and the six i386 members (non-PIC direct `R_386_PC32` relocations in `.rel.dyn` — libcuda 100/95,
+  glcore 21/19, eglcore 20/18 — and PIC `.plt`-index + GOT-relative `lea` recovery — nvvm 25/25,
+  gpucomp 24/20, ptxjit 1/0). **Grand total 848 lookups / 809 literal names.** Retractions: doc 07's
+  "libcuda has none" (the `CUDA_*` family is env-tuned; 7 hashed `CUDA_<hex>` channels),
+  "libnvidia-ml no env knobs" (bundled hwloc, 41 `HWLOC_*`), rtcore/fbc/encode/present negatives.
+  The six table-driven sites from doc 40 §5 are **traced**: glcore reads a `.bss` registry at
+  `0x222df60` (0x20-byte entries, set-flag +0x10, count global `0x222dd18`) populated at runtime by
+  the platform-settings parser (`mov ecx,len; lea rdi; repe cmpsb` dispatcher, keys incl.
+  `ThreadControl`); ptxjit's two sites are a local `getenv` wrapper. Method note recorded: naive
+  `push imm32` byte-pattern gave 14/100 false literals on i386; boundary-windowed parsing fixed it.
+  Doc 06 §6: 32 ✅ / 0 ⚠️; the "knob family" layer is now closed with only runtime-supplied-name
+  sites remaining (by construction).

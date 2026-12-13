@@ -202,3 +202,24 @@ Consequences for this file:
         It is a sample of the prefixed families; doc 40 is the census (with its own stated limits:
         6 table-driven call sites, getenv as the only lookup API, and libcuda/nvoptix/32-bit not
         scanned in that pass).
+
+================================================================================
+## CORRECTION 2 (2026-12-13, doc 41) — the "libs WITHOUT knobs" list was wrong too
+================================================================================
+Doc 41 completed the getenv census over every user-mode member of 620.85.02, both architectures.
+The negative claims above were wrong for most of the "WITHOUT" list:
+  * libcuda.so (101 MB, 608 cu* exports) has **none**            -> 104 literal names (x86-64) + 95 (i386).
+        The CUDA_* family (VISIBLE_DEVICES, CACHE_*, COREDUMP_*, MPS_*, DEVICE_ORDER, AMODEL_*,
+        NSIGHT_PERF_*, INJECTION64_PATH...) is exactly env-tuned, plus 7 hashed CUDA_<hex> channels
+        and __RM_ENABLE_VERBOSE_OUTPUT (x44) / __RM_NO_VERSION_CHECK (x9).
+  * libnvidia-ml.so (NVML — no env knobs)                        -> bundles hwloc: 41 HWLOC_* names
+        + NVSMI_PSTATE_LOCK + __RM_* (56 literal).
+  * libnvidia-rtcore.so (ray-tracing cores lib — none)           -> 10 literal (CUDA_DEVCODE_* etc.).
+  * libnvidia-fbc.so (only tools-injection checks)               -> 74 lookups (NVTX_INJECTION64_PATH
+        x64 + 8 NVFBC_* knobs).
+  * libnvidia-cfg.so / libnvidia-present.so / libnvidia-api.so.1 -> 7 / 1 / 8 lookups.
+  * libnvidia-encode.so: NVENC_VBV_INIT_DELAY_NOCLAMP. libEGL_nvidia: DESKTOP_EGL_SYNC_ON_CPU,
+        EGL_PLATFORM, DISPLAY (+ the two __EGL_EXTERNAL_PLATFORM_* already recorded).
+Only libnvidia-tls.so and libnvidia-opticalflow.so have zero getenv relocations.
+The closing claim of this file is now superseded twice over: doc 40 corrected the method,
+doc 41 completed the set (848 lookups / 809 literal names across the user-mode package).

@@ -473,3 +473,13 @@ Two facts fall out of the build, both new to the docs:
   the **D3D↔OpenGL interop query**. **`OpenAdapter` is DDI version negotiation**: version dword
   `<< 8` vs `0x900`, then **substitutes interface version `0x902`** before calling the constructor
   (`0x1819799a0` ARM64); the x86 form adds a `/GS` stack cookie. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 31 additions (this pass):** new `docs/38-nvgpucomp32-dispatch.md` — closes doc 25 §3's
+  `nvgpucomp*` line for the **32-bit** build. x86 has no 64-bit `cmp` immediate, so each 8-byte ASCII
+  tag is compared as two dword halves (`cmp ecx,0x534d434c` = "SMCL", `cmp eax,0x4f434741` = "OCGA").
+  The build exposes the same nine services **plus a tenth: `PROFAGGR`** (a 69-instruction profiling
+  aggregator, absent from the Linux table and the x64 dispatch), and orders `DXILCOMP` before
+  `LIBNVVMC`. Two handler shapes: 6 services write a descriptor pointer into the out-param
+  (`0x1544d000/30/114/148/15c/198` — one contiguous descriptor page), 4 `push edx; call <code>`
+  (`0x11769080`, `0x11772ef0`, `0x1013aa60`, `0x1013e600`); reject = status 2. All four doc-31
+  build-id constants reappear as dword pairs, and NGPUCNTL/PROFAGGR use a **128-bit** check — the
+  fourth independent occurrence of the version-lock family. Doc 06 §6: 32 ✅ / 0 ⚠️.

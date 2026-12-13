@@ -10,7 +10,7 @@ tokens) is committed.
 
 | | |
 |---|---|
-| Documents | 62 markdown reports, 3 data tables, 2 TSV inventories |
+| Documents | 63 markdown reports, 3 data tables, 2 TSV inventories |
 | Audit matrix | 32 verified coverage rows, 0 unverified (`docs/06-audit-report.md` §6) |
 | Corrections | 7 retractions recorded, each with its reason (§8) |
 | Artefacts | Windows ARM64 621.47 (2 installers), Linux 620.85.02 `.run`, live 595.112.07 system |
@@ -125,6 +125,7 @@ superseded, a new document says what it replaces and why (§8).
 | `60-ebp-aware-x86-tracking.md` | ebp-aware x86 tracking: 13/13 resolvable MATCH; doc 59's wrapper exemplar retracted (stack-check stub); combined proven core ≥156 sites |
 | `61-nvomega-knob-names-enumerated.md` | all 527 NVOMEGA knob names enumerated — descriptor blobs are transform-obfuscated plaintext decoded by the registry's own routine (docs 47/59 hash model retracted) |
 | `62-ebp-interprocedural-closure.md` | ebp-aware x86 closure: a capstone decimal-immediate regex bug was hiding 5 matches; x86 now 18/0/11, combined proven ≥161/336 |
+| `63-unified-bfs-x86-closure.md` | unified esp+ebp BFS over the hard x86 subset: 9 more proven, 0 mismatches; combined proven core ≥168/336, x86 effectively closed |
 
 ### CUDA, UMD and exports
 
@@ -367,8 +368,8 @@ A PR is ready when all of these are answerable "yes":
 
 These are genuine gaps, good first contributions:
 
-- **True interprocedural tracking** for the ~173 unresolved registry sites (helper-set phk
-  chains — docs 51/57/60/62) — needs call-graph dataflow beyond frame-local methods.
+- **Entry-anchored interprocedural tracking** for the ~165 unresolved x64/ARM64 registry
+  sites (helper-set phk, handle-through-return — docs 57/63) — needs call-graph dataflow.
 - **`NVOMEGA_KNOBS` value syntax and knobs-file path** (doc 39 §6) — needs controlled experiments on
   a throwaway install.
 - **Windows miniport/NDIS internals** and **`nvpcf.sys` body** (doc 06 §6 rows ④/⑤).

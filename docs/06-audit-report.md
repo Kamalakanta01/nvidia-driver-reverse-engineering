@@ -697,3 +697,10 @@ Two facts fall out of the build, both new to the docs:
   Same fix on x64 tracker: no change (r11/anchor classes are the x64 blockers). Combined
   proven core **≥161/336**, standing mismatches **2**. Wrapper-return class: no confirmed
   instance (all walked cases were frame-local: esp/ebp/r11). Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 56 additions (this pass):** new `docs/63-unified-bfs-x86-closure.md` — unified
+  esp+ebp BFS over the 19 hard x86 sites: **9 MATCH / 0 MISMATCH / 10 unresolved** (TdrLevel
+  triplets in nvcuda32/nvopencl32 esp-frame, GOOP dual-open in nvd3dum). x86 effectively
+  closed (25/29 proven counting doc 62's ebp set, 0 mismatches — doc 51's BFS mismatches
+  confirmed artifacts). Combined proven core **≥168/336**, standing mismatches **2**.
+  Remaining ~165 unresolved are x64/ARM64 entry-anchor + helper-return classes (doc 57).
+  Doc 06 §6: 32 ✅ / 0 ⚠️.

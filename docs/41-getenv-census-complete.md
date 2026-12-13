@@ -197,3 +197,13 @@ New names the audit had never recorded (beyond doc 40's 16): the whole `CUDA_*` 
   in this pass).
 - The Windows PE side was not re-censused with this method (its import tables use
   `GetProcAddress`-free direct IAT imports; an IAT-xref census would be the analogue).
+  **Done in doc 44**: 887 sites / 740 literal / 248 distinct names across the 96 importing
+  `Display.Driver` binaries (x86 148/109, x64-pure 64/45, ARM64 675/586; ARM64EC hybrids
+  contribute 0 via the ARM64 stream — their lookups, if any, are in the x64 stream).
+
+## CORRECTION — all four are wrong on Windows too, in the other direction
+
+Doc 41 retracted doc 07's Linux negatives (libcuda/ml/rtcore/fbc). The Windows census (doc 44)
+shows the pattern was worse there: the Windows `nvcuda*`/`nvopencl*` binaries are the *tooling*
+side's biggest knob readers (`nvcudaa64` 237 sites, `nvopencla64` 257), with 207 names absent from
+docs 00–43 — including the `CUDA_AMODEL_*` family and 29 hashed channels in one DLL.

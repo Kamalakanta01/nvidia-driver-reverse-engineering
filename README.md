@@ -10,7 +10,7 @@ tokens) is committed.
 
 | | |
 |---|---|
-| Documents | 43 markdown reports, 3 data tables, 2 TSV inventories |
+| Documents | 44 markdown reports, 3 data tables, 2 TSV inventories |
 | Audit matrix | 32 verified coverage rows, 0 unverified (`docs/06-audit-report.md` §6) |
 | Corrections | 7 retractions recorded, each with its reason (§8) |
 | Artefacts | Windows ARM64 621.47 (2 installers), Linux 620.85.02 `.run`, live 595.112.07 system |
@@ -105,7 +105,8 @@ superseded, a new document says what it replaces and why (§8).
 | `40-env-knob-census.md` | string-independent `getenv` census: 96 call sites, 90 literal names |
 | `41-getenv-census-complete.md` | the census completed: every user-mode member, both architectures — 848 lookups, 809 literal names; doc 07's "libcuda has no knobs" retracted |
 | `42-profaggr-body-walked.md` | the x86-only `PROFAGGR` service walked: 12-insn allocator wrapper + 6-entry descriptor, a vector-like aggregator (corrects doc 38 §2) |
-| `43-profaggr-callees-and-layouts.md` | `PROFAGGR` callees walked: MSVC vector reserve + shrink-to-fit, full 0x44-byte object layout, and the 32-vs-40-byte stride split (corrects doc 42) |
+| `43-profaggr-callees-and-layouts.md` | `PROFAGGR` callees walked: MSVC vector reserve + shrink-to-fit, full 0x44-byte object layout, and the 32-vs-40-byte stride split (corrects doc 42)|
+| `44-windows-pe-knob-census.md` | the Windows PE knob census: 887 env-lookup sites, 740 literal / 248 distinct names across 96 `Display.Driver` binaries (`CUDA_AMODEL_*`, `NV_CUDA_*`, hashed channels) |
 
 ### CUDA, UMD and exports
 
@@ -345,8 +346,9 @@ A PR is ready when all of these are answerable "yes":
 
 These are genuine gaps, good first contributions:
 
-- **Windows PE knob census**: the Linux side is complete (`docs/41`); the Windows equivalent is an
-  IAT-xref census over the `Display.Driver` DLLs.
+- **ARM64EC hybrid knob census**: the 24 hybrid DLLs yielded 0 sites via the ARM64 stream
+  (`docs/44` §4) — needs a `.pdata`-bounded x64-stream census. **Registry-knob census**
+  (`RegQueryValue*` IAT xrefs) is the other uncensused Windows surface.
 - **`NVOMEGA_KNOBS` value syntax and knobs-file path** (doc 39 §6) — needs controlled experiments on
   a throwaway install.
 - **Windows miniport/NDIS internals** and **`nvpcf.sys` body** (doc 06 §6 rows ④/⑤).

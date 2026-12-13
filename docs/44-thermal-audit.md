@@ -1,0 +1,176 @@
+# Thermal audit — why it runs hot, and how to keep it cooler
+
+Live measurements 2026-12-13 on this box (HP Pavilion Gaming 15-ec2xxx, Ryzen 5 5600H,
+6C/12T, boost 4.28 GHz, nominal 3.3 GHz; GTX 1650 Max-Q 50 W; BIOS F.24 2023-02-22;
+kernel 7.0.0-48, `amd-pstate-epp`). Sensors read from hwmon directly (`k10temp` Tctl,
+`acpitz`, `amdgpu` edge, `hp` fans, `nvme`) + `nvidia-smi` every 5 s during each test.
+5600H Tjmax is 105 °C; the hardware protects itself (no shutdowns seen), so this is a
+throttling/performance problem, not an imminent-burn problem.
+
+## Measured (the evidence, in order)
+
+| scenario | CPU Tctl | ACPI zone | fans (hp-wmi) | note |
+|---|---|---|---|---|
+| Idle, `performance` profile (2¾ h steady) | **90–99 °C** | 90–96 °C | 0 / 0 RPM | ~89 % idle (vmstat), loadavg ~1.5 |
+| Idle, `balanced` (settled 90 s) | **95–96 °C** | 95–96 °C | 0 / 0 | EPP `balance_performance`, boost 4.28 GHz |
+| Idle, `power-saver` (settled) | **52–61 °C** | 55–59 °C | 0 / 0 | EPP `power` — a ~40 °C swing from profile alone |
+| CPU 12-thread burn 60 s, `performance` | pins 94–100 °C | 95–100 °C | 0 / 0 | freq crashes to 1.7 GHz (Processor cooling 2–3/3) |
+| CPU 12-thread burn 60 s, `power-saver` | 53→**95 °C**, still rising | →94 °C | 0 / 0 | held 3.27 GHz (nominal, no boost headroom used) |
+| CPU 6-thread burn, SMT siblings idle, `power-saver` | **plateau 85–88 °C** | 88 °C | 0 / 0 | no throttling, freq held |
+| GPU-only (`glxgears`, offload, uncapped) 60 s, `power-saver` | 65→75 °C (cross-heat) | 69–79 °C | 0 / 0 | dGPU 25 W, 40→49 °C and still climbing |
+| CPU+GPU combined, `power-saver` | 99–100 °C ↔ throttle | 96–100 °C | 0 / 0 | duty-cycles 3.27 GHz ↔ **1.33 GHz** |
+
+NVMe stayed 36–39 °C and the dGPU 37 °C at idle throughout — the heat is the CPU package,
+not a generally-soaked chassis. After a burn ends, Tctl falls ~95→72 °C in seconds, so the
+die→heatsink path conducts; a catastrophically bad paste job does not look like that.
+
+## Root causes, ranked
+
+1. **Power policy (proven, biggest lever).** `power-profiles-daemon` was on `performance`;
+   `balanced` is nearly as bad here. Both use `performance`/`balance_performance` EPP +
+   boost, so every desktop burst (gnome-shell, Firefox snap — no runaway process; PSI cpu
+   avg10 = 0.00, ~90 % idle) is served at up to 4.28 GHz / high voltage and the die
+   equilibrium lands at 95–99 °C even doing nothing. `power-saver` (EPP `power`) drops
+   idle by ~40 °C. This, not paste, explains hot idle.
+2. **Fans report 0 RPM always — physical spin unverified from Linux.** Both `hp` hwmon
+   fans read 0 at 99 °C idle and 0 through full-load burns, and the ACPI passive trip
+   (98 °C, Processor cooling devices) engages before any fan signal. Either (a) the EC
+   keeps fans off/near-off until ~98 °C (silent-first curve, or a fan connector left
+   unseated by the recent clean — both fans reading 0 points at a common cause), or
+   (b) `hp_wmi` fan reporting is broken on this model and the fans do spin. **The OS
+   cannot distinguish these. The BIOS test below can.** If (a) is true it is the root
+   cause for sustained loads; no amount of paste fixes a fan that never turns.
+3. **Chassis TDP vs sustained all-core load (design limit).** Even `power-saver` at
+   nominal 3.3 GHz (no boost) climbs to 95 °C in <1 min all-core. A 45 W-class APU in
+   this chassis running 88–100 °C sustained is normal-ish for the model; the fix is
+   capping sustained power, not chasing a magic paste. Boost-off alone does **not** fix
+   sustained all-core temperature (measured: nominal freq already reaches 95 °C) — it
+   fixes the idle/burst problem in (1).
+4. **Paste/mount after the recent change (possible contributor, not sole cause).**
+   Power-saver idle is cool and post-load cooldown is fast, which argues against a
+   totally failed interface. Still worth one reopen-check (cheap, and the work was just
+   done): heatsink screw torque in cross pattern, all screws fully seated; thermal pads
+   present in original spots/thickness (a displaced or doubled pad tilts the coldplate —
+   the classic post-repaste regression); no protective film left on the coldplate; thin,
+   small paste amount (laptop die is small); fins cleaned root-out with a brush —
+   blowing with canned air packs dust into fin roots instead of removing it.
+5. **Minor:** 6.6 GiB RAM with ~3 GiB swap used (`kswapd0` active) adds burst load;
+   closing tabs/apps helps a little. Boot log shows an ACPI firmware bug
+   (`Invalid critical threshold (-274000)`) — noise, not the cause. No kernel thermal
+   errors, no throttling log spam under load; throttling is firmware/SMU-side.
+
+## Fixes (tiered, smallest first)
+
+Already applied during this audit: `powerprofilesctl set power-saver` (persists via
+power-profiles-daemon; idle 52–61 °C today). Use it as the default.
+
+1. **Default to `power-saver`; drop SMT saturation.** Cap thread counts at physical
+   cores for sustained work (`make -j6`, render/compile threads = 6): measured plateau
+   85–88 °C vs 95 °C throttle-bound at 12 threads, same clocks. No sudo, works today.
+2. **Disable boost for `balanced`/`performance` gaming** (sudo, one-time service so it
+   survives reboot and profile switches). Caps bursts at nominal 3.3 GHz and keeps the
+   idle win of (1) with near-full multi-thread performance:
+   ```
+   sudo tee /etc/systemd/system/cpu-boost-off.service >/dev/null <<'EOF'
+   [Unit]
+   Description=Disable CPU boost (thermal cap)
+   After=multi-user.target
+   [Service]
+   Type=oneshot
+   ExecStart=/bin/sh -c 'echo 0 > /sys/devices/system/cpu/cpufreq/boost'
+   RemainAfterExit=yes
+   [Install]
+   WantedBy=multi-user.target
+   EOF
+   sudo systemctl daemon-reload && sudo systemctl enable --now cpu-boost-off.service
+   ```
+   Revert: `sudo systemctl disable --now cpu-boost-off.service; echo 1 | sudo tee /sys/devices/system/cpu/cpufreq/boost`.
+3. **If sustained loads must go below ~88 °C, cap sustained power** (the trade is
+   performance): either the service above plus `scaling_max_freq` 2800000 (note:
+   power-profiles-daemon rewrites max-freq on profile switch — reapply or set the
+   profile first), or RyzenAdj STAPM/fast limits ~30 W. Try (1)+(2) first; this is
+   rarely worth the complexity on this box.
+4. **GPU (only if real games ≠ this test):** the synthetic load reached only 25 W /
+   49 °C and was still rising; measure a real game with
+   `nvidia-smi --query-gpu=temperature.gpu,power.draw,clocks.sm,clocks_throttle_reasons.hw_thermal_slowdown --format=csv -l 5`
+   before touching anything. If it thermal-throttles, `sudo nvidia-smi -pl 35`
+   (lowering to 35 W — raising above the 50 W default does nothing, doc 03) usually
+   costs ~5 % fps for several °C. Persistence mode is Disabled; enabling needs root
+   (`sudo nvidia-smi -pm 1`) and is a general responsiveness win, not a thermal one.
+5. **Airflow:** rear elevated on a stand/books, hard flat surface, vents unobstructed.
+   Free and worth several °C under sustained load. Room temperature was not measured;
+   treat the power-saver idle numbers above as the baseline for your room.
+6. **BIOS:** F.24 (2023-02) is old; HP lists newer releases for 15-ec2000 (e.g. F.29,
+   Nov 2024). Check the exact-model changelog on HP support before flashing — an EC
+   fan-curve fix is plausible but unproven; do not flash solely on this audit's say-so.
+
+## The one check only you can do (decides cause #2)
+
+Power on, tap **F2** → HP PC Hardware Diagnostics → Component Tests → **Fan test**.
+- Fans spin loudly in diagnostics but Linux still reads 0 RPM → reporting only; ignore
+  the RPM numbers, judge by exhaust airflow/noise under load, and accept cause (3):
+  cap sustained power per tier 1/3.
+- A fan does not spin in diagnostics → re-seat both fan connectors (the recent clean
+  is the prime suspect), EC reset (shutdown, unplug, hold power button ~15 s), retest;
+  still dead → service/replacement fan. **Fix this before re-pasting again.**
+
+## Can Linux control the fans? (checked 2026-12-13, read-only)
+
+**No manual fan-speed control path exists on this board.** Evidence chain:
+
+- `hp_wmi` (kernel 7.0.0-48) only enables fan PWM/thermal profiles for DMI boards in its
+  OMEN/Victus/feature lists. This board (`board_name` **88DD**) matches none — the string
+  `88DD` does not appear in `drivers/platform/x86/hp/hp-wmi.c` at all — so
+  `hp_wmi_fan_control_supported()` is false at runtime.
+- Visible consequence in sysfs: `/sys/class/hwmon/hwmon5/` (`hp`) exposes only
+  `fan1_input`/`fan2_input` (read-only, legacy WMI query) and `pwm1_enable` (= 2, auto).
+  There is **no writable `pwm1`/`pwm2`** anywhere under hwmon or amdgpu, so
+  `fancontrol`/`pwmconfig` would have nothing to write even if installed (they aren't;
+  neither are `nbfc`, `ectool`, `liquidctl`, `sensors`).
+- No `/sys/firmware/acpi/platform_profile` → the EC thermal-profile handler never
+  registered; `powerprofilesctl` changes CPU governor/EPP only, not EC fan curves.
+  `hp-bioscfg` firmware attributes expose no fan/cooling setting on this BIOS either.
+- NBFC has no working config for 15-ec2xxx (nbfc issue #1178, closed) and would need
+  direct EC register access (board map unknown; `ec_sys` not loaded) — not a supported
+  path, and blind EC writes risk stopping cooling. Don't.
+
+Why it can work in Windows but not here: both HP WMI GUIDs
+(`95F24279-…` events, `5FB7F034-…` BIOS queries — the exact GUIDs `hp_wmi` binds) are
+present in this BIOS, so the interface HP's Windows app uses exists. HP ships/tests its
+Windows driver per model; the Linux driver implements the same GM sub-commands
+(fan count/speed/max, performance mode) but gates them by DMI board list to avoid
+breaking untested models, and 88DD was never added/tested. Unlocking manual control
+in Linux would need a board-params addition + testing upstream
+(platform-driver-x86), not a userspace setting. Waiting for a newer kernel won't
+help until that lands.
+
+No official OMEN Gaming Hub / HP Command Center exists for Ubuntu (Windows-only
+Microsoft Store apps; HP Support confirms, and Wine cannot run them — UWP app +
+HP Windows service/driver, no Linux hardware path). Community clones (OpenOMEN,
+OmenLinux, omen-fan-control, hpfand) all sit on the same `hp-wmi` gates above and
+list only tested OMEN/Victus boards — none lists Pavilion 15-ec / 88DD. On this
+machine they would at best offer the MAX/auto toggle below; install one only
+after that experiment succeeds, and prefer its read-only `doctor`/compat check
+over a blind `curl | sudo bash`.
+
+One untested, root-only experiment remains in the driver: writing `0` (MAX) to
+`pwm1_enable` attempts the WMI "fan speed max" query even on unsupported boards
+(manual PWM discounts to `-EOPNOTSUPP`). If you try it: `echo 0 | sudo tee
+/sys/class/hwmon/hwmon5/pwm1_enable`, listen for fans at max, restore with `echo 2`.
+Kernel keep-alive re-applies every 90 s and firmware reverts after ~120 s if the
+query is ignored — the safe direction (more cooling), but unproven on this BIOS.
+
+## Re-verify after any change (30 s)
+
+```
+for f in /sys/class/hwmon/hwmon4/temp1_input /sys/class/hwmon/hwmon1/temp1_input \
+         /sys/class/hwmon/hwmon5/fan1_input /sys/class/hwmon/hwmon5/fan2_input; do
+  echo "$f=$(cat $f)"; done   # ÷1000 = °C for temp*_input
+nvidia-smi --query-gpu=temperature.gpu,power.draw,clocks.sm,utilization.gpu --format=csv
+powerprofilesctl get
+```
+Expected after the tiers above: idle ≤ ~65 °C, sustained all-core ≤ ~88 °C steady
+(6 threads) with no 1.3 GHz throttle crashes.
+
+Skipped / not checked: package power in watts (AMD RAPL/`turbostat` need root;
+`sudo` is interactive-only here), room ambient, and fan audibility — see the F2 test.

@@ -548,3 +548,14 @@ Two facts fall out of the build, both new to the docs:
   self-linked sentinel @+8, dword-vector @+0x10 reserved to 16, scalars 7/8, MSVC SSO string @+0x28
   cap 15); aggregator object is 16 bytes `{vptr, begin, finish, cap}`. Correction appended to doc 42.
   Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 38 additions (this pass):** new `docs/44-windows-pe-knob-census.md` — Windows PE knob
+  census over the 96 importing `Display.Driver` binaries: **887 sites / 740 literal / 248 distinct
+  names** (x86 148/109 via absolute `ff 15`; x64-pure 64/45 via `ff 15`+thunks with byte-exact
+  `lea rcx` recovery; ARM64 675/586 via adrp/add/ldr register tracking — capstone needs
+  `skipdata=True` or it stops at the first `udf` pad). 207 names absent from docs 00–43, incl. the
+  `CUDA_AMODEL_*` family, `NV_CUDA_DISABLE_*`, `CUDBG_*`, `NV_NSIGHT_INJECTION_*`, and 29 hashed
+  `CUDA_<hex>` channels in `nvcudaa64` alone. `NVOMEGA_KNOBS` does **not** appear Windows-side.
+  Limits recorded: ARM64EC hybrids (24) yield 0 sites via the ARM64 stream (mixed `.text`
+  desyncs linear x64 scans — `.hexpthk` hotpatch thunks; needs `.pdata`-bounded census), 147
+  stack-built-name sites, `ExpandEnvironmentStrings*` and registry knobs uncensused. Doc 41 §7's
+  "Windows PE side not re-censused" limit closed; correction appended there. Doc 06 §6: 32 ✅ / 0 ⚠️.

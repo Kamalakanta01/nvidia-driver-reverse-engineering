@@ -81,6 +81,10 @@ larger knob surface than the Linux libraries: compare 248 distinct here against 
   the x64-compatible code stream inside the mixed `.text`; a `.pdata`-bounded census is the correct
   tool and was not run. Every hybrid with a pure counterpart (`nvcuda64`↔`nvcudaa64`,
   `nvopencl64`↔`nvopencla64`, …) is covered indirectly; hybrids without one are a gap.
+  **Closed in doc 45** — not via `.pdata` (entries interleave the two streams; coverage
+  classification found only the ~5 KB thunk area as x64-stream) but via the EC dispatch-stub
+  mechanism: stub → dispatch table → thunk → common dispatcher. 606 sites / 550 literal;
+  one EC-only name (`CUDA_FORCE_PRELOAD_LIBRARIES`).
 - 147 sites take a non-literal name (stack-built buffers, table loops — e.g. `nvgpucomp64`'s
   byte-copy loop into `[rbp-0x59]` before the call). Their names enter at runtime by construction.
 - `ExpandEnvironmentStrings*` (template expansion, not name lookup) was surveyed in the import

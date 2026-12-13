@@ -10,7 +10,7 @@ tokens) is committed.
 
 | | |
 |---|---|
-| Documents | 44 markdown reports, 3 data tables, 2 TSV inventories |
+| Documents | 45 markdown reports, 3 data tables, 2 TSV inventories |
 | Audit matrix | 32 verified coverage rows, 0 unverified (`docs/06-audit-report.md` §6) |
 | Corrections | 7 retractions recorded, each with its reason (§8) |
 | Artefacts | Windows ARM64 621.47 (2 installers), Linux 620.85.02 `.run`, live 595.112.07 system |
@@ -107,6 +107,7 @@ superseded, a new document says what it replaces and why (§8).
 | `42-profaggr-body-walked.md` | the x86-only `PROFAGGR` service walked: 12-insn allocator wrapper + 6-entry descriptor, a vector-like aggregator (corrects doc 38 §2) |
 | `43-profaggr-callees-and-layouts.md` | `PROFAGGR` callees walked: MSVC vector reserve + shrink-to-fit, full 0x44-byte object layout, and the 32-vs-40-byte stride split (corrects doc 42)|
 | `44-windows-pe-knob-census.md` | the Windows PE knob census: 887 env-lookup sites, 740 literal / 248 distinct names across 96 `Display.Driver` binaries (`CUDA_AMODEL_*`, `NV_CUDA_*`, hashed channels) |
+| `45-arm64ec-hybrid-knob-census.md` | the ARM64EC hybrid census via EC dispatch stubs: +606 sites / 550 literal; Windows grand total 1,493 sites / 1,290 literal |
 
 ### CUDA, UMD and exports
 
@@ -346,9 +347,8 @@ A PR is ready when all of these are answerable "yes":
 
 These are genuine gaps, good first contributions:
 
-- **ARM64EC hybrid knob census**: the 24 hybrid DLLs yielded 0 sites via the ARM64 stream
-  (`docs/44` §4) — needs a `.pdata`-bounded x64-stream census. **Registry-knob census**
-  (`RegQueryValue*` IAT xrefs) is the other uncensused Windows surface.
+- **Registry-knob census** (`RegQueryValue*` IAT xrefs) — the remaining uncensused Windows
+  surface (in progress via the parallel agent sweep; synthesis will land as a numbered doc).
 - **`NVOMEGA_KNOBS` value syntax and knobs-file path** (doc 39 §6) — needs controlled experiments on
   a throwaway install.
 - **Windows miniport/NDIS internals** and **`nvpcf.sys` body** (doc 06 §6 rows ④/⑤).

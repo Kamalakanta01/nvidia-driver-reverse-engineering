@@ -559,3 +559,11 @@ Two facts fall out of the build, both new to the docs:
   desyncs linear x64 scans — `.hexpthk` hotpatch thunks; needs `.pdata`-bounded census), 147
   stack-built-name sites, `ExpandEnvironmentStrings*` and registry knobs uncensused. Doc 41 §7's
   "Windows PE side not re-censused" limit closed; correction appended there. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 39 additions (this pass):** new `docs/45-arm64ec-hybrid-knob-census.md` — the 24 ARM64EC
+  hybrids censused via their EC dispatch stubs (stub → `.rdata` dispatch table → thunk loading the
+  IAT slot → common dispatcher; native stream is ARM64 throughout, x64 stream is ~5 KB of `ff 25`
+  thunks). **606 sites / 550 literal / 215 distinct**; `nvopencl64`↔`nvopencla64` name sets
+  identical (202), `nvcuda64`↔`nvcudaa64` share 186 with one EC-only name
+  (`CUDA_FORCE_PRELOAD_LIBRARIES`). Windows grand total now **1,493 sites / 1,290 literal** across
+  all 96 importing binaries. Doc 44 §4 limit closed (correction appended there). Doc 06 §6:
+  32 ✅ / 0 ⚠️.

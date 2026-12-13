@@ -160,6 +160,60 @@ One untested, root-only experiment remains in the driver: writing `0` (MAX) to
 Kernel keep-alive re-applies every 90 s and firmware reverts after ~120 s if the
 query is ignored — the safe direction (more cooling), but unproven on this BIOS.
 
+### Community clones tested read-only on this machine (88DD, no root)
+
+Downloaded to `/tmp/opencode/clones/`; only `doctor`/`status`/`check-compat`-class
+checks were run — no fan writes (root-only here) and no DKMS builds.
+
+| Clone | Test result here | Verdict for 88DD |
+|---|---|---|
+| OpenOMEN 0.6.2 (sha256-verified release binary) | `doctor`: `hp-wmi` loaded, `pwm1_enable` present but not writable w/o root, **no `platform_profile`**, fans 0 RPM; `fan status` = Auto works; `fan max` fails cleanly on sudo, state unchanged | Best diagnostics/CLI; on this board it reduces to the MAX/auto toggle below |
+| iam-shanmukha `omen-fan-control` | `check-compat.sh`: **SUPPORTED** (its criterion is just `pwm1_enable` exists); writes `0`/`2` only. **Bug on AMD:** temp sensor hardcoded to `coretemp` (Intel) → reads 0.0 °C here, so Smart mode can never trigger. One-line `coretemp`→`k10temp` fix verified locally: reads 55.0 °C correctly | With that fix + its udev rule (sudo install), the only Smart (temp-triggered MAX) option; Max/Auto work stock |
+| hpfand | Own support check (`pwm1` exists?): **unavailable** | Eliminated |
+| arfelious `omen-fan-control` | No 88DD/Pavilion anywhere in repo; route is patching `hp-wmi.c` + DKMS build (root/compile). `status` reads `pwm1_enable`, service not installed | Only path to manual % curves, but untested board + fan-table query risk; last resort |
+| OmenCore / OmenLinux driver | Docs: OMEN/Victus boards; other HP = monitoring only. DKMS/root installs | Not applicable to 88DD |
+
+Decision rule: every viable clone reduces to the same untested root write
+(`pwm1_enable=0`). Run that first (above). If fans spin up: install OpenOMEN for a
+clean `fan max`/`fan auto` CLI, or the iam tool with the `k10temp` one-liner for
+Smart mode. If nothing happens, no clone works on this BIOS — stop, and use the
+power caps in this audit.
+
+**Result (2026-12-13 12:50, user-run sudo test): MAX works.** Write accepted,
+`pwm1_enable` read back `0`, CPU fell monotonically 63→58 °C and GPU 44→40 °C
+over 30 s at idle, restored to auto cleanly — but `fan*_input` stayed 0 RPM
+even at max: the RPM *read* query is broken on this BIOS, the *set* query is
+not. Chosen clone: iam tool at `~/omen-fan-control` with the `k10temp` fix
+(verified reads real CPU temp; Smart = temp-triggered MAX, the only modes this
+hardware path offers). Its `install.sh` adds a udev rule making
+`pwm1_enable` group-writable for the `sudo` group (MAX/AUTO writes only).
+
+**End-to-end check (2026-12-13):** group-write `set_mode` flips mode readback
+correctly both ways, no sudo needed; GUI Smart (threshold 80 °C, config at
+`~/.config/omen-fan/config.json`) self-triggered MAX at 81.2 °C within one poll
+cycle and held it (CPU 81→76 °C under loadavg ~9), SIGTERM/close restores auto.
+Under a saturated 12-thread burn MAX's advantage is muted at the ~100 °C ceiling
+(mid-phase dip to 89.8 °C, GPU −2 °C) — heatsink soak/chassis limit, not a
+control failure. RPM readback stays 0 in all modes (BIOS reporting broken);
+mode + temperature are the truth. GUI left running in Smart/80.
+
+### Reverse-engineering the official Windows app (planned, not started)
+
+The app that officially supports this device is **HP Command Center**
+(`9P92N00QV14J`, Microsoft Store; HP's VBS support doc scopes its fan control to
+the 15-ec2000 series). OMEN Gaming Hub's HP feature list excludes Pavilion.
+This disk has no Windows install to copy binaries from, and the Store package
+needs a Windows-side download (`winget download`/Store install, then hand over
+the `.msixbundle`/package folder) — no HP softpaq exists for the app itself.
+Plan: extract package → targeted `strings`/ILSpy on the service/UI assemblies
+for thermal/fan WMI calls → cross-check against the kernel's known GM commands
+(hypothesis: thermal-profile query `0x4C` with values Performance `0x00` /
+Default `0x01` / Cool `0x02` / Quiet `0x03`, matching Command Center's profile
+buttons) → clean-room Linux implementation of our own (likely an `hp-wmi`
+board-params patch for 88DD, DKMS), personal use only, no HP code or binaries
+redistributed. Only worth doing if the `pwm1_enable=0` MAX experiment above
+fails — if the BIOS answers that, the implementation is already done.
+
 ## Re-verify after any change (30 s)
 
 ```

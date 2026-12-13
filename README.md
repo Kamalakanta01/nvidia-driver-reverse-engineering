@@ -10,7 +10,7 @@ tokens) is committed.
 
 | | |
 |---|---|
-| Documents | 42 markdown reports, 3 data tables, 2 TSV inventories |
+| Documents | 43 markdown reports, 3 data tables, 2 TSV inventories |
 | Audit matrix | 32 verified coverage rows, 0 unverified (`docs/06-audit-report.md` §6) |
 | Corrections | 7 retractions recorded, each with its reason (§8) |
 | Artefacts | Windows ARM64 621.47 (2 installers), Linux 620.85.02 `.run`, live 595.112.07 system |
@@ -105,6 +105,7 @@ superseded, a new document says what it replaces and why (§8).
 | `40-env-knob-census.md` | string-independent `getenv` census: 96 call sites, 90 literal names |
 | `41-getenv-census-complete.md` | the census completed: every user-mode member, both architectures — 848 lookups, 809 literal names; doc 07's "libcuda has no knobs" retracted |
 | `42-profaggr-body-walked.md` | the x86-only `PROFAGGR` service walked: 12-insn allocator wrapper + 6-entry descriptor, a vector-like aggregator (corrects doc 38 §2) |
+| `43-profaggr-callees-and-layouts.md` | `PROFAGGR` callees walked: MSVC vector reserve + shrink-to-fit, full 0x44-byte object layout, and the 32-vs-40-byte stride split (corrects doc 42) |
 
 ### CUDA, UMD and exports
 

@@ -107,3 +107,13 @@ behind the constructors' callees (`0x108cb0`, `0x13df60`), which were not walked
 - Slot [5]'s exact meaning (division-by-5 idiom) is codegen identification, not a proven semantic.
 - The `0x138f2000` write is an absolute VA — the DLL is not ASLR-relocated at load (the descriptor
   write would break under a relocated base; this is an observed property, not a recommendation).
+
+## CORRECTION (2026-12-13, doc 43) — §5/§6
+
+§5 called slot [4] a "reset" and §6 assumed 32-byte records throughout. Doc 43 walks the callees:
+`0x13df60` is shrink-to-fit (magic `/40`), slot [4] is a deleting destructor, and the descriptor
+mixes two strides — 32-byte records (slots [2]/[3], capacity mask `&~0x1f`, `>>5` count) and
+40-byte records (slot [5] count + shrink). `0x108cb0` is MSVC vector reserve for a dword-vector at
+constructor-object `+0x10`. The 0x44-byte constructor object is fully laid out in doc 43 §3
+(vtable, float 1.0 @+4, self-linked sentinel @+8, dword-vector @+0x10, scalars 7/8 @+0x1c/+0x20,
+MSVC SSO string @+0x28). §6's limits prose is superseded accordingly; record *fields* remain open.

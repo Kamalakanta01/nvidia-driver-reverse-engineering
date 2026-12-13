@@ -539,3 +539,12 @@ Two facts fall out of the build, both new to the docs:
   36-insn teardown, 4-insn `(end−begin)>>5` count, 16-insn reset, 9-insn reciprocal accessor:
   a vector-like aggregator over 32-byte records. Correction appended to doc 38 itself. Doc 06 §6:
   32 ✅ / 0 ⚠️; README §12.8's `PROFAGGR` item closed.
+- **Round 37 additions (this pass):** new `docs/43-profaggr-callees-and-layouts.md` — walks
+  `0x108cb0` (83 insns, MSVC vector reserve: dword elements, `0x3fffffff` cap, `+0x23` large-alloc
+  footer) and `0x13df60` (35 insns, shrink-to-fit via magic `/40` = `0x66666667>>36`), and corrects
+  doc 42: slot [4] is a deleting destructor, not a reset; the descriptor mixes **two strides** —
+  32-byte records (slot [3] `>>5`, teardown mask `&~0x1f`) and 40-byte records (slot [5] magic
+  count + shrink). Full 0x44-byte constructor-object layout recovered (vtable, float 1.0 @+4,
+  self-linked sentinel @+8, dword-vector @+0x10 reserved to 16, scalars 7/8, MSVC SSO string @+0x28
+  cap 15); aggregator object is 16 bytes `{vptr, begin, finish, cap}`. Correction appended to doc 42.
+  Doc 06 §6: 32 ✅ / 0 ⚠️.

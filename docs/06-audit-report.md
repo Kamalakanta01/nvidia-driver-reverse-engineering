@@ -654,3 +654,10 @@ Two facts fall out of the build, both new to the docs:
   pcfKey* policy surface, no CTGP constants. **Doc 12 §1 corrected** (KMDF not WDM; bind
   stubs are 104/59-insn pacibsp bodies, not `return 0` — main-agent byte-verified).
   Doc 06 §6: 32 ✅ / 0 ⚠️; rows ④⑤ closed.
+- **Round 50 additions (this pass):** new `docs/57-entry-anchored-x64-tracking.md` — entry-
+  anchored BFS rsp-delta simulation over all 214 x64 registry sites: **73 MATCH / 1 MISMATCH
+  (nvgames D3DX pairing retracted) / 140 unresolved**, complementary to doc 51's offset
+  tracker (99 MATCH): resolves the r11-frame class (doc 52 pattern) by script now, not just
+  by hand. Three sim bugs found+fixed en route (qword-ptr regex, phk overwrite by query
+  arg5 store, off-by-one push). Union with doc 51 not per-site computed; 147 proven stands
+  as floor. Doc 06 §6: 32 ✅ / 0 ⚠️.

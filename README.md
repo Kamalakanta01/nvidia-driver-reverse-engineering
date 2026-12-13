@@ -10,7 +10,7 @@ tokens) is committed.
 
 | | |
 |---|---|
-| Documents | 56 markdown reports, 3 data tables, 2 TSV inventories |
+| Documents | 57 markdown reports, 3 data tables, 2 TSV inventories |
 | Audit matrix | 32 verified coverage rows, 0 unverified (`docs/06-audit-report.md` §6) |
 | Corrections | 7 retractions recorded, each with its reason (§8) |
 | Artefacts | Windows ARM64 621.47 (2 installers), Linux 620.85.02 `.run`, live 595.112.07 system |
@@ -119,6 +119,7 @@ superseded, a new document says what it replaces and why (§8).
 | `54-external-performance-reports.md` | what others achieved: the 1 GB shader-cache pruning bug independently reproduced (NVIDIA bug 4932793, still open 2026) and TU117 undervolt reports (+4–5 fps class) — graded external evidence |
 | `55-miniport-nvpcf-interiors.md` | miniport/NDIS + nvpcf interiors: no NDIS exists (NETIO only); nvpcf is KMDF with exactly 3 IOCTLs; doc 12 corrected |
 | `56-thermal-audit.md` | thermal audit of the target laptop: CPU-bound dissipation, dynamic fan policy (implemented + proven), sustained-power caps |
+| `57-entry-anchored-x64-tracking.md` | entry-anchored BFS rsp-delta tracking resolves the r11-frame x64 class (73 MATCH standalone); methods complementary, doc 51's 147 stands as floor |
 
 ### CUDA, UMD and exports
 

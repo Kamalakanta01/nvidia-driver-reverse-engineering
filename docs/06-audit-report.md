@@ -661,3 +661,9 @@ Two facts fall out of the build, both new to the docs:
   by hand. Three sim bugs found+fixed en route (qword-ptr regex, phk overwrite by query
   arg5 store, off-by-one push). Union with doc 51 not per-site computed; 147 proven stands
   as floor. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 51 additions (this pass):** new `docs/58-slot77-store-isolated.md` — slot-77 store
+  isolated in gpucomp620's knob setter `0x2d751d0`: descriptor type byte (≤0x13) jump-table
+  dispatch (table @0x5f0a874, 20 slots recovered); slot 77 = type 8 (re-dumped descriptor:
+  type 0x08, namelen 9) → handler 0x2d76220; **store = `call 0x2d6d170` @0x2d762e1**,
+  dst writtenEntry+8. Types 6/7 share handler 0x2d753b8. Doc 47 §6 closed.
+  Doc 06 §6: 32 ✅ / 0 ⚠️.

@@ -121,3 +121,10 @@ remains unsafe (unknown names error; valid names change codegen).
   it is unbounded and would still not prove *validity* (only *queried* names).
 - 595 gpucomp has the same registry shape (doc 39 §7 addresses verified in doc 46) but its
   descriptor table was not decoded; counts may differ (26 vs 25 literal sites, doc 46 §2.4).
+
+## ADDENDUM (2026-12-13, doc 58) — §6 slot-77 store isolated
+
+The setter is `0x2d751d0`: descriptor type (≤0x13) dispatches via jump table @RVA 0x5f0a874.
+Slot 77 is type 8 → handler `0x2d76220`; the store is `call 0x2d6d170` at `0x2d762e1`
+(dst = writtenEntry+8, src = parsed string). Types 6/7 share a handler. §6's "exact store
+not isolated" is closed; `0x2d6d170` internals and full type-name mapping remain open.

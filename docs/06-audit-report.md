@@ -483,3 +483,15 @@ Two facts fall out of the build, both new to the docs:
   (`0x11769080`, `0x11772ef0`, `0x1013aa60`, `0x1013e600`); reject = status 2. All four doc-31
   build-id constants reappear as dword pairs, and NGPUCNTL/PROFAGGR use a **128-bit** check — the
   fourth independent occurrence of the version-lock family. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 32 additions (this pass):** new `docs/39-gpucomp-env-knobs.md` — **corrects the doc 06 row
+  "Compiler libs … zero env knobs" and doc 07's `libnvidia-gpucomp.so` "(shader compiler — none)"**.
+  The x86-64 library (streamed from the 620.85.02 `.run`; member-1 ELF section table ends exactly at
+  129,849,008 B, matching doc 07's size) reads **two environment variables via a proven `getenv` PLT
+  slot** (PLT 0x3c2c20 → GOT 0x79fa610 → `.rela.plt` symbol `getenv`): **`NVOMEGA_KNOBS`**
+  (the "NVVM option knobs" channel — strings `Env(NVOMEGA_KNOBS)`, `Knobs file`,
+  `Failed to read knobs file '%s': %s`) and **`LIBNVVM_DISABLE_CONCURRENT_API`** (result cached in a
+  global flag). Also read from its own enums: the full `NVVM_ARCH_*` ladder up to **`RUBIN_10_7`**
+  (beyond Blackwell 12.0/12.1) and `NVVM_DEBUG_INFO_*`. And the doc 13/15 "shared helpers" resolve as
+  **LLVM internals** (`TypeSize::op…`, `EVT::getVectorNumElements()`; 6,208 `llvm.*` strings — the
+  library embeds LLVM). Open item ③'s "shared helpers" are now identified; the two knobs are new,
+  undocumented, and unverified as to value syntax — do not set blindly.

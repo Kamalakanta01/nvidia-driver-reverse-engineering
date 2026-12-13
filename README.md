@@ -10,7 +10,7 @@ tokens) is committed.
 
 | | |
 |---|---|
-| Documents | 47 markdown reports, 3 data tables, 2 TSV inventories |
+| Documents | 48 markdown reports, 3 data tables, 2 TSV inventories |
 | Audit matrix | 32 verified coverage rows, 0 unverified (`docs/06-audit-report.md` §6) |
 | Corrections | 7 retractions recorded, each with its reason (§8) |
 | Artefacts | Windows ARM64 621.47 (2 installers), Linux 620.85.02 `.run`, live 595.112.07 system |
@@ -110,6 +110,7 @@ superseded, a new document says what it replaces and why (§8).
 | `45-arm64ec-hybrid-knob-census.md` | the ARM64EC hybrid census via EC dispatch stubs: +606 sites / 550 literal; Windows grand total 1,493 sites / 1,290 literal |
 | `46-agent-sweep-synthesis.md` | six-agent sweep synthesis: registry census (2,164 sites), perf-ctrl census, live cache measurement, cross-version delta — and corrections to docs 02/03/04/31/38/39/41/44 |
 | `47-nvomega-knob-grammar-and-registry.md` | `NVOMEGA_KNOBS` grammar/types recovered from gpucomp's help blob; 527-entry descriptor format decoded; valid names proven hash-bound (MD5 rejected) |
+| `48-encoder-registry-key-traced.md` | encoder registry key traced in `nvwgf2umax`: `RegOpenKeyExW(HKLM, <adapter path>, 0x20019)` — one open serves all ~15 encoder values (closes doc 46 §2.1) |
 
 ### CUDA, UMD and exports
 
@@ -352,8 +353,8 @@ A PR is ready when all of these are answerable "yes":
 
 These are genuine gaps, good first contributions:
 
-- **Encoder-registry hive paths** (doc 46 §2.1: `NvEncDisableTDR` et al. — names recovered, key
-  paths not) and **handle-exact registry dataflow** for the 93 inferred pairs.
+- **Handle-exact registry dataflow** for the 93 inferred (subkey, value) pairs (proximity-based
+  in doc 46 §2.1); encoder twin binaries (`nvd3dumax`, EC) presumed same open (doc 48 §5).
 - **`NVOMEGA_KNOBS` value syntax and knobs-file path** (doc 39 §6) — needs controlled experiments on
   a throwaway install.
 - **Windows miniport/NDIS internals** and **`nvpcf.sys` body** (doc 06 §6 rows ④/⑤).

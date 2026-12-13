@@ -182,3 +182,12 @@ No BIOS/reboot-gated lever is recommended (NVreg params, NVK switch, ReBAR — a
 - Real-game A/B measurement and applying any change remain the user's (unchanged open items ①②).
 
 Doc 06 §6: 32 ✅ / 0 ⚠️ (corrections appended to docs 02/03/04/31/38/39/41/44 as noted).
+
+## ADDENDUM (2026-12-13, doc 48) — §2.1 encoder key path recovered
+
+The "UNRECOVERED (wrapper/dynamic)" hive path for the UMD encoder values is traced in doc 48:
+`RegOpenKeyExW(HKLM=0xffffffff80000002 literal, <caller-supplied adapter path>, 0, 0x20019,
+&hKey@[sp+0x38])` at `0x181022a4c` in `nvwgf2umax.dll`; `\REGISTRY\MACHINE\` prefix stripped if
+present; single caller passes the path at struct `+0xb760`. All ~15 encoder values (incl.
+`NvEncDisableTDR`) read from that one opened adapter key. §2.1's "key path UNRECOVERED" is
+superseded accordingly; semantics remain unknown and the values should not be set blind.

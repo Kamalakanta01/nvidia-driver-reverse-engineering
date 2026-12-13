@@ -593,3 +593,10 @@ Two facts fall out of the build, both new to the docs:
   for 7 slot-77 candidates against both blob prefixes; static name enumeration is impossible
   without the hash + dictionary or live probing. Doc 39 §6 narrowed accordingly. Doc 06 §6:
   32 ✅ / 0 ⚠️.
+- **Round 42 additions (this pass):** new `docs/48-encoder-registry-key-traced.md` — the doc 46
+  §2.1 open item closed. In `nvwgf2umax.dll`: query site `0x181023478` proven
+  (`x1`→`L"NvEncDisableTDR"` @RVA 0x18bbb30, `blr` via slot 0x1819390a0), `hKey` from `[sp+0x38]`
+  set by `RegOpenKeyExW(HKLM, subkey, 0, 0x20019, &hKey)` at `0x181022a4c` — HKLM proven by literal
+  pool `0xffffffff80000002` @0x1810247c8; subkey = caller-supplied adapter path (single caller
+  `0x181021c7c`, struct field +0xb760, `\REGISTRY\MACHINE\` 18-WCHAR prefix stripped at
+  `0x1810229f4`); one open serves all ~15 encoder values. Doc 06 §6: 32 ✅ / 0 ⚠️.

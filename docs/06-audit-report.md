@@ -500,3 +500,17 @@ Two facts fall out of the build, both new to the docs:
   `0x4162fc4`/`0x339104`, both `call 0x314bb0` → GOT `0x58805d8` → `.rela.plt` symbol `getenv`).
   `RUBIN` is absent from 595, dating that enum's addition to between 595 and 620. Doc 06 §6: 32 ✅ /
   0 ⚠️, with the compiler-knobs row corrected per doc 39.
+- **Round 34 additions (this pass):** new `docs/40-env-knob-census.md` — replaces doc 39's
+  string-guess method with a **string-independent `getenv` census** (resolve `getenv` via
+  `.rela.plt` → GOT → PLT stub, then every `e8 rel32` call to that stub in `.text`, resolving each
+  `lea rdi` argument). Across the five compiler/GL libraries: **96 call sites, 90 literal names** —
+  gpucomp 23/25, nvvm 26/26, glcore 22/24, eglcore 16/16, ptxjit 3/5, each with its verified GOT
+  slot. **16 names the audit never recorded**: `__RM_NO_VERSION_CHECK`, `__RM_ENABLE_VERBOSE_OUTPUT`,
+  `NV_PROFILE_{TIMEOUT,FILE_LIMIT,SIZE_LIMIT}`, `NVVM_IR_VER_CHK`, `NVCL_{ENABLE_PCH,
+  DISABLE_OPENCL_20_PREVIEW_DSE}`, `LIBCLANG_{TIMING,OBJTRACKING,DISABLE_PCH_VALIDATION}`,
+  `AS_SECURE_LOG_FILE`, `FINALIZER_CUBIE`, `FINALIZER_USE_LEGACY_ELF_BUILDER`,
+  `LLVM_OVERRIDE_PRODUCER`, `MIG_DEVICE_UUID`, `NVENC_H264_VBV_HIGH_TARGET`, `XDG_CACHE_HOME`.
+  **Doc 07's "complete env-knobs surface, not a sample" claim is retracted** (its prefix-grep method
+  could not see any of these) — correction appended to doc 07 itself. Safety read recorded in doc 40
+  §4: no new performance lever; `__RM_NO_VERSION_CHECK` is the one knob here not safe to experiment
+  with. Doc 39 §6's "other libraries not re-scanned" limit is closed.

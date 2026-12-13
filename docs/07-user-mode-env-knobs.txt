@@ -175,3 +175,30 @@ EGL_nvidia, glsi, ngx and encode (the last two carry only the signature/tools-in
 `NVIDIA_TOOLS_INJECTION_64` and `__NV_SIGNED_LOAD_CHECK`); libcuda.so (101 MB, 608 `cu*` exports) has
 **none** — CUDA tuning goes through API attributes (cuFuncSetAttribute etc.), not env vars. So
 `03-optimization-opportunities.md` Tier 0 is the complete env-knobs surface for this stack, not a sample.
+
+================================================================================
+## CORRECTION (2026-12-13, doc 40) — this file was a SAMPLE, not a census
+================================================================================
+The method line at the top is the flaw: grepping for `^(__GL_|__NV_|NVIDIA_|__EGL_|__VK_)`
+can only find names that begin with a prefix one already expects. Doc 40 replaced it with a
+string-independent method — resolve `getenv` through `.rela.plt` -> GOT -> PLT stub, then find
+EVERY `e8 rel32` call to that stub in `.text` and recover each argument. Result: 96 call sites
+in the five compiler/GL libraries, 90 literal names.
+
+Consequences for this file:
+  * "libnvidia-gpucomp.so ... (shader compiler — none)"   -> 23 literal knobs, incl. NVOMEGA_KNOBS,
+        LIBNVVM_DISABLE_CONCURRENT_API, NVVM_IR_VER_CHK, FINALIZER_CUBIE,
+        FINALIZER_USE_LEGACY_ELF_BUILDER, LLVM_OVERRIDE_PRODUCER, (inherited LLVM: MAKEFLAGS,
+        LLVM_IGNORED_ENV_VAR, HOME, PATH, PWD, TMPDIR)
+  * "libnvidia-nvvm.so ... (NVVM IR — only predefined macros)" -> 26 literal knobs, incl.
+        LIBNVVM_DISABLE_CONCURRENT_API, NVVM_IR_VER_CHK (x2), NVCL_ENABLE_PCH,
+        NVCL_DISABLE_OPENCL_20_PREVIEW_DSE, LIBCLANG_{OBJTRACKING,TIMING,DISABLE_PCH_VALIDATION},
+        AS_SECURE_LOG_FILE, LLVM_OVERRIDE_PRODUCER
+  * "libnvidia-ptxjitcompiler.so ... (PTX JIT — none)" -> FINALIZER_CUBIE (x2)
+  * glcore / eglcore gain __RM_ENABLE_VERBOSE_OUTPUT, __RM_NO_VERSION_CHECK, NV_PROFILE_TIMEOUT,
+        NV_PROFILE_FILE_LIMIT, NV_PROFILE_SIZE_LIMIT, NVENC_H264_VBV_HIGH_TARGET,
+        MIG_DEVICE_UUID, XDG_CACHE_HOME
+  * the closing claim "Tier 0 is the complete env-knobs surface ... not a sample" is RETRACTED.
+        It is a sample of the prefixed families; doc 40 is the census (with its own stated limits:
+        6 table-driven call sites, getenv as the only lookup API, and libcuda/nvoptix/32-bit not
+        scanned in that pass).

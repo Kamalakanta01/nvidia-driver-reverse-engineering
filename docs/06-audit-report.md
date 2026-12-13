@@ -583,3 +583,13 @@ Two facts fall out of the build, both new to the docs:
   **cross-version delta** (FINALIZER_*/NVENC_*/4 hashed channels are 620-only no-ops on 595;
   full-.run Linux totals 1,010/978/203); **params** 44 live vs 8 in doc 02 (all reload-gated).
   Corrections appended to docs 02/03/04/31/38/39/41/44. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 41 additions (this pass):** new `docs/47-nvomega-knob-grammar-and-registry.md` —
+  NVOMEGA_KNOBS grammar/types fully recovered from gpucomp's help blob (case-insensitive,
+  `~`/whitespace/`{}`/quote rules; 13 types incl. Budget/When/StrL; range + `..` forms);
+  527-entry descriptor table at `0x77c3aa0` decoded to field level {type, flags, default-ptrA,
+  name-len, default-ptrB, hash}; dual-table getter (`0x2d6f330`: written table wins iff entry
+  byte 0 nonzero, else defaults at `[obj+0x20]`); slot-77 setter located to parser `0x2d77ff0`
+  (via wrapper `0x514cfb0`), exact store not isolated. **Names are hash-bound** — MD5 rejected
+  for 7 slot-77 candidates against both blob prefixes; static name enumeration is impossible
+  without the hash + dictionary or live probing. Doc 39 §6 narrowed accordingly. Doc 06 §6:
+  32 ✅ / 0 ⚠️.

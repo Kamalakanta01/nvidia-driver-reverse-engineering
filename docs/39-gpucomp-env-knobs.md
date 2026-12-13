@@ -116,3 +116,10 @@ which dates that enum's introduction.
 3. **§6 knobs-file limit — closed by doc 46 §2.3**: there is no fixed path. Sources chain
    env → caller options → registry slot 77 (`0x2d6f320`, empty by default → no file read).
    `NVOMEGA_KNOBS` grammar partially recovered from gpucomp's own help text.
+
+## ADDENDUM (2026-12-13, doc 47) — §6 limits narrowed
+
+§6 said "value syntax was not recovered — only that it is read". Doc 47 recovers the full
+grammar/types from the help blob (RVA 0x5349cb8) and decodes the 527-entry descriptor format.
+Valid knob *names* remain hash-bound (16-byte hash-like keys; MD5 rejected) — a proven limit.
+The knobs-file path question is closed (doc 46 §2.3: runtime slot 77, no fixed path).

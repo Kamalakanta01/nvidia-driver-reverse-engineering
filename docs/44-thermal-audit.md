@@ -276,14 +276,21 @@ frequency cap, 12-thread 120 s burns, fan policy live. At **2.8 GHz cap**
 At **2.5 GHz** (avg 2470 MHz): **66–67 °C plateau**, fans AUTO throughout.
 vs uncapped Run B (97–100 °C): the cap, not the fan policy alone, is what meets
 ≤90 °C at 12 threads. Cost ≈15 % (2.8) / ≈24 % (2.5) all-core frequency.
-Persistent form: `cpu-powercap.service` (oneshot at boot, after PPD) —
-install via `~/powercap-install.sh` in a desktop terminal; revert with
-`sudo systemctl disable --now cpu-powercap.service` + boost restore +
+Persistent form: `cpu-powercap.service` (oneshot at boot, after PPD;
+boost=0 + `scaling_max_freq=2800000` all policies, written twice 2 s apart) —
+installed via `~/powercap-install.sh` in a desktop terminal (verified:
+`enabled`+`active`, boost=0, all policies 2800000). Revert:
+`sudo systemctl disable --now cpu-powercap.service`, then
+`echo 1 | sudo tee /sys/devices/system/cpu/cpufreq/boost` and
 `powerprofilesctl set balanced`. Caveat: switching PPD profiles afterwards
 rewrites `scaling_max_freq` — re-run `sudo systemctl restart cpu-powercap.service`
-after profile switches. (First test run produced no samples due to a bash
-`local`-expansion bug in the sampler — reproduced, fixed, rerun; restore
-behavior was verified correct even in the failed run.)
+after profile switches. **Final proof with the service active** (12-thread,
+120 s): peak **82.2 °C**, plateau **74–75 °C**, avgMHz 2769 in every sample
+(zero throttle dips), GPU ≤47 °C, exactly **1 switch cycle** (anticipatory
+MAX at 76.0 °C on fast rise → AUTO at 72.5 °C after) — all targets met.
+(First test run produced no samples due to a bash `local`-expansion bug in
+the sampler — reproduced, fixed, rerun; restore behavior was verified
+correct even in the failed run.)
 
 **Skipped:** package watts (RAPL/turbostat need root), room ambient (unmeasured),
 audibility grading (user's ears at the MAX test), DKMS manual-PWM curves (MAX

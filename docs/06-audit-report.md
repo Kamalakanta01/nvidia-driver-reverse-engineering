@@ -719,3 +719,10 @@ Two facts fall out of the build, both new to the docs:
   Helper-return class: unobserved in every proven pair across 4 tracker generations (all
   intra-function slot flow). Combined proven ≥171/336, standing mismatches 2 (EnableCE,
   DriverDate). Registry tracking closes at method-limit level. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 59 additions (this pass):** new `docs/66-shape-aware-arm64-closure.md` — shape-aware
+  slot keys (base-reg+disp, versioned identities) over all 93 ARM64 sites: **69 MATCH /
+  1 MISMATCH / 23 unresolved** (was 47/0/46 token). nvapia64_impl 0/19 → 14/19 (struct-field
+  phk [x26+0xd0] hand-walked MATCH); nvd3dumax 18, nvwgf2umax 12. New mismatch: dbInstaller
+  PathPrefix (retracted pairing). EnableCE now unresolved (retraction stands). Combined
+  proven **≥193/336**, standing mismatches **2**. Doc 65 §4 memory-resident class closed
+  for ARM64. Doc 06 §6: 32 ✅ / 0 ⚠️.

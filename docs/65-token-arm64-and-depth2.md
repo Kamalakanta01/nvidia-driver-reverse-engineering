@@ -68,3 +68,11 @@ persisted per-site in early runs) — floors only, stated everywhere.
 - Nothing written to any registry (read-only).
 
 Doc 06 §6: 32 ✅ / 0 ⚠️.
+
+## ADDENDUM (2026-12-13, doc 66) — §4's memory-resident class resolved for ARM64
+
+Shape-aware slot keys (base-register + displacement) prove 69/93 ARM64 sites (was 47):
+the "memory-resident" handles were struct-field slots off callee-saved base registers
+(hand-walked in nvapia64_impl: phk=[x26+0xd0], query ldr x0,[x26+0xd0]). §3's ARM64 row
+superseded: 69 MATCH / 1 mismatch (dbInstaller PathPrefix, new) / 23 unresolved.
+Combined proven ≥193/336. x64 shape-aware pass not run (doc 57 anchored sim covers exemplar).

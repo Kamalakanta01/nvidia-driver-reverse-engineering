@@ -704,3 +704,11 @@ Two facts fall out of the build, both new to the docs:
   confirmed artifacts). Combined proven core **≥168/336**, standing mismatches **2**.
   Remaining ~165 unresolved are x64/ARM64 entry-anchor + helper-return classes (doc 57).
   Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 57 additions (this pass):** new `docs/64-token-interprocedural-x64.md` — token-based
+  interprocedural BFS (handle identity tokens threaded through regs/slots, helpers inlined
+  depth-1) over all 214 x64 sites: **72 MATCH / 0 MISMATCH / 142 unresolved**, independent
+  corroboration of doc 51's offset tracker (99). First-event aggregation bug initially faked
+  17 mismatches (incl. hand-proven sites) — fixed by aggregating all path events. Helper-return
+  threading: no proven pair actually needs it (all resolved pairs are intra-function slot flow
+  under token semantics too). Combined proven ≥168/336, standing mismatches 2.
+  Doc 06 §6: 32 ✅ / 0 ⚠️.

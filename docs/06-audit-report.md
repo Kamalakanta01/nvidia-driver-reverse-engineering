@@ -567,3 +567,19 @@ Two facts fall out of the build, both new to the docs:
   (`CUDA_FORCE_PRELOAD_LIBRARIES`). Windows grand total now **1,493 sites / 1,290 literal** across
   all 96 importing binaries. Doc 44 §4 limit closed (correction appended there). Doc 06 §6:
   32 ✅ / 0 ⚠️.
+- **Round 40 additions (this pass):** six parallel read-only subagent sweeps synthesised as
+  **`docs/46-agent-sweep-synthesis.md`** (all load-bearing claims re-run by the main agent).
+  Headline corrections: **doc 31's x64 tag count is 11, not 9** (DXILCOMP@0x165d00, PROFAGGR@
+  0x165dd5, RTCORECP@0x165e1a — main-agent movabs recount) and doc 38's comparison falls with it
+  (x64 is the superset; PROFAGGR is not x86-only); doc 41's "104 distinct" → 45 distinct names;
+  doc 39's ladder omits ADA_8_9 (27 entries) and the whole ladder is absent in 595; doc 44 §3's
+  "Windows-only" families exist on Linux (libcudadebugger 319/316 in 620). New surface:
+  **registry census** (91 binaries, 2,164 sites, 205 strict value names, overlap with env =
+  exactly 2 names; `TdrLevel` read by CUDA/OpenCL runtime; encoder/TDR knobs in UMD with
+  unrecovered hive path; NGX channel mapped); **perf ctrl census** (16 defined/13 dispatched,
+  RATED_TDP FORCE_EXCEED as only candidate lever, NVSMI_PSTATE_LOCK narrowed to one internal
+  setter); **live cache measured** (154 MiB = 15% of default — doc 03 Tier 0 #1 not binding;
+  128 MiB `/.nv/` cap; knobs-file = runtime slot 77, no fixed path — doc 39 §6 closed);
+  **cross-version delta** (FINALIZER_*/NVENC_*/4 hashed channels are 620-only no-ops on 595;
+  full-.run Linux totals 1,010/978/203); **params** 44 live vs 8 in doc 02 (all reload-gated).
+  Corrections appended to docs 02/03/04/31/38/39/41/44. Doc 06 §6: 32 ✅ / 0 ⚠️.

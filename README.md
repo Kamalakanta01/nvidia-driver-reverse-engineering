@@ -10,7 +10,7 @@ tokens) is committed.
 
 | | |
 |---|---|
-| Documents | 45 markdown reports, 3 data tables, 2 TSV inventories |
+| Documents | 46 markdown reports, 3 data tables, 2 TSV inventories |
 | Audit matrix | 32 verified coverage rows, 0 unverified (`docs/06-audit-report.md` §6) |
 | Corrections | 7 retractions recorded, each with its reason (§8) |
 | Artefacts | Windows ARM64 621.47 (2 installers), Linux 620.85.02 `.run`, live 595.112.07 system |
@@ -108,6 +108,7 @@ superseded, a new document says what it replaces and why (§8).
 | `43-profaggr-callees-and-layouts.md` | `PROFAGGR` callees walked: MSVC vector reserve + shrink-to-fit, full 0x44-byte object layout, and the 32-vs-40-byte stride split (corrects doc 42)|
 | `44-windows-pe-knob-census.md` | the Windows PE knob census: 887 env-lookup sites, 740 literal / 248 distinct names across 96 `Display.Driver` binaries (`CUDA_AMODEL_*`, `NV_CUDA_*`, hashed channels) |
 | `45-arm64ec-hybrid-knob-census.md` | the ARM64EC hybrid census via EC dispatch stubs: +606 sites / 550 literal; Windows grand total 1,493 sites / 1,290 literal |
+| `46-agent-sweep-synthesis.md` | six-agent sweep synthesis: registry census (2,164 sites), perf-ctrl census, live cache measurement, cross-version delta — and corrections to docs 02/03/04/31/38/39/41/44 |
 
 ### CUDA, UMD and exports
 
@@ -199,6 +200,9 @@ Credibility rests on these being visible rather than quietly fixed:
 | 6 | "complete env-knobs surface" (07) | retracted; doc 40 is the census | same method flaw |
 | 7 | 6 literature claims (09, re 05) | corrected with primary-text quotes | papers vs blog summaries |
 | 8 | "libcuda has no env knobs — CUDA tuning goes through API attributes" (07) | 104 literal names (x86-64) + 95 (32-bit) (41) | prefix-grep only saw `__GL_*`-style prefixes, never `CUDA_*` |
+| 9 | x64 compiler has 9 tags, DXILCOMP swapped for RTCORECP (31); x86 has PROFAGGR uniquely (38) | **11 tags** — DXILCOMP, PROFAGGR and RTCORECP all present; x64 is the superset (46) | walk stopped at the first new tag |
+| 10 | libcuda reads "104 distinct env names" (41) | 104 literal call sites, **45 distinct names** (46) | sites counted as names |
+| 11 | shader cache "gets pruned → recompiles every launch" (03) | live cache is 154 MiB (15% of default), 6-month-old entries intact; bucket churn, not size (46) | mechanism asserted, never measured |
 
 ## 9. Known limits
 
@@ -347,8 +351,8 @@ A PR is ready when all of these are answerable "yes":
 
 These are genuine gaps, good first contributions:
 
-- **Registry-knob census** (`RegQueryValue*` IAT xrefs) — the remaining uncensused Windows
-  surface (in progress via the parallel agent sweep; synthesis will land as a numbered doc).
+- **Encoder-registry hive paths** (doc 46 §2.1: `NvEncDisableTDR` et al. — names recovered, key
+  paths not) and **handle-exact registry dataflow** for the 93 inferred pairs.
 - **`NVOMEGA_KNOBS` value syntax and knobs-file path** (doc 39 §6) — needs controlled experiments on
   a throwaway install.
 - **Windows miniport/NDIS internals** and **`nvpcf.sys` body** (doc 06 §6 rows ④/⑤).

@@ -54,10 +54,14 @@ die→heatsink path conducts; a catastrophically bad paste job does not look lik
    the classic post-repaste regression); no protective film left on the coldplate; thin,
    small paste amount (laptop die is small); fins cleaned root-out with a brush —
    blowing with canned air packs dust into fin roots instead of removing it.
-5. **Minor:** 6.6 GiB RAM with ~3 GiB swap used (`kswapd0` active) adds burst load;
-   closing tabs/apps helps a little. Boot log shows an ACPI firmware bug
-   (`Invalid critical threshold (-274000)`) — noise, not the cause. No kernel thermal
-   errors, no throttling log spam under load; throttling is firmware/SMU-side.
+5. **Memory pressure (d) — the stutter cause, separate from thermals.** Under
+   parallel agent jobs: available RAM 236 MiB of 6.6 GiB, swap 7.0/7.3 GiB used,
+   memory PSI some avg10 ≈ 20 %, `vmstat` iowait 49 % with heavy si/so — the disk
+   swap thrash, not the profile, dominated perceived stutters then. Power-saver
+   adds slow burst ramp on top (EPP `power`, 3.3 GHz cap; no undervolt involved).
+   Relief is finishing/closing jobs or more RAM; fan policy cannot fix it. Boot
+   log also shows an ACPI firmware bug (`Invalid critical threshold (-274000)`) —
+   noise, not a cause. No kernel thermal errors; throttling is firmware/SMU-side.
 
 ## Fixes (tiered, smallest first)
 
@@ -213,6 +217,85 @@ buttons) → clean-room Linux implementation of our own (likely an `hp-wmi`
 board-params patch for 88DD, DKMS), personal use only, no HP code or binaries
 redistributed. Only worth doing if the `pwm1_enable=0` MAX experiment above
 fails — if the BIOS answers that, the implementation is already done.
+
+## Dynamic fan policy (implemented + proven, 2026-12-13)
+
+`~/fan-policy.py` (uses `~/omen-fan-control/fanhw.py` for hwmon writes; group-write
+via the udev rule, no sudo at runtime). Poll 2 s. Inputs: k10temp CPU, ACPI zone,
+dGPU temp (nvidia-smi), loadavg in logs, rate-of-rise over ~10 s.
+
+- **MAX when:** CPU ≥ on-threshold sustained 10 s (short bursts ignored), **or**
+  CPU ≥ 75 °C rising ≥ 3 °C/10 s (anticipation), **or** ACPI ≥ 95 °C, **or**
+  GPU ≥ 82 °C with CPU ≥ 72 °C. **AUTO when:** CPU ≤ off-threshold (on − 8 °C)
+  and min dwell met. Every switch logged to `~/fan-policy.log` with temp/load.
+- **Presets:** `quiet` 88/80 °C dwell 30 s · `balanced` 82/74 °C dwell 20 s ·
+  `max-cooling` 75/67 °C dwell 10 s. Trade-off is noise and how close to the
+  ~100 °C ceiling sustained loads run; MAX/AUTO are the only hardware states.
+- **Fail-safe:** sensor error → restore AUTO + exit; SIGTERM/SIGINT/close →
+  restore AUTO (verified). A watchdog companion (`fan-policy.py --watchdog <pid>`,
+  heartbeat + pid-death check every 2 s) covers **SIGKILL**: verified
+  2026-12-13 — daemon `kill -9` at MAX, watchdog logged `daemon died ->
+  restored AUTO` within ~4 s, `pwm1_enable=2`. dGPU temp **and power** are
+  policy inputs + switch-log fields (`gpu=39.0C/3.78W`); GPU ≥82 °C or ≥40 W
+  with CPU ≥72 °C counts as hot. Manual revert:
+  `python3 -c "import sys; sys.path.insert(0,'$HOME/omen-fan-control'); from fanhw import OmenFans; OmenFans().set_mode('auto')"`
+  Drift: each tick re-applies desired mode if firmware state differs.
+  Decision logic unit-proven by `--selftest` (8 cases: cold, burst-ignore,
+  sustained-on, fast-rise (10 s and 5 s windows), dwell-blocked off, dwell-met
+  off, sensor-error → AUTO).
+
+**Proof runs (balanced profile, policy active, 5 s samples):**
+
+| Run | Load | Switches | CPU result | Freq |
+|---|---|---|---|---|
+| A | 6-thread SMT-off, 120 s | 2 (auto→max at 79.4 °C anticipatory, max→auto at 73.9 °C after) | plateau 85–89 °C, one transient 96.5 °C sample, ended ~89.8 °C | held ~3.27 GHz, no crashes |
+| B | 12-thread, 120 s | 1 (auto→max during ramp) | 97–100 °C plateau even at MAX — chassis/TDP ceiling | mostly ~3.3 GHz, one 2.5 GHz sampled dip, **no 1.3 GHz crash** (stock combined test crashed to 1.33 GHz) |
+
+Verdict vs targets: **≤90 °C sustained met for 6-thread and realistic bursty
+loads** (Run A, plus earlier GUI-Smart live cycle 82→MAX→76 °C under real load);
+12-thread saturated all-core exceeds it on this chassis even with fans at MAX —
+cap sustained jobs at 6 threads (`make -j6`) for >60 s work. GPU-only and idle
+MAX tests: GPU −2…−4 °C under MAX with no CPU load change. MAX existence also
+proves the fans physically spin (temperature responds) — BIOS F2 fan test is
+now only a future-failure diagnostic, not needed to prove spin.
+
+**Apply / revert:**
+```
+python3 ~/fan-policy.py --preset balanced &     # apply (log: ~/fan-policy.log)
+kill <pid>                                       # revert (SIGTERM restores AUTO)
+powerprofilesctl set balanced                    # responsive default profile
+powerprofilesctl set power-saver                 # battery/idle only (slow ramp)
+```
+GUI alternative (same writes, threshold slider, restores AUTO on close):
+`python3 ~/omen-fan-control/omen_fan_gui.py` — do not run both at once.
+
+**Sustained-power tier (tested 2026-12-13 via desktop-terminal sudo):** boost off +
+frequency cap, 12-thread 120 s burns, fan policy live. At **2.8 GHz cap**
+(readback quantizes per-policy, burn avg 2769 MHz): fell from hot start to a
+**73–75 °C plateau for ~95 s**, zero freq dips; fans AUTO for most of it.
+At **2.5 GHz** (avg 2470 MHz): **66–67 °C plateau**, fans AUTO throughout.
+vs uncapped Run B (97–100 °C): the cap, not the fan policy alone, is what meets
+≤90 °C at 12 threads. Cost ≈15 % (2.8) / ≈24 % (2.5) all-core frequency.
+Persistent form: `cpu-powercap.service` (oneshot at boot, after PPD) —
+install via `~/powercap-install.sh` in a desktop terminal; revert with
+`sudo systemctl disable --now cpu-powercap.service` + boost restore +
+`powerprofilesctl set balanced`. Caveat: switching PPD profiles afterwards
+rewrites `scaling_max_freq` — re-run `sudo systemctl restart cpu-powercap.service`
+after profile switches. (First test run produced no samples due to a bash
+`local`-expansion bug in the sampler — reproduced, fixed, rerun; restore
+behavior was verified correct even in the failed run.)
+
+**Skipped:** package watts (RAPL/turbostat need root), room ambient (unmeasured),
+audibility grading (user's ears at the MAX test), DKMS manual-PWM curves (MAX
+works; not pursued), systemd autostart/watchdog for SIGKILL (documented above),
+boost-off service (tier 2 in audit; unnecessary now that balanced + Smart fans
+hold temps — install only if balanced idle still annoys, via desktop-terminal
+sudo prompt), BIOS update (F.24 → check HP changelog first).
+**Residual risk:** policy acts only while daemon+watchdog live (both must die
+for fans to stay pinned at MAX — noisy, safe); RPM readback is broken so nobody
+can verify RPM, only mode+temp;
+12-thread sustained loads will still throttle near 100 °C (freq-held, no crash);
+memory thrash stutters persist independently until RAM pressure eases.
 
 ## Re-verify after any change (30 s)
 

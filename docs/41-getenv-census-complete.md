@@ -207,3 +207,13 @@ Doc 41 retracted doc 07's Linux negatives (libcuda/ml/rtcore/fbc). The Windows c
 shows the pattern was worse there: the Windows `nvcuda*`/`nvopencl*` binaries are the *tooling*
 side's biggest knob readers (`nvcudaa64` 237 sites, `nvopencla64` 257), with 207 names absent from
 docs 00–43 — including the `CUDA_AMODEL_*` family and 29 hashed channels in one DLL.
+
+## CORRECTIONS (2026-12-13, doc 46)
+
+1. §3 "reads 104 distinct env names" (libcuda) is wrong: 104 literal **call sites**, **45
+   distinct names** (recount). §5's table row "104 literal names" should read likewise.
+2. Totals are pkg-extraction-scoped: the full `.run` adds `libcudadebugger` (319/316) etc. →
+   **1,010 sites / 978 literal / 203 distinct** (agent-1 census). `FINALIZER_*`, two `NVENC_*`
+   knobs and four hashed `CUDA_<hex>` names are **620-only** — no-ops on the installed 595.
+3. `FINALIZER_CUBIE` in gpucomp is a dump-to-file knob (`fopen(value,"wb")`), not "finalizer
+   path selection" as §3 phrased it.

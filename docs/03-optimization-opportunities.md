@@ -93,3 +93,19 @@ All closed; optimization there is NVCPL/NVAPP settings only. Understanding artif
 - RegistryDwords keys are undocumented internals — wrong values can hang the GPU; change one at a time, keep a revert.
 - 1650 Max-Q thermal limits cap clock gains; measure with `nvidia-smi -q -d CLOCK,POWER,TEMPERATURE` under load.
 - Ghidra sessions are ephemeral (re-import on reopen); evidence cited here is in `docs/` + REA ledger.
+
+## CORRECTIONS (2026-12-13, doc 46)
+
+1. **Tier 0 #1 is not currently binding**: the live GL cache is 154 MiB (15% of the 1 GiB
+   default) with 6-month-old entries intact (doc 46 §2.3). Bucket churn, not size, is the
+   observed pressure. The `__GL_SHADER_DISK_CACHE_*` raise is insurance, not a fix.
+2. **128 MiB `/.nv/` cap** (both glcore builds): never point `__GL_SHADER_DISK_CACHE_PATH`
+   at a `/.nv/` path — it would prune *below* current usage. Defaults are already optimal.
+3. **CPU governor framing is stale**: live state is the doc-44 fix (`powersave` + EPP `power`),
+   not "already tuned to performance"; GameMode would undo it — leave its daemon disabled.
+4. **Tier 1**: `NVreg_EnablePCIeGen3` (Kepler-only) and `NVreg_MemoryPoolSize` (ESXi-only)
+   are no-ops on TU117; drop them.
+5. **"No DLSS on Turing (no tensor cores)"** generalises a TU117 chip fact; TU117's Volta NVENC
+   is likewise TU117-specific, not a Turing trait.
+6. New candidate (doc 46 §3 #4): `RATED_TDP` FORCE_EXCEED (`0x2080206f`) — admin-gated, likely
+   no-op at the measured 50 W cap; readback via `0x2080206e` decides before any use.

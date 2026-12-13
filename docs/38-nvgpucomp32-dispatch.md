@@ -103,3 +103,11 @@ doc 42: two 51-insn constructors, a 36-insn teardown, a 4-insn `(end−begin)>>5
 reset, and a 9-insn reciprocal-multiply accessor — a vector-like profiling aggregator over 32-byte
 records. §5's "read at prologue level only" limit is closed; the descriptor page `0x1544d0xx`
 limit stands.
+
+## CORRECTION 2 (2026-12-13, doc 46) — x64 has PROFAGGR too; x64 is the superset
+
+§2's framing ("x86 has every service the x64 build has, plus PROFAGGR"; "DXILCOMP sits before
+LIBNVVMC here [unlike x64]") is wrong. A recount of `nvgpucomp64` (doc 46 §1) shows **11 tags**
+including PROFAGGR and RTCORECP, with DXILCOMP in the same position. So: x64 = 11 (superset),
+x86 = 10 (missing only RTCORECP). This doc's x86-internal enumeration (10 tags, dword-pair
+compares, 128-bit checks, descriptor page) is unaffected. **`PROFAGGR` is not x86-only.**

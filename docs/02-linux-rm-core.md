@@ -89,3 +89,18 @@ to increase the cache size globally, `__GL_SHADER_DISK_CACHE_SIZE` can be set in
 This tree is **620.85.02**; the user's laptop runs **nvidia-open 595.112.07** (verified live, doc 06 §3).
 Source-level module patches must be built from the matching **595.112.07** tag of
 github.com/NVIDIA/open-gpu-kernel-modules.
+
+## CORRECTIONS (2026-12-13, doc 46)
+
+1. **Param inventory was a sample**: live `/proc/driver/nvidia/params` has **44 entries**
+   (verified line count), `modinfo` declares 52 parms (8 not exported). This doc named 8.
+   All `NVreg_*`/UVM changes need a module reload — recorded for completeness, not as levers.
+2. **Perf ctrl census** (source-verified): 16 `NV2080_CTRL_CMD_PERF_*` defined, 13 dispatched;
+   `GET_LEVEL_INFO` v1 / `GPU_IS_IDLE` / `AGGRESSIVE_PSTATE_NOTIFY` are header-only in 595.
+   The boost path is 3-layer (public `0x2080200a` → internal `0x20800a9a` BOOST_SET_2X →
+   GSP), and the 2X struct's `NvBool flags` truncates BOOST_TO_MAX to boolean true.
+3. `SET_AUX_POWER_STATE 0x20802092` and `0x20800a7f` are confirmed-defined (not merely inferred).
+   RPC 172 `CTRL_PERF_LIMITS_SET_STATUS_V2` has no defined NV2080 ctrl ID in 595 headers.
+4. `NVSMI_PSTATE_LOCK` gates one internal ML setter only — **not** locked clocks or persistence
+   mode (doc 46 §2.2). Doc 02's `0x2080205b` wire behaviour is unchanged; the layering runs
+   through the internal client (`pRmApi->Control`).

@@ -100,3 +100,12 @@ No new performance lever for the target laptop appears here either — these are
 knobs. The two families worth a maintainer's caution: the `NV_CUDA_DISABLE_*` switches (change
 launch semantics; unknown side effects) and the hashed `CUDA_<hex>`/`NVDRS_…` channels (meaning
 unknown, do not set). Everything else is diagnostics, paths, or workload-specific configuration.
+
+## CORRECTIONS (2026-12-13, docs 45/46)
+
+1. §3's "Windows-only" families (`CUDA_AMODEL_*`, `NV_CUDA_*`, `CUDBG_*`,
+   `NV_NSIGHT_INJECTION_*`) exist on Linux too — `libcudadebugger` and 595 libcuda/opencl read
+   them. The Windows-only claim survives only for scale (29 hashed channels in `nvcudaa64`).
+2. §4's EC limit is closed by doc 45 (stub-map census, 606/550); distinct-name total is **249**,
+   not 248 (`CUDA_FORCE_PRELOAD_LIBRARIES` is EC-only).
+3. Registry channel censused in doc 46 §2.1: 2,164 sites, overlap with env = exactly 2 names.

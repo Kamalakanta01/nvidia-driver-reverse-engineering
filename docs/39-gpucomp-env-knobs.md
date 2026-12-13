@@ -105,3 +105,14 @@ The same check against the **installed** `libnvidia-gpucomp.so.595.112.07` (94,0
 slot.) So **both knobs are live on the installed 595.112.07 driver**, not just the 620 package. The
 `RUBIN` architecture string is **absent** from 595 — the arch ladder gained it between 595 and 620,
 which dates that enum's introduction.
+
+## CORRECTIONS (2026-12-13, doc 46)
+
+1. **§4 ladder**: `NVVM_ARCH_ADA_8_9` was omitted — the ladder has **27** entries, not 26.
+2. **§7**: "the RUBIN string is absent from 595" understates it — the **entire plain-string
+   `NVVM_ARCH_*` ladder** is absent from the installed 595 gpucomp (raw count 0 in both
+   independent greps). §7's lea address `0x4162fc4` is the REX-less decode; the instruction
+   starts at `0x4162fc3`, and ~0x31 B of stores sit between lea and call in both versions.
+3. **§6 knobs-file limit — closed by doc 46 §2.3**: there is no fixed path. Sources chain
+   env → caller options → registry slot 77 (`0x2d6f320`, empty by default → no file read).
+   `NVOMEGA_KNOBS` grammar partially recovered from gpucomp's own help text.

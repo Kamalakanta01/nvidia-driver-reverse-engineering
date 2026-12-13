@@ -66,3 +66,12 @@ emitter, and the earlier ARM64 gates) — consistent with driver-stack version c
 - Only the entry's compares were walked; each service's handler body (behind the tag) wasn't.
 - The build-id constants are observed as compared values; their formal meaning (build id vs ABI
   cookie) is inferred from their repeated cross-component appearance.
+## CORRECTION (2026-12-13, doc 46) — the tag count is 11, not 9
+
+A main-agent movabs recount of the dispatch at RVA `0x165b50` finds **11 tags**, in order:
+OCGASMCL, LLVMAPIS, NVVMCOMP, IFINALIZ, GLSPIRVC, HOSTTILE, **DXILCOMP** (`0x165d00`),
+LIBNVVMC, NGPUCNTL, **PROFAGGR** (`0x165dd5`, 128-bit check, `call 0x1801b44d0`),
+**RTCORECP** (`0x165e1a`). The original walk stopped at the first new tag (DXILCOMP) and
+described it as swapped for RTCORECP with a different order — both wrong. The build-id
+constants and the entry shape in this doc are unaffected. Doc 38's comparison section falls
+with this one (see its correction).

@@ -739,3 +739,12 @@ Two facts fall out of the build, both new to the docs:
   Combined **≥195/336 (58%)**, standing mismatches 2, unresolved ~139 (memory-resident/EС-stub/
   unanchorable classes). Token/anchored unions remain uncomputed (verdicts unpersisted).
   Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 62 additions (this pass):** new `docs/69-four-method-union-final.md` — the x64
+  four-method union is finally computed from persisted verdicts: offset 99 / anchored 73 /
+  token 72 / shape-aware +2 → **union 107 MATCH of 214**, with a **64-site three-method
+  agreement core** (stack-slot + r11-frame + token prove the same pairing). D3DX (nvgames)
+  flips back to proven (token MATCH; the doc-57 anchored MISMATCH was the outlier);
+  DriverDate stays retracted (offset MISMATCH, unproven elsewhere). Combined standing:
+  ARM64 69 + x64 107 + x86 25 = **≥201/336 (60%) proven**, 2 standing mismatches, 134
+  unresolved classified by obstruction (memory-resident handles, EC-stub stream, unanchorable
+  entries, tainted long-range). Doc 06 §6: 32 ✅ / 0 ⚠️.

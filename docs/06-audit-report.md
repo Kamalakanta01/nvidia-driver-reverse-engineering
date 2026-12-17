@@ -748,3 +748,12 @@ Two facts fall out of the build, both new to the docs:
   ARM64 69 + x64 107 + x86 25 = **≥201/336 (60%) proven**, 2 standing mismatches, 134
   unresolved classified by obstruction (memory-resident handles, EC-stub stream, unanchorable
   entries, tainted long-range). Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 63 additions (this pass):** new `docs/70-shape-aware-x64-residue-negative.md` —
+  shape-aware (doc 66 method, +22 on ARM64) run over the **107 union-unresolved x64 sites**:
+  **1 MATCH / 106 unresolved / 0 mismatch** (the +1 in nvdisps). Decisive negative: the x64
+  residue is NOT struct-field slots (that class yielded 22 on ARM64). It is EC-stub stream +
+  unanchorable entries + deep interprocedural, per doc 69 §3 — now confirmed by exhausting the
+  last untried technique. Shape-aware adds ≤3 x64 sites beyond the 107 union (per-site verdicts
+  never persisted), vs +22 ARM64. Registry verification closed at method level with a measured
+  negative; no further tracker justified without dynamic execution. Standing: 201/336 proven.
+  Doc 06 §6: 32 ✅ / 0 ⚠️.

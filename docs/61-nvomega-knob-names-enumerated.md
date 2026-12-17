@@ -605,3 +605,9 @@ Doc 06 §6: 32 ✅ / 0 ⚠️.
 | 524 | 3 | `UniformMbarrierMode` |
 | 525 | 3 | `UnrolledTexCSECap` |
 | 526 | 3 | `VaryingWarpSyncDiverges` |
+
+## ADDENDUM (2026-12-17, doc 71) — §4/§5 type mapping closed
+
+§4's "type-id → type-name mapping beyond type 8 not proven" is closed (doc 71 §2): full
+descriptor-type semantics over all 527 knobs. §5's "0x2d6d170 internals" closed: std::string
+move-assign, SSO-aware (doc 71 §3).

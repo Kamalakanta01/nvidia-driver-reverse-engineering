@@ -757,3 +757,10 @@ Two facts fall out of the build, both new to the docs:
   never persisted), vs +22 ARM64. Registry verification closed at method level with a measured
   negative; no further tracker justified without dynamic execution. Standing: 201/336 proven.
   Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 64 additions (this pass):** new `docs/71-nvomega-type-mapping-and-store.md` — NVOMEGA
+  type-id mapping **closed**: two enums — a contiguous 12-entry syntax enum (Overwrite..When =
+  0..11, byte-exact gaps) and a 20-slot descriptor type byte (0–0x13) bridged to syntax parsers
+  by the setter handlers. 10 descriptor types semantically identified over all 527 knobs
+  (1=Boolean×245, 3=int×131, 6=Double-factor×77, 18=Budget×43, 8=string×11, …); 10 slots
+  reserved/unused. `0x2d6d170` (doc 58 store) = std::string move-assign (SSO-aware). Closes
+  doc 47 §6 + doc 61 §4/§5 limits. Doc 06 §6: 32 ✅ / 0 ⚠️.

@@ -136,3 +136,11 @@ description strings, decoded by the registry's own copy routine `0x2d6ced0`
 (per-byte: `((17-105i) ^ c) + (-41-73i)`). All 527 names enumerated in doc 61 (slot 77 =
 `KnobsFile` ✓). §3's MD5 rejection was correct but aimed at the wrong model; doc 59 §1's
 six-family search is likewise superseded. Names are statically enumerable after all.
+
+## ADDENDUM (2026-12-17, doc 71) — §6 type mapping closed
+
+§6's "type-id → type-name mapping not proven" is closed: two enums — a contiguous 12-entry
+syntax enum (Overwrite..When = 0..11, byte-exact) and a 20-slot descriptor type byte
+(0–0x13) bridged to syntax parsers by the setter handlers. 10 descriptor types semantically
+identified over all 527 knobs (doc 71 §2); 10 slots reserved/unused. `0x2d6d170` (doc 58's
+store) is a std::string move-assign.

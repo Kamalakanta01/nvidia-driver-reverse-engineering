@@ -10,7 +10,7 @@ tokens) is committed.
 
 | | |
 |---|---|
-| Documents | 71 markdown reports, 3 data tables, 2 TSV inventories |
+| Documents | 72 markdown reports, 3 data tables, 2 TSV inventories |
 | Audit matrix | 32 verified coverage rows, 0 unverified (`docs/06-audit-report.md` §6) |
 | Corrections | 7 retractions recorded, each with its reason (§8) |
 | Artefacts | Windows ARM64 621.47 (2 installers), Linux 620.85.02 `.run`, live 595.112.07 system |
@@ -134,6 +134,7 @@ superseded, a new document says what it replaces and why (§8).
 | `69-four-method-union-final.md` | four-method x64 union from persisted verdicts: 107 MATCH, 64-site three-method agreement core; combined ≥201/336 |
 | `70-shape-aware-x64-residue-negative.md` | shape-aware over the 107 x64 residue: 1 MATCH — proves the x64 residue is EC-stub/unanchorable, not struct-field slots (ARM64's +22 class) |
 | `71-nvomega-type-mapping-and-store.md` | NVOMEGA type mapping closed: contiguous 12-syntax + 20-descriptor enums, 10 types identified over 527 knobs; `0x2d6d170` = std::string move |
+| `72-arm64ec-stream-resolved.md` | **retracts doc 70 §5**: the ARM64EC stream holds 60 more provable registry sites; exact five-method x64 union 168/214; combined **262/336 (78%)** |
 
 ### CUDA, UMD and exports
 

@@ -71,3 +71,10 @@ retracted (doc 51). No site is proven by a method whose own reasoning was later 
 - Nothing written to any registry (read-only throughout).
 
 Doc 06 §6: 32 ✅ / 0 ⚠️.
+
+## SUPERSEDED (2026-12-20, doc 72) — union is 168, not 107
+
+§1's 107-MATCH union covered offset ∪ anchored ∪ token only. Doc 72 adds the ARM64EC-stream
+shape-aware method: **exact five-method union = 168/214** (+60 net from the EC stream, +1 from
+x64 shape). §3's "≥195/336" → **262/336 (78%)**. The per-site persistence gap flagged in §5
+is now closed (all five methods persisted; `union-final.json`).

@@ -764,3 +764,11 @@ Two facts fall out of the build, both new to the docs:
   (1=Boolean×245, 3=int×131, 6=Double-factor×77, 18=Budget×43, 8=string×11, …); 10 slots
   reserved/unused. `0x2d6d170` (doc 58 store) = std::string move-assign (SSO-aware). Closes
   doc 47 §6 + doc 61 §4/§5 limits. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 65 additions (this pass):** new `docs/72-arm64ec-stream-resolved.md` — **retracts
+  doc 70 §5**. Measured, not asserted: the 107 unresolved x64 sites split 81 ARM64EC-hybrid /
+  26 pure-x64; the hybrids' registry calls live in their **ARM64EC stream** (doc 45), invisible
+  to x64 trackers. Running the ARM64 shape-aware tracker on that stream (3 parallel shards,
+  10 hybrid binaries) resolves **60 net-new sites**. Exact **five-method x64 union = 168/214**;
+  combined **262/336 (78%)** proven. Residue 46 x64 (21 hybrid + 25 pure-x64), each with a
+  named obstruction. D3DX confirmed proven (token+shape; anchored outlier). Docs 69/70
+  superseded/retracted accordingly. Doc 06 §6: 32 ✅ / 0 ⚠️.

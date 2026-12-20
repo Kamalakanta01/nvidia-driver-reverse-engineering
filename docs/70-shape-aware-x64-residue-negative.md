@@ -60,3 +60,13 @@ class (1) of doc 69 §3 **empirically closed for x64** (yield 1/107, not the ARM
 - Nothing written to any registry (read-only).
 
 Doc 06 §6: 32 ✅ / 0 ⚠️.
+
+## RETRACTION (2026-12-20, doc 72) — §5's EC-stub claim was wrong
+
+§5 asserted the EC-stub extension "would re-resolve token-method sites, not new ones." That
+was an assertion, not a measurement. Doc 72 measured it: running the **ARM64** shape-aware
+tracker on the hybrids' ARM64EC stream (the stream their registry calls are actually in —
+doc 45) resolves **60 net-new sites** that no x64 method could reach. The x64 residue was a
+*tooling* limit (wrong disassembly stream), not a method limit. This doc's x64 "1/107" stands
+as a measurement of the **x64-stream** methods only; the ARM64-stream result supersedes the
+closure framing in §4.

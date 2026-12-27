@@ -153,7 +153,7 @@ doc 06 §1 is the file count only. Group counts below are entry counts (they inc
 | group | entries | nature |
 |---|---|---|
 | `NvApp` | 619 | UI/app framework — most of the 141 `.png`, 52 `.svg`, 33 `.webp`, 96 `.json`, 31 `.js` assets |
-| `Display.Driver` | 286 | **206 non-asset binaries among the 1,113 files** (166 `.dll`, 28 `.exe`, 6 `.so`, 5 `.bin`) + 12 `.inf` |
+| `Display.Driver` | 286 | **206 non-asset binaries among the 1,113 files** (166 `.dll`, 28 `.exe`, 6 `.so`, 5 `.bin`, 1 `.sys`) + 12 `.inf` |
 | `PhysX` | 84 | legacy PhysX runtime |
 | `NVI2` | 61 | the installer engine itself |
 | `FrameViewSDK` | 55 | capture/replay tooling (incl. `FrameViewKMD.sys`) |

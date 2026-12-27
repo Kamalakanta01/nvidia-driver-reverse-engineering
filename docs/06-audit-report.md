@@ -163,7 +163,7 @@ is **not possible** — only 3 ELF symbols, unlike the host-side `nv-kernel.o_bi
 | Windows plugin ABI (per-plugin entry chains) | ✅ all 5 extracted plugins share `entry(self,reason,ctx)` with `reason==1`→init; ARM64/x64 pairing documented | doc 08 §4 |
 | nvpcf.sys internals | ✅ **chain decompiled** (doc 12 §1): DriverEntry → `WdfVersionBind` + real WDM init `sub_140002798` (PASSIVE_LEVEL gate, double-checked lock, `KeInitializeEvent`×2, `KeInitializeSpinLock`, `ExInitializeRundownProtection`, work-routine registration), cleanup → `sub_140039410` + `WdfVersionUnbind`; the two "stub stages" verified as literal `return 0`. **Not expanded:** the driver *body* (helpers/device-create/PMU interaction) — irrelevant to the Linux target | doc 12 §1 |
 | Installer-A full inventory | ✅ all 1,232 entries categorised (1,113 files + 119 folders; 25 top-level groups; 206 non-asset `Display.Driver` binaries; exactly **7 `.sys`** drivers enumerated) | doc 08 §5 |
-| Display.Driver user-mode binaries | ✅ **208/208 classified** (sha256 + size + marker families in `10-display-driver-inventory.tsv`; 44 unmarked ones identified by role) and **25 export tables parsed** (NVAPI 2-export query-interface shape, CUDA 767, NVML 440, Vulkan 265, `NvCliCompileBitcode` JIT entries, 498 MB `libnvd3d12scax.so`, `libnvidia-gpucomp.so` 121 MB) | doc 10 |
+| Display.Driver user-mode binaries | ✅ **207/207 classified** (206 binaries + 1 catalog; sha256 + size + marker families in `10-display-driver-inventory.tsv`; 44 unmarked ones identified by role) and **25 export tables parsed** (NVAPI 2-export query-interface shape, CUDA 767, NVML 440, Vulkan 265, `NvCliCompileBitcode` JIT entries, 498 MB `libnvd3d12scax.so`, `libnvidia-gpucomp.so` 121 MB) | doc 10 |
 | Non-Display.Driver families | ✅ **202/202 binaries classified** (`11-remaining-inventory.tsv`) + **196 PE headers/export tables parsed**; NvVAD triple + FrameViewKMD + nvhda64a + nvpcf entries/DDK levels confirmed; `nvcpl.dll` 383-export perf-profile API; NvTelemetry endpoint found in JSON (doc 08's DLL-only "no endpoints" claim corrected) | doc 11 |
 | NvTelemetry files | ✅ **all 9 swept** (7 DLLs: only code-signing URLs; `NvTelemetry.json` *does* carry `https://prod.otel.kaizen.nvidia.com/api/v2/reports` + shipped access token, v19.8.6.0, disposition=demand) | doc 11 §3 |
 | Build-path leakage | ✅ **314 unique internal PDB paths** across every PE, verbatim in `pdb-build-paths.txt`; KMD path confirms `r620/r621_44` + `winnext_aarch64_release` — same branch as the GB10 firmware symbols (doc 06 §5) | doc 11 §4 |
@@ -173,6 +173,8 @@ is **not possible** — only 3 ELF symbols, unlike the host-side `nv-kernel.o_bi
 | Windows miniport/NDIS drivers | ✅ all five DriverEntry chains decompiled: `nvhda64a.sys` (PORTCLS `PcInitializeAdapterDriver` + PNP dispatch), `nvvad64a.sys` (`PcInitializeAdapterDriver` + one shared dispatch for DEVICE_CONTROL/CREATE/CLOSE), `FrameViewKMD.sys` (chained DriverEntry after cookie init); the three `nvvad*.sys` variants (x86/x64/ARM64) and `nvlddmkm.sys`/`nvpcf.sys` covered in docs 01/08/11/12 | doc 17 §2 |
 | CUDA terminal layer, implementations **and caller derivation** | ✅ `0x23c478` = the CUDA error-string lookup (105 id-keyed records, keys 0..0x397); the real implementations are the `.data` pointer-table `blr x11` targets — **765/767 exports resolved to 742 distinct bodies** (median 57 insns), converging on shared helpers (`0x62a778` ×746). Ghidra re-review of the terminal region: 7 functions / 0 udf (superseding docs 18+20); its caller context derived — one 1,208 B function called by one 48 B wrapper with **4,238 call sites** passing the static strings "CUDA" and "Requested stack size exceeds limit" ⇒ **the terminal block is the CUDA diagnostic formatter, not a command dispatcher**; of its 12 indirect calls, 2 slots resolve to `0x2c89f0` (96 insns) / `0x2c8c20` (26 insns), 1 is a flag word, 9 are interface calls whose arguments are now statically known | doc 18 §1, doc 19 §1–2, doc 20, doc 21, doc 22, doc 23 |
 | Export-body walk (nvcudaa64 / nvml / glcore) | ✅ 1,233 export bodies censused (extents, call sets, strings) + largest bodies decompiled per family; cross-build architecture validated | doc 24 |
+| Kernel-registry settings surface of `nvlddmkm.sys` (ARM64 621.47) | ✅ **98 setting names enumerated** (95 new beyond the third-party lead, 3 exact corroborations); builder isolated @ `0x1417f6b48` (PAGE_DD), `{name,dest,default}` × 0x18 layout verified, 18 entries extracted, handoff helpers characterized | doc 74, doc 76 |
+| Artificial performance/capability blocks map | ✅ 10 software-enforced blocks cataloged with TU117 applicability rated; ReBAR gate verified at source level (595.112.07 `nv-pci.c`), CUDA Force-P2 control path disassembled in our 620.85.02 binary (ctrl `0x802009`/`0x802004`) | doc 75 |
 | **Open (with reason)** | ① real-game / real-workload perf measurement and per-knob A/B — needs games and the user's own timings, not reproducible here; ② applying the safe changes to the live system (env vars, `-pm 1`) — a system change awaiting the user's go-ahead; ③ decompiling *internals* of the 409 classified binaries / nvpcf / gpucomp+nvvm — classification, identity hashes and API surfaces complete (docs 10/11); the compiler fully decompiled to function level (doc 15); the UMD DDI chain walked end-to-end (docs 15 §2, 16 §1–2, 17, 19) and its terminal region measured to its structural terminus (doc 20: 2/16 indirect calls statically resolvable, 14 runtime-interface). The remaining closed code is the *callees* of those entry points (8 NVAPI_Thunk helpers, the `0x1240510`/`0x15a6480` shared helpers) plus the 767 `nvcuda64` / 440 `nvml` export bodies — where the pattern is established (thin API → thunk → table-driven interior) and further bulk work would add rows, not findings; ④ Windows miniport/NDIS full internals — only relevant to a Spark/Windows machine the user does not have; ⑤ symbolic GSP-RM analysis — impossible (3 firmware symbols). |
 
 ## 7. Verification round 2 — the remaining claims, now evidence-backed
@@ -288,7 +290,8 @@ Two facts fall out of the build, both new to the docs:
   (0x513650) decompiled as a **nine-tag compiler-service dispatcher** (`GLSPIRVC`, `NVVMCOMP`,
   `HOSTTILE`, `RTCORECP`, `NGPUCNTL`, `LIBNVVMC`, `LLVMAPIS`, `OCGASMCL`, `IFINALIZ`) returning
   function tables, with callers = glcore + eglcore and the Windows counterpart being the nine
-  `NvCli*` exports on `nvvma64.dll` (doc 10). Doc 06 §6 now: 29 ✅ / 1 ⚠️.- **Round 8 additions (this pass):** new `docs/15-compiler-tables-and-umd-ddi.md` — the remaining
+  `NvCli*` exports on `nvvma64.dll` (doc 10). Doc 06 §6 now: 29 ✅ / 1 ⚠️.
+- **Round 8 additions (this pass):** new `docs/15-compiler-tables-and-umd-ddi.md` — the remaining
   five gpucomp tables' ~65 bodies decompiled (accessor ladders with arithmetic size steps = generated
   specializations; two homogeneous opcode families; the CUDA-module builder `0x557f10` with
   `"cuda-module-"` / `"Failed to create binary"`; shared helpers `0x480ebe0`, `0x4810000`,
@@ -819,3 +822,29 @@ Two facts fall out of the build, both new to the docs:
   ZwOpenKey x25 etc., concentrated in PAGE_K registry-service module (sample fn 0x141ad6f00).
   Open: full ~92-entry extraction (CFG-aware dataflow needed), final table storage, exact reader
   loop. Doc 06 §6: 34 ✅ / 0 ⚠️.
+- **Round 70 additions (this pass):** harsh full-verification pass over all docs (four parallel
+  auditors: per-doc groups 00–25 / 26–51 / 52–76 + cross-doc/privacy). Corrections applied, each
+  verified against ground truth first:
+  1. §6 matrix gained the two rows above (kernel-registry settings surface, docs 74/76; artificial
+     blocks, doc 75) — Rounds 68/69 tallies (33/34) had incremented without matrix rows; the rows
+     now exist and the matrix stands at **34 ✅ / 0 ⚠️**, making those tallies correct retroactively.
+  2. "208/208 classified" → **207/207** (doc 06 §6, doc 10 title/§1/conclusion, README): the TSV
+     has 207 data rows (166 dll + 28 exe + 6 so + 5 bin + 1 sys + 1 cat), and its file set is
+     byte-identical to the actual `Display.Driver` binary-type files (diff verified). "208" was an
+     off-by-one (header-row count). "206 non-asset binaries" (doc 06 §1, doc 08) is correct:
+     207 entries − 1 `.cat` catalog.
+  3. doc 08 §5 breakdown "(166 .dll, 28 .exe, 6 .so, 5 .bin)" summed to 205 — added the missing
+     "1 .sys" (`nvlddmkm.sys`) so it sums to 206. "286 entries" re-verified: 272 files + 14 folders.
+  4. doc 40 title "four compiler libraries — 14 knobs" → "five … 16 names (14 driver knobs +
+     MAKEFLAGS/TERM)": its own table lists five libraries and §3 lists 16 names; README already
+     said five/16.
+  5. doc 69 §2 got an appended correction note: its standing table (201 proven / 134 unresolved /
+     "2 standing") predates doc 72's ARM64EC resolution; final is 262 + 74 = 336. Old text kept
+     verbatim per the no-silent-edits rule.
+  6. README: retractions count 7 → 11 (matches its own §8 table), stale "40 reports" → 76,
+     audit-matrix row 32 → 34, §13 got an explicit carve-out that vendor build-machine usernames
+     inside quoted PDB-path evidence are findings, not privacy leaks.
+  7. Known historical drift, noted not rewritten: round-log entries 5–8 are out of numeric order
+     and Round 5's tally (29 ✅ / 1 ⚠️) is the only non-zero ⚠️ in the log, superseded by Round 8.
+     Tally convention: "Doc 06 §6: N ✅" = the §6 matrix's ✅ row count at that round.
+  Doc 06 §6: 34 ✅ / 0 ⚠️.

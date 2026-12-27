@@ -42,6 +42,11 @@ retracted (doc 51). No site is proven by a method whose own reasoning was later 
 | x86 | 25 (docs 60/63) | 0 | 4 |
 | **total** | **201 (60%)** | **2 standing** | **134** |
 
+> **Correction (verification round):** this table predates doc 72's ARM64EC resolution. Final
+> standing: **262 proven + 74 unresolved = 336**; the PathPrefix mismatch site is classified in
+> doc 72 (and the mismatch column here sums to 3, not the "2 standing" printed). Original text
+> kept verbatim per the no-silent-edits rule.
+
 ## 3. Residue classification (134 unresolved, by obstruction)
 
 1. **Memory-resident handles** — struct/heap lineage beyond frame-local slots (x64 majority;

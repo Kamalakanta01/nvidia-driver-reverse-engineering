@@ -11,8 +11,8 @@ tokens) is committed.
 | | |
 |---|---|
 | Documents | 76 markdown reports, 3 data tables, 2 TSV inventories |
-| Audit matrix | 32 verified coverage rows, 0 unverified (`docs/06-audit-report.md` §6) |
-| Corrections | 7 retractions recorded, each with its reason (§8) |
+| Audit matrix | 34 verified coverage rows, 0 unverified (`docs/06-audit-report.md` §6) |
+| Corrections | 11 retractions recorded, each with its reason (§8) |
 | Artefacts | Windows ARM64 621.47 (2 installers), Linux 620.85.02 `.run`, live 595.112.07 system |
 | Licence | prose CC BY 4.0, scripts MIT |
 | Status | actively maintained; contributions welcome (§12) |
@@ -61,7 +61,7 @@ copies — see §10.
 ## 4. Repository map
 
 ```
-docs/       40 reports + 3 raw tables + 2 TSV inventories — the audit itself
+docs/       76 reports + 3 raw tables + 2 TSV inventories — the audit itself
 tools/      reproduction scripts; venvs, Ghidra and NVIDIA's source tree are git-ignored
 README.md   this file
 ```
@@ -88,7 +88,7 @@ superseded, a new document says what it replaces and why (§8).
 | `07-user-mode-env-knobs.txt` | env-var inventory per library, with a correction appended at the end |
 | `08-windows-side-components.md` | containers, NVCPL, plugin ABI, installer census |
 | `09-literature-verification.md` | doc 05's claims checked against the papers — 6 corrections |
-| `10-display-driver-user-mode-survey.md` (+ `.tsv`) | 208/208 `Display.Driver` binaries classified |
+| `10-display-driver-user-mode-survey.md` (+ `.tsv`) | 207/207 `Display.Driver` files classified (206 binaries + 1 catalog) |
 | `11-remaining-families-survey.md` (+ `.tsv`) | the other 202 binaries; telemetry endpoint; 314 leaked build paths |
 
 ### Compiler stack
@@ -405,6 +405,10 @@ specific machine:
 - **Hashes of public artefacts are fine** and are how the audit pins versions.
 - Vendor-shipped tokens found during analysis are reported as *findings* ("an 86-char token exists in
   file X"), never reproduced.
+- **Carve-out — vendor identifiers inside quoted evidence**: third-party build-machine usernames in
+  PDB paths (`pdb-build-paths.txt`, doc 11 §4) are reproduced verbatim *because the leakage is
+  itself the documented finding*. The rule above governs the author's and contributors' own
+  identifiers, never third-party evidence.
 - If personal data lands in a commit, tell the maintainer; the response is a history rewrite, not a
   follow-up commit, because the old version stays fetchable otherwise. This repository's history was
   scrubbed once for exactly this reason, so commit hashes before that rewrite differ from any copy

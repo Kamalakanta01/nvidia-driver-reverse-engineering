@@ -1,4 +1,4 @@
-# Display.Driver user-mode survey — 208 binaries, classified and API-mapped
+# Display.Driver user-mode survey — 207 files (206 binaries + 1 catalog), classified and API-mapped
 
 Date: 2026-12-09. Method: one-pass extraction of `Display.Driver/*` from installer A
 (`7z x`, 272 entries / 4.15 GB / 16 s), then for every binary: sha256, size, and a `strings` marker
@@ -6,7 +6,7 @@ sweep; plus PE export-table parsing (pefile) for the 25 highest-impact component
 **`10-display-driver-inventory.tsv`** (name, size, sha256 prefix, markers). This closes doc 06 §6's
 "~200 Display.Driver binaries never inspected" row at classification + API-surface level.
 
-## 1. What the 208 binaries are (marker families)
+## 1. What the 207 files are (marker families)
 
 | marker | meaning | count |
 |---|---|---|
@@ -78,7 +78,7 @@ Consequences for the docs:
 
 ## 3. Limits
 
-- 208/208 binaries are classified and 25 are API-mapped; that is the whole population of
+- 207/207 files (206 binaries + `nv_disp_woa.cat`) are classified and 25 are API-mapped; that is the whole population of
   `Display.Driver`. What is **not** done is decompiling their internals (~4 GB of closed code) — the
   classification + export surface is the useful abstraction for this audit, and full decompilation
   would add nothing to the user's perf goal (doc 06 §6 keeps this row open, with reason).

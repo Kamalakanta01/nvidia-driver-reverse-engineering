@@ -1,4 +1,4 @@
-# Complete `getenv` census of the four compiler libraries — 14 knobs the audit never recorded
+# Complete `getenv` census of the five compiler libraries — 16 names the audit never recorded (14 driver knobs + `MAKEFLAGS`/`TERM`)
 
 Date: 2026-12-13. Closes the limit doc 39 §6 declared: *"Only this library was re-scanned; the other
 members of the package were not re-extracted."*
@@ -16,7 +16,7 @@ guess. This pass inverts it: it finds **every call to `getenv`**, then recovers 
 
 Byte-pattern matching at the exact instruction boundary (rather than back-disassembling) matters:
 decoding backwards from a call desyncs on x86 and produced false "<non-literal>" results in a first
-attempt. The four libraries are x86-64 members of the same 620.85.02 `.run`
+attempt. The five libraries are x86-64 members of the same 620.85.02 `.run`
 (`tail -c +160501 … | zstd -dc | tar -x -C pkg <exact member names>` — exact names, because a
 wildcard matched two members and concatenated them, the trap doc 39 §1 documented).
 
@@ -102,7 +102,9 @@ Checked each name against every doc: `__RM_NO_VERSION_CHECK`, `NV_PROFILE_FILE_L
 `NV_PROFILE_SIZE_LIMIT`, `NV_PROFILE_TIMEOUT`, `XDG_CACHE_HOME`, `NVENC_H264_VBV_HIGH_TARGET`,
 `MIG_DEVICE_UUID`, `LIBCLANG_TIMING`, `LIBCLANG_DISABLE_PCH_VALIDATION`, `NVVM_IR_VER_CHK`,
 `NVCL_ENABLE_PCH`, `NVCL_DISABLE_OPENCL_20_PREVIEW_DSE`, `AS_SECURE_LOG_FILE`, `FINALIZER_CUBIE`,
-`MAKEFLAGS`, `TERM` — **all absent from docs 00–39** before this doc. Only `__GL_HEAP_ALLOC_LIMIT`
+`MAKEFLAGS`, `TERM` — **all absent from docs 00–39** before this doc. (`MAKEFLAGS`/`TERM` are
+build-environment variables rather than driver knobs; the title's "14 knobs" counts the
+driver-specific ones — count convention fixed in the verification round.) Only `__GL_HEAP_ALLOC_LIMIT`
 (3 docs) and `__GL_SHADER_DISK_CACHE_*` (doc 07) were already recorded.
 
 So doc 07's "verified in 17 closed libraries" inventory was a **sample that read as a census**: it

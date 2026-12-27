@@ -772,3 +772,15 @@ Two facts fall out of the build, both new to the docs:
   combined **262/336 (78%)** proven. Residue 46 x64 (21 hybrid + 25 pure-x64), each with a
   named obstruction. D3DX confirmed proven (token+shape; anchored outlier). Docs 69/70
   superseded/retracted accordingly. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 66 additions (this pass):** new `docs/73-third-party-re-ecosystem.md` — analyzed two
+  substantive third-party NVIDIA driver RE projects (Orbmu2k GsyncTweaks: 248-entry registry
+  settings table + RM keys read via kernel Zw*; QuixiAI/nvdriver: "artificial restrictions" in
+  the 580 Linux kernel binary). **Honest applicability**: neither yields a new *reversible*
+  lever for our Linux GTX 1650 Max-Q cleanroom — nvdriver is a driver replacement (out of
+  scope, wrong workload, TU117 arch 0x16 not excluded by its cutoff), Orbmu2k's fix is
+  Windows-only (no Linux env-knob equivalent, census-confirmed). **Verified coverage extension**:
+  our ARM64 621.47 nvlddmkm.sys imports the kernel-registry API (ZwOpenKey/ZwQueryValueKey/...)
+  and contains the Orbmu2k-named RM values + VRR settings as strings — the kernel registry
+  surface our user-mode census never covered. Corroborates our independent NvlEscapeHeader /
+  0x08DE0008 findings (docs 37/55). Cleanroom boundary stated: no third-party spec adopted,
+  no address transfer (different binaries). Doc 06 §6: 32 ✅ / 0 ⚠️.

@@ -173,7 +173,7 @@ is **not possible** — only 3 ELF symbols, unlike the host-side `nv-kernel.o_bi
 | Windows miniport/NDIS drivers | ✅ all five DriverEntry chains decompiled: `nvhda64a.sys` (PORTCLS `PcInitializeAdapterDriver` + PNP dispatch), `nvvad64a.sys` (`PcInitializeAdapterDriver` + one shared dispatch for DEVICE_CONTROL/CREATE/CLOSE), `FrameViewKMD.sys` (chained DriverEntry after cookie init); the three `nvvad*.sys` variants (x86/x64/ARM64) and `nvlddmkm.sys`/`nvpcf.sys` covered in docs 01/08/11/12 | doc 17 §2 |
 | CUDA terminal layer, implementations **and caller derivation** | ✅ `0x23c478` = the CUDA error-string lookup (105 id-keyed records, keys 0..0x397); the real implementations are the `.data` pointer-table `blr x11` targets — **765/767 exports resolved to 742 distinct bodies (superseded by doc 32 via Round 25: 767/767 distinct; "742" were null-pointer-slot artifacts)** (median 57 insns), converging on shared helpers (`0x62a778` ×746). Ghidra re-review of the terminal region: 7 functions / 0 udf (superseding docs 18+20); its caller context derived — one 1,208 B function called by one 48 B wrapper with **4,238 call sites** passing the static strings "CUDA" and "Requested stack size exceeds limit" ⇒ **the terminal block is the CUDA diagnostic formatter, not a command dispatcher**; of its 12 indirect calls, 2 slots resolve to `0x2c89f0` (96 insns) / `0x2c8c20` (26 insns), 1 is a flag word, 9 are interface calls whose arguments are now statically known | doc 18 §1, doc 19 §1–2, doc 20, doc 21, doc 22, doc 23 |
 | Export-body walk (nvcudaa64 / nvml / glcore) | ✅ 1,233 export bodies censused (extents, call sets, strings) + largest bodies decompiled per family; cross-build architecture validated | doc 24 |
-| Kernel-registry settings surface of `nvlddmkm.sys` (ARM64 621.47) | ✅ **98 setting names enumerated** (95 new beyond the third-party lead, 3 exact corroborations); builder isolated @ `0x1417f6b48` (PAGE_DD), `{name,dest,default}` × 0x18 layout verified, 18 entries extracted, handoff helpers characterized | doc 74, doc 76 |
+| Kernel-registry settings surface of `nvlddmkm.sys` (ARM64 621.47) | ✅ **~389 setting names enumerated** (doc 74's 98 = floor; doc 77's corrected scan adds 291 incl. 34 Orbmu2k VRR corroborations → 37 total); builder isolated @ `0x1417f6b48..0x1417f8fac`, 252-entry read-or-default reader loop decoded @ `0x1417f874c`, `[[adapter]+0x49B0]` dest offset verified verbatim | doc 74, doc 76, doc 77 |
 | Artificial performance/capability blocks map | ✅ 10 software-enforced blocks cataloged with TU117 applicability rated; ReBAR gate verified at source level (595.112.07 `nv-pci.c`), CUDA Force-P2 control path disassembled in our 620.85.02 binary (ctrl `0x802009`/`0x802004`) | doc 75 |
 | **Open (with reason)** | ① real-game / real-workload perf measurement and per-knob A/B — needs games and the user's own timings, not reproducible here; ② applying the safe changes to the live system (env vars, `-pm 1`) — a system change awaiting the user's go-ahead; ③ decompiling *internals* of the 409 classified binaries / nvpcf / gpucomp+nvvm — classification, identity hashes and API surfaces complete (docs 10/11); the compiler fully decompiled to function level (doc 15); the UMD DDI chain walked end-to-end (docs 15 §2, 16 §1–2, 17, 19) and its terminal region measured to its structural terminus (docs 20→21→34: 12 `blr` sites → 3 distinct targets; the "runtime object" reading was a wrapper artifact — closed by doc 34; this list carried doc 20's stale numbers until the verification round). The remaining closed code is the *callees* of those entry points (8 NVAPI_Thunk helpers, the `0x1240510`/`0x15a6480` shared helpers) plus the 767 `nvcuda64` / 440 `nvml` export bodies — where the pattern is established (thin API → thunk → table-driven interior) and further bulk work would add rows, not findings; ④ Windows miniport/NDIS full internals — only relevant to a Spark/Windows machine the user does not have; ⑤ symbolic GSP-RM analysis — impossible (3 firmware symbols). |
 
@@ -883,4 +883,23 @@ Two facts fall out of the build, both new to the docs:
     the binary); doc 34's cmn transcription (need the binary). None affects a closed conclusion.
   - Privacy re-scan: clean (the 26–51 auditor confirmed `/home/kamal`, `kamal@kamal-HP` and email
     hits live only in gitignored `tools/pyenv/` + `tools/src-595.112.07/`, zero tracked-file hits).
+  Doc 06 §6: 34 ✅ / 0 ⚠️.
+- **Round 72 additions (this pass):** new `docs/77-reader-loop-and-census-correction.md` —
+  closes doc 76 §6. The settings reader is isolated: the builder's true extent is
+  `0x1417f6b48..0x1417f8fac`, and its **internal** 252-iteration read-or-default loop
+  (`0x1417f874c`: 0x18-stride entries, PAGE_K value readers `0x141ad9fa8/f20/8a0` with a
+  gated dual-backend split over the Zw* cluster) consumes the table. Caller chain verified:
+  0x6dc8 settings object stored at `[[adapter]+0x49B0]` — the lead's dest offset **verbatim,
+  independently confirmed** (callers `0x14168da44`, `0x141809740`; readback `[obj+0x9d0]`).
+  Doc 76 §4 corrected via addendum: the helper1/helper2 tail belongs to sibling `0x1417fa020`
+  (capability-mask compiler), not the builder.
+  **Census correction:** docs 74/76 tracked same-register `adrp+add` only; the corrected scan
+  (different-register + mov propagation) finds 623 refs / 453 distinct VAs → 291 clean new
+  names after fragment filtering → census ≈ **389** (not 98). Orbmu2k corroborations
+  **3 → 37** (34 of the new names are the lead's published VRR values). New families:
+  EnableGR ×36, EnableRID ×18, EnableDDC ×10, EnableDDW ×3, `NV_Modes`/`NV_CustModes`/
+  `NV_TargetData`, MPO/Dmss ×5, RS2 ×4, VRDirect/JIT ×5, power-gating ×6, Mosaic ×5,
+  KMD/RM bug-ID names ×5. Second builder confirmed (`0x14169ee90` region, `0x14164e`-page
+  names, PAGE_K callees) — the settings-array pattern is instantiated per subsystem.
+  Doc 74 + doc 76 carry correction addenda; the §6 matrix row is updated in place.
   Doc 06 §6: 34 ✅ / 0 ⚠️.

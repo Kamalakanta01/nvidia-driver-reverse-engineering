@@ -138,3 +138,19 @@ Doc 06 §6: 34 ✅ / 0 ⚠️.
   stale-register artifact of the linear extractor. The hand-check stands: `str wzr, [sp, #0x70]` at
   `0x1417f6ba0` stores the default slot (0x60+0x10), so the default is 0 as tabled. The JSON is the
   extractor's raw output and was not hand-corrected; the table's hand-verified column is authoritative.
+
+## Correction (doc 77, 2026-12-27)
+
+- **§4 attribution error:** the helper1/helper2 tail (`0x1417fa8d4..0x1417fb2a8`) belongs to
+  **sibling function `0x1417fa020`** — a capability-mask compiler (gated merges into
+  `[[obj+0x2340]+idx+0x4b0]` accumulators; helper1 = descriptor→mask mixer over literal mask
+  tables `0x140dd5958+`) — **not** the builder. The overlapping stack slots were two different
+  frames. The builder's true extent is **`0x1417f6b48..0x1417f8fac`** (epilogue `0x1417f8fa8` /
+  `ret 0x1417f8fac`); it consumes its entries via an internal 252-iteration read-or-default loop
+  at `0x1417f874c..0x1417f877c` (doc 77 §2) — the table is never passed by address.
+- §6's reader-loop open item is **closed by doc 77**; §3's extraction refined there
+  (`HdmiColorDepthPriority` default = 6 hand-verified; `DisplayPortCfgPolicy` default =
+  0x654321 magic confirmed at slot `0x168+0x10`).
+- The caller chain (doc 77 §3): the settings object is allocated (0x6dc8 B) and stored at
+  **`[adapter+0x49B0]`** by both callers — the lead's dest-pointer offset, verbatim, in our
+  binary.

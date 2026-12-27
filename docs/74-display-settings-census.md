@@ -87,3 +87,15 @@ Doc 06 §6: 32 ✅ / 0 ⚠️.
   `enableVrrFlipMetering` but not `vblCooldownTimeMs` (it was in the session's full name set, not
   transcribed into doc 73). The corroboration stands on the session set; the transcription gap is
   flagged.
+
+## Correction (verification follow-up, doc 77, 2026-12-27)
+
+- **The 98-name census is a floor, not a total.** This doc's adrp+add tracker followed only
+  same-register chains (`add xA,xA,#off`); the builder's table construction mostly uses the
+  different-register form (`adrp x8,#page; add x1,x8,#off`), which was systematically missed.
+  A corrected scan (different-register + `mov` propagation, string-verified) found **623 refs /
+  453 distinct VAs**; after fragment filtering, **291 clean distinct new names** → census ≈ **389**.
+- **Corroborations rise 3 → 37**: 34 of the 291 new names are Orbmu2k-published VRR registry
+  values (full list: doc 77 §4). This doc's "95 new beyond the lead" becomes ~380 new.
+- Root cause, method, and corrected lists: doc 77 §4; machine-readable:
+  `work-opencode/new-names-clean.json`. Original text kept verbatim per the no-silent-edits rule.

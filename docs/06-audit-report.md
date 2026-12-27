@@ -806,3 +806,16 @@ Two facts fall out of the build, both new to the docs:
   apply / 0x802004 release); brand-caps/P2P-chipset/relaxed-ordering/NVPCF symbols re-located by
   readable name. Limits: GSP-firmware clock values closed; NVENC session constant not extracted;
   B5/B6/B8/B10 lead-only. Doc 06 §6: 33 ✅ / 0 ⚠️.
+- **Round 69 additions (this pass):** new `docs/76-settings-builder-isolated.md` — isolates the
+  kernel-registry settings-table builder in our ARM64 621.47 nvlddmkm.sys, closing doc 74 §5's
+  open limit. Found via density clustering of the 134 _DDRDATA refs: 92 refs in a 15.6 KB window
+  -> builder prologue PAGE_DD @ 0x1417f6b48 (0x1830-byte frame; x19 = arg0 adapter object;
+  settings dest block x19+0x980..0x9cc). Entry layout {name_ptr, dest_ptr, default} x 0x18 stride
+  verified — same shape as the lead's 248-entry table. 18 entries extracted with names + dests
+  (hand-verified subset: hdmiEdidOverride=0, ColorDepthPolicy=2, HdmiColorDepthPolicy=4,
+  DpMstModeFiltrationPolicySelect=2; magic 0x654321 default seen). Per-entry handoff: two _DDTEXT
+  helpers — 0x140dd55f0 packed-descriptor decoder (~19 ubfx/sbfiz fields, NVOMEGA-family encoding,
+  doc 71) + 0x140dd6168 per-bit capability-mask merger. Reader side mapped: ZwQueryValueKey x31,
+  ZwOpenKey x25 etc., concentrated in PAGE_K registry-service module (sample fn 0x141ad6f00).
+  Open: full ~92-entry extraction (CFG-aware dataflow needed), final table storage, exact reader
+  loop. Doc 06 §6: 34 ✅ / 0 ⚠️.

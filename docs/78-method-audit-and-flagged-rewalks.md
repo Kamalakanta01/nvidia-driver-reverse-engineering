@@ -85,3 +85,10 @@ nothing persisted allows reconstruction.
   linear-dataflow limit; no payoff).
 
 Doc 06 §6: 34 ✅ / 0 ⚠️.
+## Addendum (same round): doc 36's address conflict RESOLVED
+
+Doc 36 §2's `0x596b6e0` vs `0x59646e0` adjudicated against `nvwgf2umax.dll` directly:
+all three dispatch sites show `adrp #0x5964000` + `ldr [x8,#0x6e0]` → the shared slot is
+**`0x59646e0`**; the body text was the wrong transcription (fixed in place + addendum in
+doc 36). Remaining open from §5: doc 22's `0x23b3f8` (dump lost — permanent), doc 34's
+`cmn` gloss (needs the terminal-region re-walk), doc 77 §6's ~234 entries' defaults.

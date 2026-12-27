@@ -919,3 +919,7 @@ Two facts fall out of the build, both new to the docs:
   Still open (recorded): doc 22's `0x23b3f8` (dump lost, permanent), doc 34's cmn gloss +
   doc 36's address conflict (need targeted re-walks), doc 77 §6's ~234 entries' defaults.
   Doc 06 §6: 34 ✅ / 0 ⚠️.
+- **Round 73 addendum:** doc 36's `0x596b6e0`-vs-`0x59646e0` conflict adjudicated against
+  `nvwgf2umax.dll` (three `adrp #0x5964000`+`ldr [x8,#0x6e0]` sites; no `0x596b000` adrp in
+  the window) — the asm was right, the body text was a transcription error; fixed in place +
+  addenda in docs 36/78. Doc 06 §6: 34 ✅ / 0 ⚠️.

@@ -41,7 +41,7 @@ is a **validator + small inline dispatch**, not the full NVAPI marshaller.
 
 ### What the two resolved arms do
 
-Both arms share a `0x596b6e0` global index and a per-adapter table at `[x18,#0x58]`, and both walk
+Both arms share a `0x59646e0` global index (verification-round correction: the binary shows `adrp #0x5964000` + `ldr [x8,#0x6e0]`; the earlier "0x596b6e0" was a body-text transcription error) and a per-adapter table at `[x18,#0x58]`, and both walk
 an arena free-list chunk:
 
 ```asm
@@ -61,7 +61,7 @@ an arena free-list chunk:
 So id `0x84` is a **resource release / free-list pop** (it retrieves an indexed per-adapter resource,
 drains its free list through the chunk at `-0x10`/`-8`, and clears the head). Id `0xfe` is the same
 pattern with an extra `ldr x8,[x19,#0x30]` (a second object field), and id `0x186` is the
-**guarded object-method dispatch** above (version at `+0`, pointer at `+8`, same `0x596b6e0` index).
+**guarded object-method dispatch** above (version at `+0`, pointer at `+8`, same `0x59646e0` index).
 
 The reject arm (`0x68c9f0`) calls `0x58c4b0` (an error/log helper) and `0x567218` with `w4 = 4` —
 i.e. a status-4 error return.
@@ -98,3 +98,13 @@ heaviest ids inline and forwarding the rest indirectly.
   id−0x182 as a single check, not "three range bases"; and 0x7a = 0xfe−0x84, 0x88 = 0x186−0xfe are
   the ARM64 ids' **spans**, not base ids. The ids-vs-spans correspondence was missed by this doc;
   flagged for restatement.
+
+## Resolution addendum (verification round, 2026-12-27)
+
+The §2 address conflict is adjudicated against the binary: a targeted disassembly of
+`nvwgf2umax.dll`'s `NVAPI_Thunk` window (RVA `0x68c7b8..0x68d060`, image base `0x180000000`)
+finds `adrp x8, #0x185964000` (= RVA page `0x5964000`) followed by `ldr w9, [x8, #0x6e0]`
+at **all three** sites — `0x68c810`, `0x68ca20` (id-0xfe arm), `0x68caa4` (id-0x84 arm) —
+i.e. the shared global slot is **`0x59646e0`**. No `adrp` targeting `0x596b000` exists in
+the window. The shown asm was right; the body text's "0x596b6e0" was a transcription error
+and is corrected in place (both occurrences). The "arms share the index" claim stands.

@@ -112,3 +112,12 @@ comparable exists in the Linux `.run` (its closed components are libraries, not 
 - §2/§4's "152 `Display.Driver` binaries" population was never defined here; doc 10's classified
   population is 207 files (206 binaries + 1 catalog). "Exhaustive over the 152" should read "over
   the 152-file subset scanned".
+
+## Correction addendum (doc 78, 2026-12-27)
+
+- Sentinel-terminated re-walk from our 620.85.02 `.so` (definitive slot classification, doc
+  78 §2): runs are **17 / 15 / 5(+3 NULL+13 more) / 13 / 40+ / 12(+1 other+NULL+3)** at
+  `0x79fa7d0..0x79fab00`. This doc's 16/15/13/13/16/14 and doc 15's 17/17/15/18/15 used
+  undocumented region-based rules; only this doc's T2=15 and T4=13 (GLSPIRVC — now
+  triple-confirmed with doc 06 and the re-walk) and doc 15's T1=17 survive. Addresses and
+  first functions are exact. See doc 78 §2.

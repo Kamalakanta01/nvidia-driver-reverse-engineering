@@ -10,7 +10,7 @@ tokens) is committed.
 
 | | |
 |---|---|
-| Documents | 77 markdown reports, 3 data tables, 2 TSV inventories |
+| Documents | 78 markdown reports, 3 data tables, 2 TSV inventories |
 | Audit matrix | 34 verified coverage rows, 0 unverified (`docs/06-audit-report.md` §6) |
 | Corrections | 11 retractions recorded, each with its reason (§8) |
 | Artefacts | Windows ARM64 621.47 (2 installers), Linux 620.85.02 `.run`, live 595.112.07 system |
@@ -140,6 +140,7 @@ superseded, a new document says what it replaces and why (§8).
 | `75-artificial-blocks-and-perf-levers.md` | NVIDIA's artificial performance/capability blocks cataloged (10) + levers that remove them; TU117 1650 Max-Q applicability rated; ReBAR gate (source) + CUDA Force-P2 control path (disasm, our 620.85.02) verified |
 | `76-settings-builder-isolated.md` | kernel-registry settings-table builder isolated (PAGE_DD @ 0x1417f6b48): {name,dest,default} x 0x18 layout verified, 18 entries extracted, handoff helpers characterized; reader-side Zw* call sites mapped |
 | `77-reader-loop-and-census-correction.md` | settings reader loop decoded (252 entries, read-or-default, internal to builder 0x1417f6b48..0x1417f8fac); [[adapter]+0x49B0] lead offset verified verbatim; census corrected 98 → ~389 (Orbmu2k corroborations 3 → 37); doc 76 §4 attribution fixed |
+| `78-method-audit-and-flagged-rewalks.md` | blind-spot audit across all census layers (unique to kernel settings; NVOMEGA/GSP-RPC/Linux-env/Win-env/Win-registry method-verified unaffected) + the three flagged re-walks closed: gpucomp sentinel runs 17/15/5/13/40+/12, 96 importers independently reproduced (arch table was non-exhaustive), doc 46's 1,555→1,665 + 249 names from ground-truth JSON |
 
 ### CUDA, UMD and exports
 

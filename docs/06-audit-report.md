@@ -903,3 +903,19 @@ Two facts fall out of the build, both new to the docs:
   names, PAGE_K callees) — the settings-array pattern is instantiated per subsystem.
   Doc 74 + doc 76 carry correction addenda; the §6 matrix row is updated in place.
   Doc 06 §6: 34 ✅ / 0 ⚠️.
+- **Round 73 additions (this pass):** new `docs/78-method-audit-and-flagged-rewalks.md`.
+  (1) **Blind-spot audit closed**: the doc-77 same-register tracker bug was unique to the
+  kernel-settings layer — NVOMEGA 527 (whole-blob transform decode), GSP-RPC 281 (direct
+  table dump), Linux env 848/809 (byte-exact `e8` + RIP-lea), Windows env 1,493
+  (`wincensus-arm.py` tracks BOTH add forms + mov propagation), Windows registry 2,164
+  (`agent2-regcensus.py` both forms + clobber-pop) are all method-verified unaffected.
+  (2) **gpucomp tables re-walked** (sentinel-terminated runs from our .so: 17/15/5/13/40+/12;
+  GLSPIRVC=13 triple-confirmed; docs 13/15 counts were region-rule artifacts). (3) **96-vs-83
+  resolved**: fresh independent import scan reproduces exactly 96 importers (x86 20 / x64 37 /
+  arm64 39); doc 44's arch table was a non-exhaustive breakdown (13 outside its rows).
+  (4) **Doc 46's figures settled from ground-truth JSON**: sites 2,164 ✓, arg2 1,406 ✓,
+  arg3 259 ✓; the "1,555" headline was a transcription error → 1,665 recovered args;
+  249 distinct names per `agent2-envnames.json`. Docs 44/46/13 carry correction addenda.
+  Still open (recorded): doc 22's `0x23b3f8` (dump lost, permanent), doc 34's cmn gloss +
+  doc 36's address conflict (need targeted re-walks), doc 77 §6's ~234 entries' defaults.
+  Doc 06 §6: 34 ✅ / 0 ⚠️.

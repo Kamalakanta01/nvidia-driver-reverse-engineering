@@ -120,3 +120,14 @@ unknown, do not set). Everything else is diagnostics, paths, or workload-specifi
   columns (§1/§4 say so); the row reads as if they contributed.
 - §2's "~120 across the whole set (doc 41)": doc 41 states no set-wide distinct-name count (it
   reports 848 lookups / 809 literal); the complete-set distinct figure of 203 is doc 46 §2.4.
+
+## Correction addendum (doc 78, 2026-12-27)
+
+- The "**96** of the 205 binaries import an environment-lookup API" headline is **correct** —
+  re-confirmed by a fresh independent import scan (195 MZ-PE files under `Display.Driver`:
+  96 importers; by machine x86 20 / x64 37 / arm64 39).
+- §1's arch table (17 + 9 + 33 + 24 = 83) is a **non-exhaustive breakdown**: 13 importers
+  fall outside its rows (+3 x86, +4 x64-machine beyond the 9-pure+24-EC rows, +6 arm64
+  beyond the 33-pure row). The rows were arch-class exemplars, not a partition.
+- The "~205 files" population includes ~10 non-PE `.bin`/firmware members; the fresh PE-only
+  count is 195. Importer totals unaffected.

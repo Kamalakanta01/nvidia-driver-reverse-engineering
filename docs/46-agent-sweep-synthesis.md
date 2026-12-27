@@ -200,3 +200,15 @@ superseded accordingly; semantics remain unknown and the values should not be se
   distinct": additions-only cannot reach 1,010 from the stated 848/809 base (848+319 = 1,167 >
   1,010). Agent-1's actual file set/bases were never restated; the 1,010/978/203 figures are
   retained as reported output, flagged as unreconstructed.
+
+## Correction addendum (doc 78, 2026-12-27)
+
+- §4's "**1,555** recovered args" is a transcription error. Ground truth (`agent2-perbin.json`,
+  91 entries, summed): sites **2,164** ✓; arg2 **1,406** ✓ (strict 1,109 + lenient 297);
+  arg3 **259** ✓ (strict 146 + lenient 113). Recovered args = **1,665** (strict 1,255); no
+  combination of the persisted fields yields 1,555 (closest 1,552 = arg2 + strict3).
+- Distinct recovered names: `agent2-envnames.json` holds **249** distinct names (name→arch
+  map) — authoritative over the "205 strict + 93 inferred / 73 key paths" breakdown, which is
+  not recomposable from the persisted data.
+- §2.4's "1,010 sites / 978 literal" stays flagged unreconstructed (agent-1's reported output;
+  file-set basis never restated; nothing persisted to re-derive from).

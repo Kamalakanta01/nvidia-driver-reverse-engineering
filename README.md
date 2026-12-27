@@ -10,7 +10,7 @@ tokens) is committed.
 
 | | |
 |---|---|
-| Documents | 74 markdown reports, 3 data tables, 2 TSV inventories |
+| Documents | 75 markdown reports, 3 data tables, 2 TSV inventories |
 | Audit matrix | 32 verified coverage rows, 0 unverified (`docs/06-audit-report.md` §6) |
 | Corrections | 7 retractions recorded, each with its reason (§8) |
 | Artefacts | Windows ARM64 621.47 (2 installers), Linux 620.85.02 `.run`, live 595.112.07 system |
@@ -137,6 +137,7 @@ superseded, a new document says what it replaces and why (§8).
 | `72-arm64ec-stream-resolved.md` | **retracts doc 70 §5**: the ARM64EC stream holds 60 more provable registry sites; exact five-method x64 union 168/214; combined **262/336 (78%)** |
 | `73-third-party-re-ecosystem.md` | third-party NVIDIA driver RE analyzed (Orbmu2k registry table, nvdriver restrictions) — honest applicability (no new reversible Linux lever) + verified kernel-registry coverage extension |
 | `74-display-settings-census.md` | 98 kernel-registry setting names enumerated in our ARM64 `nvlddmkm.sys` (95 new beyond Orbmu2k's VRR list) via all-code-section `adrp+add` xrefs; multi-section structural finding |
+| `75-artificial-blocks-and-perf-levers.md` | NVIDIA's artificial performance/capability blocks cataloged (10) + levers that remove them; TU117 1650 Max-Q applicability rated; ReBAR gate (source) + CUDA Force-P2 control path (disasm, our 620.85.02) verified |
 
 ### CUDA, UMD and exports
 

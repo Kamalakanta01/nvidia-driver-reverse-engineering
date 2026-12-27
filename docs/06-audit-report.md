@@ -795,3 +795,14 @@ Two facts fall out of the build, both new to the docs:
   user-mode census never covered. Honest limits: not a Linux perf lever; the single 248-entry
   table builder + reader loop not isolated (refs distributed across paged sections); per-entry
   {dest,default} offsets not extracted. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 68 additions (this pass):** new `docs/75-artificial-blocks-and-perf-levers.md` —
+  research into NVIDIA's artificial performance/capability blocks ("manual blocks") and the levers
+  that remove them. Lead: nvdriver's 580.178.04 REA; verified in our own artifacts (cleanroom:
+  lead≠spec). Cataloged 10 blocks (B1–B10) and rated each for the TU117 GTX 1650 Max-Q target:
+  only CUDA Force-P2 (B1), brand→NVENC-cap (B3/B4), and per-lead perf-mode/GR-caps (B5/B6) apply;
+  P2P/GRID/MIG (B7/B9/B10) are datacenter/Ampere+ and hardware-inapplicable. Verified: ReBAR gate
+  at source level (nv-pci.c:204, 595.112.07); CUDA Force-P2 control path disassembled in our
+  620.85.02 binary (deviceCtrlCmdKPerfCudaLimitSetControl_IMPL ref-counts at +0x1a0, ctrl 0x802009
+  apply / 0x802004 release); brand-caps/P2P-chipset/relaxed-ordering/NVPCF symbols re-located by
+  readable name. Limits: GSP-firmware clock values closed; NVENC session constant not extracted;
+  B5/B6/B8/B10 lead-only. Doc 06 §6: 33 ✅ / 0 ⚠️.

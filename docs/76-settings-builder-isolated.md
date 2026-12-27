@@ -1,6 +1,6 @@
 # The settings-table builder, isolated — ARM64 `nvlddmkm.sys` PAGE_DD @ `0x1417f6b48`
 
-Date: 2026-12-27. Closes doc 74 §5's open limit ("the single 248-entry table builder + reader loop
+Date: 2026-12-27. Closes the **builder half** of doc 74 §5's open limit (the reader-loop half remains open — §6; the "248-entry" figure is the lead's x64 count — ours is ~92) ("the single 248-entry table builder + reader loop
 not isolated"). The builder function is now **located, its entry layout verified, 18 entries
 extracted with {name, dest, default}, and its per-entry handoff helpers characterized** — all from
 our own ARM64 621.47 binary. Orbmu2k's x64 work (doc 73 §1) remains the *lead*; every address
@@ -8,7 +8,7 @@ below is ours.
 
 ## 1. Locator method (how the builder was found)
 
-1. Doc 74 found 134 `adrp+add` refs from code sections into `_DDRDATA` setting strings.
+1. Doc 74's all-code-section scan found 117 distinct `_DDRDATA` strings; a PAGE_DD-only rescan counted 134 raw `adrp+add` ref instances (116 distinct names) — the chain is 134 raw → 116 distinct → 98 setting-style names after fragment filtering.
 2. Density clustering (16 KB windows) over the 134 PAGE_DD refs: **92 refs inside
    `0x1417f6bd4..0x1417fa898`** — a 15.6 KB window, ~2.5× denser than any other region.
 3. Function prologue scan backward from the cluster: `stp x29, x30, [sp, #-0x60]!` at
@@ -133,3 +133,8 @@ table, location unknown" to "builder isolated at `0x1417f6b48`, layout `{name,de
 0x18 verified, 18 entries extracted, handoff helpers characterized."
 
 Doc 06 §6: 34 ✅ / 0 ⚠️.
+## Verification-round note (2026-12-27)
+- §3's table vs `builder-entries.json`: the JSON records 556 for `hdmiEdidOverride` — a
+  stale-register artifact of the linear extractor. The hand-check stands: `str wzr, [sp, #0x70]` at
+  `0x1417f6ba0` stores the default slot (0x60+0x10), so the default is 0 as tabled. The JSON is the
+  extractor's raw output and was not hand-corrected; the table's hand-verified column is authoritative.

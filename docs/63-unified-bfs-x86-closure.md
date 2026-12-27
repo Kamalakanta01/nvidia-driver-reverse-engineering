@@ -52,3 +52,16 @@ doc 57 class, extended to helper-return threading.
 - Nothing written to any registry (read-only).
 
 Doc 06 §6: 32 ✅ / 0 ⚠️.
+
+## Verification-round notes (2026-12-27)
+- §1's MATCH row says **9** but enumerates 7 sites (TdrLevel ×2 + ×2 + GOOP/InstallLocation ×3,
+  with "… subset"); the run's verdict file was not persisted for this subset, so the enumeration
+  cannot be completed here. The "1 of 3" in the body counts nvcuda32's full TdrLevel population
+  (1 proven here, third remains tainted); the table's "×2" counts this run's esp-frame sites —
+  different populations, both correct as written.
+- Title/scope reconciliation: "9 more proven" vs §2's "25 (18 ebp + 7 BFS-new)" — 2 of the 9 are
+  re-proofs of ebp-resolved sites (unstated at the time). The "19 sites in the five binaries" scope
+  and the 10-run-unresolved vs "4 remaining" (11−7) do not reconcile under any reading stated in
+  the doc; flagged.
+- §2's "~165" total should be **166** (48+114+4; doc 64 has it right; 168+2+165 = 335 ≠ 336).
+  Superseded overall by doc 72's final standing (262 + 74 = 336).

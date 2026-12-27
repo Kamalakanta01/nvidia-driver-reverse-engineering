@@ -70,3 +70,9 @@ doc 45) resolves **60 net-new sites** that no x64 method could reach. The x64 re
 *tooling* limit (wrong disassembly stream), not a method limit. This doc's x64 "1/107" stands
 as a measurement of the **x64-stream** methods only; the ARM64-stream result supersedes the
 closure framing in §4.
+
+## Verification-round note (2026-12-27)
+- §3's "Combined final standing (unchanged) 201/336" understates this doc's own result: the run
+  proved 1 site in a set disjoint from doc 69's 107 proven, so the floor is **≥202**. The
+  conservative hold was later counted in doc 69's SUPERSEDED addendum ("+1 from x64 shape" → part
+  of the path to 262, doc 72).

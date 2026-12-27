@@ -100,3 +100,7 @@ behind `NVAPI_Thunk` and the `0x1240510`/`0x15a6480` shared helpers — plus the
 440 `nvml` exports' bodies and Windows miniport/NDIS internals. The pattern is now established
 across every component examined (thin API → thunk → table-driven interior), so further bulk
 decompilation changes no conclusion in this audit; each new body would add a row, not a finding.
+## Verification-round note (2026-12-27)
+- §1's per-table entry counts (T1–T5: 17/17/15/18/15) differ from doc 13 §1's (16/15/13/16/14 for
+  the same addresses). See doc 13's verification-round recount note: addresses and first functions
+  are cross-confirmed; the counts used undocumented rules and are flagged unreconciled.

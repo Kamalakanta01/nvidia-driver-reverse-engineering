@@ -50,7 +50,7 @@ independent confirmation of this doc's dispatch model: `nvapi64.dll` exports exa
   returns bytes of a neighbouring section, not the table. Mapping it requires finding the
   initializer writes (or a live dump). zword `xrefs` on the address finds no reference
   (the address is formed by `adrp`+`add`). Disassembly of the dispatcher confirms the table
-  base arithmetic (`0x141529000 + 0x3a678 = 0x141563db8`, 8-byte stride, plus `0xe0` for the
+  base arithmetic (`(0x141529000 + 0x740) + 0x3a678 = 0x141563db8` (the base is formed by `adrp`+`add` first — doc 04 §4; the original dropped the +0x740 step), 8-byte stride, plus `0xe0` for the
   `0x90de` table `DAT_141563e98`).
 - Still inferred: which handler inside that table serves IRP_MJ_DEVICE_CONTROL (index 14)
   for the main `/dev/nvidia`-equivalent device node.

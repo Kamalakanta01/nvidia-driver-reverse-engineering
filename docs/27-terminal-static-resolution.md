@@ -48,3 +48,11 @@ not continued past 1,441 instructions.
 - The three runtime-object slots are the only unresolvable items, and they need an ARM64/x64 host
   running the CUDA driver — recorded, not faked.
 - `nvgpucomp64`'s walk is bounded at 1,441 instructions; the dispatch is beyond or in data.
+## Verification-round note (2026-12-27)
+- This doc's internal tallies are inconsistent: the §1 table's multipliers (×2/×2/×3 = 7 static
+  slots) vs the "2 slots resolve + 1 ret no-op" tally vs §3's "three runtime-object slots" vs
+  doc 21's "9 depend on the caller's object". **Superseded by doc 34**: 12 sites = 6 ret + 2 + 4,
+  zero runtime-object slots; the ".text" label for `0xae3000`/`0x6df4d8` was a wrapper-mapping
+  artifact (docs 30/34 place the equivalent slots in `.data`).
+- §2's "not the eight-constant compare" means the 8-byte-constant compares of the nine-tag dispatch
+  (docs 12/13: "Nine tags are compared").

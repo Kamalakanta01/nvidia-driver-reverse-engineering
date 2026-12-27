@@ -87,3 +87,9 @@ interpretation in docs 22/23 was a wrapper-mapping artifact.
   `0x629e04`, `0x68a078`) were not walked.
 - `0x629e04` is reached only for 4 of the worker's return values; that mapping is inferred from
   `sub x8,x0,#1; cmn x8,#3` (unsigned ≤ 3), not from a decoded table.
+## Verification-round note (2026-12-27)
+- §3/§5's gloss "`sub x8,x0,#1; cmn x8,#3; b.hi .done` (unsigned ≤ 3)" does not follow from
+  standard ARM64 flag semantics: CMN *adds* 3, so B.HI after `cmn x8,#3` fires for x8 ∈ {−2,−1}
+  (worker result ∈ {0,−1}); the ≤3 idiom would be `cmp x8,#3; b.hi`. The doc already admits the
+  mapping is inferred; the transcription needs re-checking against the binary before the gloss is
+  reused. Flagged.

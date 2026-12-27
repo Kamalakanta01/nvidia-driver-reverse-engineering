@@ -237,7 +237,7 @@ preset/rate-control as the tuning surface; the graphics-side wins are unaffected
   as debug-only, never as a performance lever.** **[G]**
 - **AMD Radeon GPU Detective (GDC '24)** catalogs GPU-crash causes: app API misuse ≫ driver bug, infinite
   shader loops, oversized dispatch, page faults, use-after-evict. On Linux the equivalent triage path is
-  `nvidia-smi -q` + `dmesg` (RM logs; `ResmanDebugLevel` is currently maxed, doc 06 §3) and
+  `nvidia-smi -q` + `dmesg` (RM logs; `ResmanDebugLevel` is currently maxed — measured live on the audit host; the original "doc 06 §3" citation was dangling, corrected in the verification round) and
   `nvidia-bug-report.sh` (ships in the 620 `.run`). **[P/G]**
 - **Experimental Findings on the Sources of Detected Unrecoverable Errors in GPUs** (NSREC '21): with ECC
   disabled (consumer cards), FIT-rate style analysis of silent-data-corruption — an argument for keeping
@@ -264,3 +264,15 @@ firmware/ABI mixing, no null-driver stunts; a hang is recoverable, a mismatched 
 Turing; today Nova lacks vidmem allocation, channel management and GR contexts, so it cannot replace
 nvidia-open yet — but GMC/stable-ABI work is the thing to watch, and it validates the doc-02 decision
 to spec the host↔GSP interface rather than patch around it.
+## CORRECTIONS (verification round, 2026-12-27 — per doc 09 and the audit log)
+- ICPP'26 method (~line 20): doc 09 corrects — hardware watchpoint on the **userspace** doorbell
+  mapping; it is the peer of user-mode analysis, not KMD driver-mmap instrumentation.
+- GPreempt "~200 µs average" (~line 84): doc 09 attributes the 40 μs headline; the 200 µs figure
+  needs that context.
+- PipeSwitch "task-switch overheads of seconds" (~line 85): doc 09 corrects to 3.6–6.6 ms / 5.4–34.6 ms.
+- DCUAF "559→679" (~line 167): doc 09 corrects to **640** on Linux 4.19.
+- NSREC '21 framing (~line 242): doc 09 — "wrong in sign": ECC reduces DUEs but raises launch
+  failures; the stock-settings argument does not follow as written.
+- ~Line 119: the shader-disk-cache "single biggest lever" claim is stale against doc 03's own
+  CORRECTIONS #1 ("insurance, not a fix"; live cache 154 MiB = 15% of default).
+- ~Line 240 `ResmanDebugLevel` citation: was dangling ("doc 06 §3" — no such mention); corrected in place.

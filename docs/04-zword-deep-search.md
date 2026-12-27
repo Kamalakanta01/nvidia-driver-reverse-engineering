@@ -84,7 +84,7 @@ perf-related names in that table are a shared vocabulary, not a Windows-only nam
 Decompiled bodies (both are thin RPC shims — confirms doc 02):
 
 ```
-kperfPerfSetPowerstate_KERNEL(...):          // zword 0x317420
+kperfPerfSetPowerstate_KERNEL(...):          // zword 0x307420 (verification-round correction: nm on our 620.85.02 `nv-kernel.o_binary` gives `kperfPerfSetPowerstate_KERNEL` = 0x307420; the earlier 0x317420 matched no artifact)
   if (*pstate > 1) return 0x1f;
   if (!gpuIsGpuFullPower_IMPL(rdi)) { nvDbg_Printf(src/kernel/gpu/perf/kern_perf_pwr.c ...); return 0x11; }
   r = <vtable+0x3d30>(pGpu, ..., 0x2080205b, args, 4);

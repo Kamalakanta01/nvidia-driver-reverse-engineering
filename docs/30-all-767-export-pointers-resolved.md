@@ -62,3 +62,10 @@ is 739 (not 742) — corrected here, and doc 19's number is superseded rather th
 - The 24 null-slot exports' real entry path (where they go instead) wasn't traced — they're the
   `_ptsz`/alias suffixes, and the null slot means "not implemented on this build".
 - Nothing else in this file is unresolved: every export's pointer slot is now accounted for.
+## Verification-round note (2026-12-27)
+- This doc's census arithmetic is internally inconsistent: §3's table sums to 765 (737+2+24+2), not
+  767; "767/767 exports now resolve to a per-export implementation body" contradicts §2's 2 `.data`
+  descriptors and §3's 24 null slots; "742 → 739" miscounts (removing one null body from 742 gives
+  741). **All superseded by doc 32**: 767/767 exports → 767 distinct `.text` bodies, 0 null,
+  0 descriptors — the nulls/descriptors were decoder artifacts. The 0x2d800 "186 KB" descriptor
+  gloss is likewise superseded (and 0x2d800 B = 182 KiB).

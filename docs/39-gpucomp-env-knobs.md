@@ -123,3 +123,12 @@ which dates that enum's introduction.
 grammar/types from the help blob (RVA 0x5349cb8) and decodes the 527-entry descriptor format.
 Valid knob *names* remain hash-bound (16-byte hash-like keys; MD5 rejected) — a proven limit.
 The knobs-file path question is closed (doc 46 §2.3: runtime slot 77, no fixed path).
+
+## Verification-round notes (2026-12-27)
+- §6's "**Doc 20's** `0x15a6480`/`0x480ebe0`/`0x4810000` disassemble from inner labels": those are
+  **doc 15's** gpucomp shared helpers (§5 of this doc cites them correctly); doc 20 records
+  different helpers (`0x62a778`/`0x23b0e0`) and never mentions these three. Citation corrected in
+  spirit.
+- §7's "both knobs are **live** on the installed 595.112.07 driver": the evidence is static (string
+  RVA + lea + call + PLT→getenv in the installed .so); nothing was run. Restate as "both knobs'
+  getenv sites are present in the installed 595.112.07 binary".

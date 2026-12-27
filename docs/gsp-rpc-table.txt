@@ -1,7 +1,7 @@
 GSP RPC / event name table, nvlddmkm.sys 621.47 (ARM64)
 Table VA 0x14126fa30..0x1412702f8, 281 entries of 8-byte string pointers.
 Indices 0..232 are RPC functions, 233 = NUM_FUNCTIONS,
-234..280 are events, 281 = NUM_EVENTS.
+234..279 are events, 280 = NUM_EVENTS (verification-round correction: rows run idx 0..280, 281 entries).
 
  idx  table entry  name
   0  0x0014126fa30  NOP

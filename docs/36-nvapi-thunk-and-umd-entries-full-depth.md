@@ -90,3 +90,11 @@ heaviest ids inline and forwarding the rest indirectly.
 - The 8 indirect `blr` targets inside the arms were not followed one level further (doc 26 §2
   already records the d3d9/d3d11/d3d12/OGL/GL table calls behind them).
 - `nvgpucomp64`'s tag dispatch (doc 26 §3) is closed separately in doc 31.
+## Verification-round notes (2026-12-27)
+- §2's body text said "0x596b6e0" twice but the shown asm computes `adrp #0x5964000` +
+  `ldr [x8,#0x6e0]` = **0x59646e0**. The body-text figures were not changed in place (both
+  transcriptions are second-hand); the asm-derived value is the one to trust pending a re-walk.
+- §2's x86 cross-check: the printed "sub eax, 0x84; sub eax, 0x7a; sub eax, 0x88" computes
+  id−0x182 as a single check, not "three range bases"; and 0x7a = 0xfe−0x84, 0x88 = 0x186−0xfe are
+  the ARM64 ids' **spans**, not base ids. The ids-vs-spans correspondence was missed by this doc;
+  flagged for restatement.

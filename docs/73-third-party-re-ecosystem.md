@@ -5,7 +5,7 @@ the NVIDIA driver that could inform our work. Two projects are substantive and w
 full. This doc records **what they found and how** (understanding), an **honest applicability
 assessment** for our cleanroom, and one **verified coverage extension**. Cleanroom boundary
 stated up front: nothing here is adopted as spec; their addresses are for *different binaries*
-(x64 621.12/621.47, Linux x86_64 580) than our primary targets (ARM64 621.47, Linux 620.85.02),
+(x64 621.12, Linux x86_64 580) than our primary targets (ARM64 621.47, Linux 620.85.02),
 so no address transfers. We use their work as (a) independent corroboration and (b) leads we
 verify in our own binaries.
 
@@ -102,7 +102,7 @@ CPU power policy. This is recorded so the audit does not overclaim these sources
 
 ## 5. Limits
 
-- Their addresses/offsets are for different binaries (x64 621.12/621.47; Linux x86_64 580);
+- Their addresses/offsets are for different binaries (x64 621.12; Linux x86_64 580);
   none transfer to our ARM64 621.47 / Linux 620.85.02 targets. Only structural facts + names,
   verified in our binary, are used.
 - The 248-entry settings table was **not** re-enumerated in our ARM64 binary (string-level
@@ -112,3 +112,11 @@ CPU power policy. This is recorded so the audit does not overclaim these sources
 - Nothing written to any registry or system (read-only throughout).
 
 Doc 06 §6: 32 ✅ / 0 ⚠️.
+
+## Verification-round notes (2026-12-27)
+- The lead's version is recorded as "x64 621.12" in the lead inventory and doc 74; this doc's
+  "621.12/621.47" added an unexplained second version. Aligned to 621.12 in place (if Orbmu2k in
+  fact covered 621.47 as well, that is not recorded anywhere in the audit's notes).
+- The corroboration separates the numbers now: **their** `NvlEscapeHeader` is 48 B (`"NVDA"/"NV**"`);
+  **our** independently-found NVDA-magic struct is 36 B (x86) / 32 B (ARM64) — same shape (magic +
+  validation pattern), different width. The match is structural, not size-identical.

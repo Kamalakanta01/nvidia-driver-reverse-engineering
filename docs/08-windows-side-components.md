@@ -9,8 +9,8 @@ placement, IPC surface and entry chain (not full decompilation of every plugin).
 
 | file | arch | subsystem | entry | size | sha256 prefix |
 |---|---|---|---|---|---|
-| `Display.NvContainer/NVDisplay.Container.exe` | ARM64 | GUI | `0x1400b7ec0` | 1,894,120 | `a19d5f0a…` |
-| `NVCPL.NvContainer/NVCPL.Container.exe` | x64 | GUI | `0x1400a3e50` | 1,702,632 | `6aaa99f5…` |
+| `Display.NvContainer/NVDisplay.Container.exe` | ARM64 | GUI | `0x1400b7ec0` | 1,894,120 | `6aaa99f5…` |
+| `NVCPL.NvContainer/NVCPL.Container.exe` | x64 | GUI | `0x1400a3e50` | 1,702,632 | `a19d5f0a…` |
 | `NVPCF/nvpcf.sys` | ARM64 | **native (kernel driver)** | `0x140038f60` | 315,112 | `530ea7f0…` |
 | `Display.NvContainer/plugins/LocalSystem/NvcDispCorePlugin.dll` | ARM64 | GUI | `0x180023130` | 1,157,864 | |
 | `Display.NvContainer/plugins/LocalSystem/_DgxSparkTelemetry.dll` | ARM64 | GUI | `0x1800251010` | 3,641,064 | |
@@ -142,7 +142,7 @@ NVCPL plugins x64).
 `return WdfVersionBind(?)` — the standard KMDF client-driver bootstrap, confirming WDF. The other two
 init calls decompile to 4-line stubs (`return 0`), i.e. thin wrappers whose bodies zword could not
 follow (indirect/inlined logic); full CFG-level analysis of nvpcf was **not** done and is not needed
-for the user's Linux laptop.
+for the user's Linux laptop. (CORRECTED by doc 12 / doc 55 §3: both are standard KMDF bind stubs — `pacibsp` prologue, 104 and 59 instructions to `ret` — not unfollowable wrappers.)
 
 ## 5. Installer-A inventory, categorised (all 1,232 entries classified, not just inspected)
 
@@ -181,3 +181,7 @@ files of that component were not strings-swept.
   binaries and only matter for the Spark/Windows side, which the user's laptop does not run.
 - The remaining ~1,100 archive members of installer A are inventoried (doc 06 §1 diff) but not
   individually examined.
+## Verification-round note (2026-12-27)
+- §5's "the other 8 files … were not strings-swept" is superseded: doc 11 §3/§5 strings-swept all
+  7 telemetry DLLs + 2 config files (doc 06 Round 3: "all 9 swept"); doc 10 §3's "remain
+  strings-unswept" is likewise stale.

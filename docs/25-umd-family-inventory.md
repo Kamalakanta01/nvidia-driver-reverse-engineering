@@ -61,3 +61,6 @@ information (the gate→pointer→core pattern is established across 5 families 
 
 - x86 call-site censuses need IAT resolution to be comparable with the ARM64 `bl` censuses.
 - No bodies of `nvwgf2um*/nvd3dum*/nvgpucomp*` were walked beyond their entry points (see §3).
+## Verification-round note (2026-12-27)
+- §3's "116 MB / 64 MB": 116 MB = `nvgpucomp64.dll` ✓; the "64 MB" file is not identified anywhere
+  in the corpus (no stated file size matches) — flagged, not corrected.

@@ -144,3 +144,8 @@ syntax enum (Overwrite..When = 0..11, byte-exact) and a 20-slot descriptor type 
 (0–0x13) bridged to syntax parsers by the setter handlers. 10 descriptor types semantically
 identified over all 527 knobs (doc 71 §2); 10 slots reserved/unused. `0x2d6d170` (doc 58's
 store) is a std::string move-assign.
+
+## Verification-round note (2026-12-27)
+- §6's "counts may differ (26 vs 25 literal sites, doc 46 §2.4)": doc 46 §2.4 contains no gpucomp
+  26-vs-25 figures; doc 40's table gives gpucomp 620 = 25 sites / 23 literal. Citation corrected in
+  spirit.

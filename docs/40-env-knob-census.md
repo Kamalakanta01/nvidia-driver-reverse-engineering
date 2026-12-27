@@ -109,7 +109,7 @@ driver-specific ones — count convention fixed in the verification round.) Only
 
 So doc 07's "verified in 17 closed libraries" inventory was a **sample that read as a census**: it
 found the `__GL_*` family because that is the family one expects in a GL driver. The new names split
-into three groups:
+into six groups:
 
 | group | knobs | what the name says it does |
 |---|---|---|
@@ -151,3 +151,11 @@ are still the levers with a mechanism that pays.
   scanned in this pass. **Closed in doc 41**, which extends the census to every user-mode member of
   the package (both architectures; 848 lookups / 809 literal total) and retracts doc 07's "libcuda
   has no env knobs".
+
+## Verification-round notes (2026-12-27)
+- The group table's "compiler" row lists `NVOMEGA_KNOBS` and `LIBNVVM_DISABLE_CONCURRENT_API` under
+  new names although doc 39 recorded them; they belong to the census counts, not to the new-to-audit
+  list (§3's 16 names are the new ones).
+- §2's eglcore row: the printed subtraction (22 − TMPDIR − XDG_CACHE_HOME − __GL_HEAP_ALLOC_LIMIT
+  − 2 × "Platform settings") gives 17 literal sites, but the table says 16 — one exclusion is
+  unstated. Flagged.

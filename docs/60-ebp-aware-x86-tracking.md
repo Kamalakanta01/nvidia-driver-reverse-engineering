@@ -41,8 +41,8 @@ Two bugs found and fixed en route, both recorded because they change verdicts:
 
 **13 MATCH / 0 MISMATCH / 16 unresolved.** All 13 resolvable sites match — including the
 `nvcuda32`/`nvopencl32` `TdrLevel` triplets' siblings and both nvsmartmax pairs. The 16
-unresolved are `nvapi_impl` (6), `nvd3dum` (10) — wait, per-binary: nvapi_impl unresolved,
-nvd3dum mostly unresolved with the rest MATCH — their opens set phk through deeper call
+unresolved span the x86 UMD set (verification round: the original per-binary attribution line here was a garbled editing artifact, removed; doc 62 §1 carries the corroborated per-binary state) —
+their opens set phk through deeper call
 chains (helper calls between lea and push that clear the tracked register, or phk passed
 via an out-param pointer argument rather than a stack slot).
 
@@ -87,3 +87,11 @@ The residual x86 unresolved were partly a capstone decimal-immediate regex bug
 18 MATCH / 0 MISMATCH / 11 unresolved. The walked exemplars (nvd3dum GOOP, nvsmartmaxapp
 EnableRID72201) are intra-function ebp-frame matches. Doc 59's wrapper-return class has no
 confirmed instance remaining.
+
+## Verification-round notes (2026-12-27)
+- §3's per-binary attribution line was a garbled editing artifact ("— wait,") and was removed; the
+  13/0/16 headline stands. Doc 62 §1's remaining-11 set {nvcuda32 3, nvopencl32 3, nvd3dum 3,
+  opencl32 2} is the corroborated later state.
+- Doc 57's retracted D3DX pairing was pending cross-method resolution through docs 59–68 and is
+  absent from their "5/2 mismatches" tallies; it is resolved in doc 69 §1 (token says MATCH →
+  proven).

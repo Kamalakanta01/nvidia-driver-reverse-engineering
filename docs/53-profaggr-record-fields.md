@@ -78,3 +78,7 @@ role (doc 43 §5's correction stands).
 - Host-side descriptor consumers are outside the DLL (handed-out table) — not observable here.
 
 Doc 06 §6: 32 ✅ / 0 ⚠️.
+
+## Verification-round note (2026-12-27)
+- §2 and §4 give different vtable slot indices for lookup32 ("vt1[2]/[3]" vs "vt1[11]=lookup32-
+  area"). One is a typo; not re-adjudicated against the binary in this pass. Flagged.

@@ -82,3 +82,12 @@ Per-site method unions remain uncomputed; floors only.
 - Nothing written to any registry (read-only).
 
 Doc 06 §6: 32 ✅ / 0 ⚠️.
+
+## Verification-round notes (2026-12-27)
+- §2's "was (doc 65 token)" column sums to 47 MATCH / 48 unresolved / 95 sites — matching neither
+  doc 65's headline (47/0/46/93) nor doc 65's pre-correction table (47/50/97); doc 65's "others"
+  cell was corrected to 8 in the verification round (→ 47/46/93 ✓), and this doc's four-binaries
+  breakout (3+1+2+2 = 8) agrees with the correction. The 48-vs-46 and 95-vs-93 residuals were not
+  re-walked; doc 65's corrected headline is the standing one.
+- The "−1 net mismatch accounting" matches no baseline (from doc 65's ARM64 0→1 it is +1; from doc
+  51 it is 0). The stated baseline was lost; the delta is withdrawn.

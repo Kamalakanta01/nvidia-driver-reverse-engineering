@@ -170,7 +170,7 @@ Method identical (strings -a | grep -oE '^(__GL_|__NV_|NVIDIA_|__EGL_|__VK_)[A-Z
                                                           __NV_CL_C_VERSION_*, __CUDA_ARCH…, none are env knobs)
   libnvidia-ptxjitcompiler.so.620.85.02    41,767,608 B   (PTX JIT — none)
 
-Total surveyed: 17 closed user-mode libraries. Env knobs exist only in glcore, eglcore, GLX_nvidia,
+Total surveyed: 19 closed user-mode libraries (7 round-1 + GLX_nvidia/EGL_nvidia + 10 knob-free; the original "17" miscounted the round-2 libs — verification-round correction). Env knobs exist only in glcore, eglcore, GLX_nvidia,
 EGL_nvidia, glsi, ngx and encode (the last two carry only the signature/tools-injection checks
 `NVIDIA_TOOLS_INJECTION_64` and `__NV_SIGNED_LOAD_CHECK`); libcuda.so (101 MB, 608 `cu*` exports) has
 **none** — CUDA tuning goes through API attributes (cuFuncSetAttribute etc.), not env vars. So

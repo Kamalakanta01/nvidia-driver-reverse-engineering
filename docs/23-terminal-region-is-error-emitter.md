@@ -74,3 +74,8 @@ resolution can get without executing.
   (e.g. other CUDA diagnostics); not individually enumerated.
 - The two resolved bodies (`0x2c89f0`, `0x2c8c20`) are identified by size, not by decompiled
   semantics.
+## Verification-round note (2026-12-27)
+- "`blr x20` (×5)" vs doc 22's per-site table (6 `x20`-argument rows): doc 22 §1's table is the
+  per-site authority; the ×5 predates its final form. The slot table here also omits site
+  `0x23b5fc` (register-flow) without a note. The value-level tally (2 slot values resolve + 1 flag
+  word + 9 interface calls = 12) is unaffected.

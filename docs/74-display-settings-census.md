@@ -40,8 +40,8 @@ registry values** (`vblCooldownTimeMs`, `disableOSVRR`, `enableVrrFlipMetering`)
 | **MPO / DWM** | `VideoRestrictMPO`, `MpoMaxShrinkFactorX1024`, `disableDWMCheckMpoCache`, `AllowOsDedicatedDisplayOnLastDwmDisplay`, `postCompScalerCapOverrides` |
 | **PSR / self-refresh** | `overridePsrForGlitchlessBoot`, `overrideSrMode`, `overrideSrModeForGlitchless`, `flipWaitCountForGlitchlessExit`, `EnableVesaPsrForDDS`, `disablePsrForMdm`, `RestoreAssrAfterLrst`, `DelayToRestoreAssrAfterLrstMs`, `selfRefreshPolicyOverride`, `selfRefreshEnableSuWithDrr` |
 | **VR / Mosaic / tiled** | `enableLateFlipsOnVr`, `enableOpForVr`, `enableHeadReassignmentForVrDisplay`, `disallowVRDesktop`, `enableVirtualRefreshOnMosaic`, `allowUsb4MonitorInMosaic`, `enableMosaicLifetimeChanges`, `ForceMuxOnDgpu`, `forceTwoHeadOneOrForPclk`, `enableTwoHeadOneOrForAllTimingInEdp`, `AllowTiledDisplayOverride`, `forceEnableSingleTileTiming`, `usePrimaryTileEdidForTiledDisplay`, `bUseTiledDisplayTokenOverwriteEdp`, `displayLessMaxWidth`, `displayLessMaxHeight` |
-| **Virtual refresh / FRL** | `preferredVirtualRefreshMechanism`, `rgMethodVirtualRefreshUseFrontPorch`, `ddFrlOverrides`, `enableVirtualRefreshOnMosaic` |
-| **Panel / EDID / timing** | `modeEnumCtrl`, `novatekNT71873WAR`, `LimitDPAudio`, `allowColorVolumeMappingOnDwmPlane`, `useCachedPerfStateForImpMaxDuration`, `useBR3InterfaceForMdm`, `enableMdmRunTimeSupport`, `enableAdaptiveBrightnessForMdm`, `enableCheckEachDpTimingAudioCaps`, `enableInternalMonitorLiveConnectCheck`, `DdsCertHoldSr`, `AllowForceDispOnDDS`, `DDSendDpSdpPacketWithDscMethod`, `DDSendHdrUsingSharedIf`, `AvoidFlushMode` |
+| **Virtual refresh / FRL** | `preferredVirtualRefreshMechanism`, `rgMethodVirtualRefreshUseFrontPorch`, `ddFrlOverrides` | (verification round: `enableVirtualRefreshOnMosaic` deduped — it sits in the VR/Mosaic row)
+| **Panel / EDID / timing** | `modeEnumCtrl`, `novatekNT71873WAR`, `LimitDPAudio`, `useCachedPerfStateForImpMaxDuration` (verification round: `allowColorVolumeMappingOnDwmPlane` deduped — it sits in the HDR/color row), `useBR3InterfaceForMdm`, `enableMdmRunTimeSupport`, `enableAdaptiveBrightnessForMdm`, `enableCheckEachDpTimingAudioCaps`, `enableInternalMonitorLiveConnectCheck`, `DdsCertHoldSr`, `AllowForceDispOnDDS`, `DDSendDpSdpPacketWithDscMethod`, `DDSendHdrUsingSharedIf`, `AvoidFlushMode` |
 | **Stereo / 3D / misc** | `DOGL_StereoWindowedSupportEnabled`, `IBMBladeClone`, `setMedicalImagingMode`, `DDInternal_ErratumE3UnComplied`, `vbRemapAllowList`, `vbRemapMinSpoolTimeNs`, `ddInfoframeRefactoringPolicy`, `DxLabSuppressErrorBreak`, `DebugConfig` |
 
 (Plus the VRR subset Orbmu2k published — `disableOSVRR`, `enableVrrFlipMetering`,
@@ -76,3 +76,14 @@ registry values** (`vblCooldownTimeMs`, `disableOSVRR`, `enableVrrFlipMetering`)
 - Nothing written to any registry or system (read-only).
 
 Doc 06 §6: 32 ✅ / 0 ⚠️.
+
+## Verification-round notes (2026-12-27)
+- Ref-count chain, stated once: doc 74's all-code-section scan found **117 distinct** `_DDRDATA`
+  strings; a later PAGE_DD-only rescan counted **134 raw ref instances / 116 distinct names** (doc
+  76 §1); after fragment filtering, **98 setting-style names**.
+- §3's third corroboration (`vblCooldownTimeMs`): the name is present in our binary per
+  `pagedd-refs.json` ✓, and the three-name Orbmu2k comparison set was built from the published-value
+  list analyzed in the doc-73 session; doc 73 §1's recorded excerpt lists `disableOSVRR` +
+  `enableVrrFlipMetering` but not `vblCooldownTimeMs` (it was in the session's full name set, not
+  transcribed into doc 73). The corroboration stands on the session set; the transcription gap is
+  flagged.

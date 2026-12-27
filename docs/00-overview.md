@@ -53,3 +53,8 @@ app ──API──▶ closed user-mode libs ──ioctl──▶ host kernel dr
   unstripped prebuilt blobs (`nv-kernel.o_binary`, `nv-modeset-kernel.o_binary`); user-mode closed.
 - Verified later: the audit trail is `06-audit-report.md`; the closed user-mode env knobs are in
   `07-user-mode-env-knobs.txt`; perf levers for the real laptop are `03-optimization-opportunities.md`.
+
+## Verification-round note (2026-12-27)
+- The 449-file / 249,785-SLOC re-derivation lives in doc 06 **§7a** (the original pointer said §2/§6).
+- Toolchain lines describe the 2026-12-06 state; ghidra has since been symlinked into the artifacts
+  archive, and `tools/pyenv` carries capstone 5.0.9. Revised 2026-12-27.

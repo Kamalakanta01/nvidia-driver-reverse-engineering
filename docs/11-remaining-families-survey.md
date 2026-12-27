@@ -86,7 +86,7 @@ Two audit consequences:
 2. **Full source-tree map of the package:** the leaked paths enumerate NVIDIA's internal layout
    (`sw/dev/gpu_drv`, `sw/devrel/libdev`, `sw/devrel/Playpen`, `sw/gcomp`, `sw/rel/gfclient`,
    `sw/rel/gpgpu`, `installer2.0/Build/Extensions/Out`) — useful orientation for any future work, and
-   the list is preserved verbatim at `/tmp/opencode/pdbs.txt` (314 lines) for reference.
+   the list is preserved verbatim at `docs/pdb-build-paths.txt` (committed with this repo; the `/tmp` copy was session-local) (314 lines) for reference.
 
 ## 5. What this leaves open
 
@@ -97,3 +97,7 @@ Two audit consequences:
   API surface is the useful abstraction; ~1 GB of further closed code would not change the goal).
 - NvTelemetry's 7 DLLs and 2 config files are now strings-swept; the component's *behaviour*
   (what events it actually sends) is not observable from the package alone.
+## Verification-round note (2026-12-27)
+- The title says 841 files; the §1 family table sums to 834 (597+60+57+41+17+11+9+9+9+9+7+4+4).
+  The 7 unlisted are NvDLISR (4 per doc 08) plus ~3 misc not broken out. The 841 total stands;
+  the table is not exhaustive.

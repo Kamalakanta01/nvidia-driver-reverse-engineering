@@ -48,7 +48,7 @@ Grey literature, mutually consistent, no primary benchmarks:
   voltage) runs faster *when power-limited* — running at higher speed when the power limit
   binds, unless overdone. [P-live, vendor forum]
 
-**Relation**: doc 46 §3 row 5 (`-lgc` lock) is the mechanism these reports exercise; doc 44's
+**Relation**: doc 46 §3 row 5 (`-lgc` lock) is the mechanism these reports exercise; doc 56's
 thermal measurements (CPU-bound chassis) bound the benefit here. Nobody in the fetched set
 reports a large TU117 gain: the consistent envelope is **+4–5 fps class** from clock-locking
 at efficient points, **zero** from power-limit increases on 50 W Max-Q parts (default=max=50 W
@@ -59,7 +59,7 @@ here, docs/03/doc 46) — one r/GamingLaptops poster claims "+40 fps" from a vbi
 ## 3. What the external record does *not* contain
 
 - No public TU117/Max-Q result contradicts doc 03's ranking: shader-cache fix ≫ persistence/
-  clock-lock > undervolt. The two "magic" community levers (`DXVK_ASYNC`, `__GL_MaxFramesAllowed`)
+  clock-lock > undervolt. The two "magic" community levers (`DXVK_ASYNC` — doc 46 §2.5; `__GL_MaxFramesAllowed` — community folklore with no in-repo source: verification-round attribution fix)
   are documented no-ops/folklore (doc 46 §2.5, agent-5 findings; `DXVK_ASYNC` never official).
 - No external report measured the `RATED_TDP` FORCE_EXCEED path (doc 46 §3 #4) — that lever
   remains this audit's only untested candidate with a mechanism.
@@ -79,5 +79,5 @@ the mechanism is driver-invariant.
 - The forum thread's game (Overwatch 2 via Proton) exercises DXVK's cache path, not native GL —
   the fix variables are the driver's, the trigger is shader volume; transfer to this box's
   native titles is by mechanism, not by measurement.
-- No external source was found measuring TU117 on this exact laptop (HP 15-ec2xxx) — doc 44's
+- No external source was found measuring TU117 on this exact laptop (HP 15-ec2xxx) — doc 56's
   thermal data remains the only primary measurement for this chassis.

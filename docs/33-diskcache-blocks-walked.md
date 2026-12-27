@@ -55,3 +55,16 @@ supported path.
 - `nvd3d12sc`'s tag table is read at byte level (256 B); the token set and its consumer weren't traced.
 - No build in the package calls any of the six exports — that's a *measured* fact; the reason
   (compatibility, or an out-of-package consumer) is inference.
+## Verification-round notes (2026-12-27)
+- §2's interpretation row contradicts its own byte dump: the shown bytes read as u16 give 0x32b2,
+  0x32cd, 0x32d3, 0x32df, 0x32e7, 0x32ed, 0x32f3, 0x330b, 0x3223 — the listed "0x332d, 0x333f" are
+  not derivable from them, and "every value's high byte is the constant 0x32" is contradicted by
+  0x330b (high byte 0x33). Restated pattern: high byte 0x32 for most values, occasional 0x33; the
+  full 128-byte dump is authoritative.
+- §2's "`mov eax, 0x11831ed8; ret` → block at RVA 0x1831ed8": the 0x10000000 gap is unexplained and
+  the DLL's image base is never stated (x64 DLLs in this package use 0x180000000, which would make
+  0x11831ed8 invalid). Flagged.
+- §1/§3's "no build calls any of the six exports — a *measured* fact": the shown checks cover 2 of
+  6 DLLs (nvwgf2umax, nvd3d12sc) plus a package-wide import-name scan; call-site/pointer scans for
+  nvwgf2um, nvwgf2umaxec, nvd3d12scax, nvd3d12scaxec are not shown. The import-name scan supports
+  the claim package-wide; the per-DLL call-site evidence does not.

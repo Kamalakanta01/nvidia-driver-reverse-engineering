@@ -37,7 +37,7 @@ So expect biggest gains from settings/cache/app behavior, then kernel-module twe
    `__EGL_EXTERNAL_PLATFORM_CONFIG_FILENAMES` in `libEGL_nvidia.so` — pick which EGL platform/device a
    Wayland/GBM app binds to, the EGL-side counterpart of offload selection. Verified knob-free:
    `libcuda.so`, `libnvidia-gpucomp`, `nvvm`, `ptxjitcompiler`, `ml`, `rtcore`, `cfg`, `fbc`, `present`,
-   `optical-flow` — so Tier 0 is the *complete* env knob surface, not a sample.
+   `optical-flow` — so Tier 0 is the *complete* env knob surface, not a sample. **(SUPERSEDED — see CORRECTIONS #3.)**
 3. **Reduce sync/latency overhead** per game: `__GL_SYNC_TO_VBLANK=0` / `__GL_VRR_ALLOWED=1` (if VRR panel),
    `__NV_DISABLE_EXPLICIT_SYNC=1`, `__GL_THREADED_OPTIMIZATIONS=1`.
 4. **App-side**: Vulkan pipeline cache + `fossilize_replay` priming; `VK_EXT_shader_object` to move
@@ -101,7 +101,7 @@ All closed; optimization there is NVCPL/NVAPP settings only. Understanding artif
    observed pressure. The `__GL_SHADER_DISK_CACHE_*` raise is insurance, not a fix.
 2. **128 MiB `/.nv/` cap** (both glcore builds): never point `__GL_SHADER_DISK_CACHE_PATH`
    at a `/.nv/` path — it would prune *below* current usage. Defaults are already optimal.
-3. **CPU governor framing is stale**: live state is the doc-44 fix (`powersave` + EPP `power`),
+3. **CPU governor framing is stale**: live state is the doc 46 §1 / doc 56 finding (`powersave` + EPP `power`; the "doc-44" citation was wrong — verification round),
    not "already tuned to performance"; GameMode would undo it — leave its daemon disabled.
 4. **Tier 1**: `NVreg_EnablePCIeGen3` (Kepler-only) and `NVreg_MemoryPoolSize` (ESXi-only)
    are no-ops on TU117; drop them.
@@ -109,3 +109,9 @@ All closed; optimization there is NVCPL/NVAPP settings only. Understanding artif
    is likewise TU117-specific, not a Turing trait.
 6. New candidate (doc 46 §3 #4): `RATED_TDP` FORCE_EXCEED (`0x2080206f`) — admin-gated, likely
    no-op at the measured 50 W cap; readback via `0x2080206e` decides before any use.
+
+3. (verification round, 2026-12-27) The Tier-0 claim "Verified knob-free: libcuda.so, gpucomp, nvvm,
+   ptxjitcompiler, ml, rtcore, cfg, fbc, present, optical-flow — so Tier 0 is the *complete* env knob
+   surface" (§2 item 2) is **retracted**: doc 07 CORRECTION 2 / doc 41 found literal names in libcuda
+   (104), gpucomp (23), nvvm (26), ml (56), fbc (74), rtcore (10), cfg (7), present (1). Tier 0 was
+   a sample, not the complete surface.

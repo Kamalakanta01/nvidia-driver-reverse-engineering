@@ -76,3 +76,10 @@ not real functions — objdump (§2) is the correct read and shows the jmp ABI.
   decompiled samples across size strata (largest, median, thunk).
 - Not closed (unchanged, with reason): the *private* bodies behind the x64 CUDA thunks (the jmp
   targets), Windows miniport/NDIS internals, and the two user-dependent items.
+## Verification-round note (2026-12-27)
+- §2's size buckets leave residuals: nvcudaa64 "758 in 256 B–1 KB + 8 in 1–4 KB" = 766 ≠ 767 (doc
+  24 counts 9 ≥ 1 KB, summing to 767 ✓); nvml "432 + 4" = 436 ≠ 440 (doc 24: 432 + 7 = 439,
+  residual 1 < 256 B — added to doc 24's row in the verification round). Doc 24's later walk is the
+  corroborated one; the residual buckets were never stated here.
+- Line ~39's "766 exports < 64 B (1 of them exactly 64 B)" reads as 767 total = 766 (<64 B) + 1
+  (=64 B); phrasing clarified in spirit.

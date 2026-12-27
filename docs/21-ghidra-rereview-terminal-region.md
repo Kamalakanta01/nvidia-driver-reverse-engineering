@@ -37,7 +37,7 @@ FN_COUNT 7 UDF 0 BL 73
 | `FUN_0000086c` | 356 B | `0x23b90c` | |
 | `FUN_00000a2c` | 232 B | `0x23bacc` | |
 | `FUN_00000b60` | 116 B | `0x23bc00` | |
-| `FUN_000013d8` | 168 B | `0x23c078` | |
+| `FUN_000013d8` | 168 B | `0x23c478` | (verification round: `0x23b0a0 + 0x13d8 = 0x23c478`; the printed `0x23c078` broke the linear mapping) |
 
 **630 instructions / 61 direct `bl` (into 25 distinct targets, only 3 internal) / 12 `blr`.**
 The direct `bl` targets are the known shared helpers: `0x2ab248`, `0x2cbae8`, `0x629fbc`,

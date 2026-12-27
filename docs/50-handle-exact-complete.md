@@ -81,3 +81,8 @@ disassembly (doc 51 §1) shows one function: the `ret` is on the error path only
 `je`s forward into the query block. Esp-normalized: phk at entry−8 == hKey at entry−8.
 "Cross-function by construction" is retracted for this pair; §3's x86 bucket shrinks to
 "4 proven / 3 false pairings / 22 deeper". Final totals in doc 51 §3.
+
+## Verification-round note (2026-12-27)
+- §2's "the same shape doc 46 §2.1 finding 8 noted ('wrapper-only' binaries)": doc 46 §2.1 has no
+  numbered findings and "wrapper-only" appears nowhere else in the repo — the citation was dangling.
+  The shape observation stands on its own evidence.

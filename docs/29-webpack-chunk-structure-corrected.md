@@ -51,3 +51,9 @@ vendored dependencies; one of them can't be enumerated statically at all.
   36 top-level groups by brace matching); the discrepancy is brace-matching merging some
   comma-adjacent entries — the *identities* (vendored libs) don't change.
 - Roles are string-derived (minified names), as in doc 28.
+## Verification-round notes (2026-12-27)
+- §3's "~2 modules each" includes chunk 840, but doc 28 §1 gives 840 = 16 modules; and "the file
+  contains ~1,099 module bodies (doc 28) plus two single-module lazy chunks" double-counts 531,
+  which doc 28's 1,099 already included (as 2). Docs 28/29 chunk accounting is superseded by
+  doc 35's enumeration where they conflict.
+- §3's "account routes (403)": 403 is a module id inside `main`, like "accessibility (main #9)".

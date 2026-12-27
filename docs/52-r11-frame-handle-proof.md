@@ -58,3 +58,8 @@ unresolved are r11-frame) was not measured — the tracker patch for `lea r11,[r
 - Agents A/B/C (miniport/NDIS, nvpcf, PROFAGGR fields) run in parallel; their docs follow.
 
 Doc 06 §6: 32 ✅ / 0 ⚠️.
+
+## Verification-round note (2026-12-27)
+- "the tracker patch for `lea r11,[rsp+imm]` (doc 51 pass) changed no totals": doc 51's only
+  x64/ARM64 change was callee-saved preservation ("No change in totals"). The patch itself was never
+  recorded in doc 51 — noted as undocumented; the effect statement (no totals change) is consistent.

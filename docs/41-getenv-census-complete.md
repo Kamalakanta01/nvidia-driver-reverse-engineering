@@ -78,12 +78,12 @@ __RM_ENABLE_VERBOSE_OUTPUT (×44)  __RM_NO_VERSION_CHECK (×9)
 NV_PROFILE_{TIMEOUT,FILE_LIMIT,SIZE_LIMIT}  FINALIZER_CUBIE (×4)  FINALIZER_USE_LEGACY_ELF_BUILDER
 ```
 
-plus **seven hashed knob names** — `CUDA_04137616`, `CUDA_36001518ea`, `CUDA_44288b76a0`,
+plus **six hashed knob names** (five in the 64-bit build + one in the 32-bit build; originally printed "seven" — verification-round correction) — `CUDA_04137616`, `CUDA_36001518ea`, `CUDA_44288b76a0`,
 `CUDA_7a3f9c2d`, `CUDA_df718344` (and `CUDA_7e4a9c2b` in the 32-bit build): per-build randomized
 names, the same hash set recurring in `libnvidia-opencl`, so they are build-tagged channels rather
 than user-facing knobs.
 
-`libnvidia-opencl` reads the same CUDA set **plus seven `NVCL_*` knobs of its own**:
+`libnvidia-opencl` reads the same CUDA set **plus **eight** `NVCL_*` knobs of its own (verification-round correction: eight are enumerated)**:
 `NVCL_DISABLE_LOCAL_WORK_SIZE_OPTIMIZATION`, `NVCL_DISABLE_MAX_MEM_ALLOC_SIZE_CHECK`,
 `NVCL_DISABLE_OPENCL_20_PREVIEW_DSE`, `NVCL_GEHC_OPTIMIZATION`, `NVCL_NVVM70_REVERT_UNROLL`,
 `NVCL_OPTIMIZE_CALLBACK_LOGIC`, `NVCL_SUBMIT_ON_CALLING_THREAD`, `NVCL_SUBMIT_ON_WORKER_THREAD`.
@@ -167,7 +167,7 @@ unresolved — recorded, not hand-waved.
 | doc 40 §5 | four member classes "not scanned in this pass" | scanned here; the user-mode census is now **848 lookups / 809 literal** across 24 x86-64 + 6 i386 members |
 
 New names the audit had never recorded (beyond doc 40's 16): the whole `CUDA_*` documented family,
-`CUDA_AMODEL_*`, seven hashed `CUDA_<hex>` channels, `NVCL_*` (7), `NVFBC_*` (8), `HWLOC_*` (41),
+`CUDA_AMODEL_*`, seven hashed `CUDA_<hex>` channels, `NVCL_*` (8), `NVFBC_*` (8), `HWLOC_*` (41),
 `NVSMI_PSTATE_LOCK`, `__NGX_*` (8), `__OVERRIDE_FEATURE_DENY*`, `__NVIDIA_CERT_STORE`,
 `__SYSTEM_CERT_STORE`, `OPENSSL_ia32cap`, `XF86CONFIG`, `DESKTOP_EGL_SYNC_ON_CPU`, `EGL_PLATFORM`,
 `DISPLAY`, `NV_USE_CARVEOUT_MEM`, `NVENC_VBV_INIT_DELAY_NOCLAMP`, `CUDA_HOME/PATH/ROOT`,
@@ -217,3 +217,13 @@ docs 00–43 — including the `CUDA_AMODEL_*` family and 29 hashed channels in 
    knobs and four hashed `CUDA_<hex>` names are **620-only** — no-ops on the installed 595.
 3. `FINALIZER_CUBIE` in gpucomp is a dump-to-file knob (`fopen(value,"wb")`), not "finalizer
    path selection" as §3 phrased it.
+
+## Verification-round notes (2026-12-27)
+- §3's lists vs §2's table counts: ngx 16 listed vs 19, tileiras 9 vs 15, fbc 72 vs 74, ml 49 vs
+  58/56 — the lists are illustrative, not exhaustive; §2's table counts are the census.
+- §2's table lacks rtcore/present rows that §5 reports (10 literal / ×1); "24 x86-64 + 6 i386
+  members" reconciles only if those two are added as rows. The 848/809 totals sum without them —
+  flagged, not re-walked.
+- §7's "13 sites remain non-literal": matches neither §4's 15 discussed (11 unresolved) nor the
+  table-implied 39 (848−809). The bucket definition was lost; flagged.
+- Doc 44's "vs 7 on Linux" repeats the hashed-name miscount corrected here (six enumerated).

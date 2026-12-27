@@ -109,3 +109,14 @@ unknown, do not set). Everything else is diagnostics, paths, or workload-specifi
 2. §4's EC limit is closed by doc 45 (stub-map census, 606/550); distinct-name total is **249**,
    not 248 (`CUDA_FORCE_PRELOAD_LIBRARIES` is EC-only).
 3. Registry channel censused in doc 46 §2.1: 2,164 sites, overlap with env = exactly 2 names.
+
+## Verification-round notes (2026-12-27)
+- §1/§2's "**96** of the 205 binaries import an environment-lookup API" does not reconcile with §1's
+  arch table (17+9+33+24 = **83** binaries); 13 importers are unaccounted for — likely an x64-EC
+  class implied by the "x64 pure (9, no `.a64xrm`)" exclusion but never censused. The 205 population
+  = 166 dll + 28 exe + 6 so + 5 bin (doc 08's breakdown, excluding the `.sys` and `.cat`). The 96
+  figure is retained pending a re-walk; doc 45 §4 repeats it.
+- §2's ARM64 row ("33 pure + 24 EC | 675 | 586"): the 24 EC hybrids contributed 0 to the 675/586
+  columns (§1/§4 say so); the row reads as if they contributed.
+- §2's "~120 across the whole set (doc 41)": doc 41 states no set-wide distinct-name count (it
+  reports 848 lookups / 809 literal); the complete-set distinct figure of 203 is doc 46 §2.4.

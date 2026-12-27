@@ -1,6 +1,6 @@
 # The Windows compiler's tag dispatch — found, enumerated, and compared
 
-Date: 2026-12-10. Closes the doc 25/26 item "nvgpucomp64's tag dispatch bounded at 1,441
+Date: 2026-12-10. Closes the doc 26/27 item "nvgpucomp64's tag dispatch bounded at 1,441
 instructions with no tag compare found".
 
 **Correction first:** the 1,441-instruction walk was invalid — the script lacked a `ret` break, so
@@ -75,3 +75,14 @@ LIBNVVMC, NGPUCNTL, **PROFAGGR** (`0x165dd5`, 128-bit check, `call 0x1801b44d0`)
 described it as swapped for RTCORECP with a different order — both wrong. The build-id
 constants and the entry shape in this doc are unaffected. Doc 38's comparison section falls
 with this one (see its correction).
+
+## Verification-round notes (2026-12-27)
+- §3's "same constants … in `nvcuda64.dll`'s terminal region (doc 22/27)" is not supported: docs
+  22/23/27 do not record those constants anywhere (grep-verified). The solid occurrences are the
+  compiler-family ones — docs 13 (Linux gpucomp), 31 (this doc), 38 (x86 gpucomp). The "third
+  independent occurrence" / "version-locked" conclusions are downgraded to the compiler family
+  accordingly; doc 38 §4's "fourth occurrence" inherits this caveat.
+- §1's "status 3 = NV_ERR_INVALID_ARGUMENT": in the audit's own 595 source (`nvstatuscodes.h`),
+  `NV_ERR_INVALID_ARGUMENT = 0x1F` (31) and `NV_ERR_INVALID_STATE = 0x40`; raw UMD return 3 is not
+  an `NV_ERR_*` code. Read it as "status 3 (the interface's own code)" unless a private enum is
+  evidenced.

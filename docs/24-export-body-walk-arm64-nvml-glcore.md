@@ -21,9 +21,9 @@ All three files are the Windows ARM64 installer-A copies.
 | body size | **median 856 B** (758 in 256 B–1 KB, 9 ≥ 1 KB, max 1,128 B = `cuTensorMapEncodeIm2col`) |
 | instructions | ~130 KB total |
 | `bl` call sites | **4,835 into 641 distinct targets** |
-| top shared callees | `0x217a30` ← 861 bodies · `0x2800e0` ← 779 · **`0x218be0` ← 767** · `0x1f9fb0` ← 766 |
+| top shared callees | `0x217a30` ← 861 call sites · `0x2800e0` ← 779 call sites (both exceed the 767-body population — site counts, relabeled in the verification round) · **`0x218be0` ← 767** · `0x1f9fb0` ← 766 |
 
-So every single one of the 767 exports calls the same two functions (`0x218be0`, `0x1f9fb0`).
+So all 767 exports call `0x218be0`; 766 of 767 also call `0x1f9fb0` (verification-round correction: the original claimed both for every export).
 Strings found at referenced pages:
 
 ```
@@ -52,7 +52,7 @@ emitter characterised in doc 23). Two independent builds, one structure.
 
 | measure | value |
 |---|---|
-| bodies | 440 (432 in 256 B–1 KB, 7 ≥ 1 KB, max 150,640 B = `nvmlInternalGetExportTable`) |
+| bodies | 440 (1 < 256 B, 432 in 256 B–1 KB, 7 ≥ 1 KB, max 150,640 B = `nvmlInternalGetExportTable`) |
 | instructions decoded | **49,436** |
 | `bl` call sites | **4,912 into 212 distinct targets** |
 | top shared callees | `0x348948` ← **1,369** · `0x17cdd0` ← 1,027 · `0x4dc0` ← 866 · `0xa2c60` ← 435 · `0x4420`/`0x44e8` ← 433 |

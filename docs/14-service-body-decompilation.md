@@ -69,8 +69,17 @@ references the SPIR-V magic number `0x07230203` as an immediate, and none contai
 - Closed by this pass: the nine `NvCli*` export bodies (Windows) and the GLSPIRVC table's 12 real
   function bodies + the 7th-slot anomaly (Linux) — including the internal pass pipeline names.
 - Still open, stated plainly: the bodies behind the **other five** gpucomp tables (doc 13 §1:
-  15 + 13 + 16 + 14 entries at `0x79fa7d0`, `0x79fa7e0`, `0x79fa860`, `0x79fa920`, `0x79fab00`,
+  16 + 15 + 13 + 16 + 14 = 74 entries at (doc 13 §1's counts; the original "15 + 13 + 16 + 14" gave four counts for five addresses — verification-round correction; see doc 13's recount note) `0x79fa7d0`, `0x79fa7e0`, `0x79fa860`, `0x79fa920`, `0x79fab00`,
   in clusters `0x512xxx`, `0x515xxx`, `0x55xxxx`, `0x166xxxx`, `0x366xxxx`) — ~65 further functions,
   same method, not yet run; and the ~5 GB of remaining closed code across the 409 classified
   binaries. With this method (objdump extent + call-set + string-refs) the per-table cost is
   seconds; the constraint is reviewer value, not tooling.
+## Verification-round notes (2026-12-27)
+- §2 says "all 13 slots" of the GLSPIRVC table but lists 12 rows (slots 1–12) and doubts the length
+  itself; doc 13 §1 counts 13 entries for `0x79fa8a0`. The 12-row table stands; the 13th slot was
+  never confirmed.
+- §2's "290 MB deep" for `sub_181937f20` matches no artifact size in the corpus (nvvma64.dll is
+  65.8 MB, gpucomp ~130 MB); the unit was not recorded — flagged.
+- §1's role enumeration ("three compile paths + one linker + one query + three tiny resource
+  helpers") lists 8 of the 9 `NvCli*` roles; `NvCliGetBufferData` (the pure accessor) is in the
+  table but unlisted.

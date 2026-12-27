@@ -74,3 +74,9 @@ inventory + API-surface level, not reconstructed semantically.
 - Dispatcher's 7 handler bodies (~5 KB) and the 105 `.rdata` records: mapped, not walked.
 - JS: inventory + bundler + API-boundary strings; module-level semantics not reconstructed (and not
   meaningful at minified-string level).
+## CORRECTIONS (verification round, 2026-12-27)
+- The "ONE shared 45-instruction dispatcher / 105-entry id table" **interpretation** is superseded:
+  doc 19 §0 ("that measurement was right but the interpretation was wrong"), doc 21 §2, doc 23 §4 —
+  the region is the CUDA diagnostic/error emitter, not a command dispatcher. The README's "terminal
+  dispatcher" descriptor is likewise stale. The internal arithmetic (0x258=600, 0x69=105, ~5 KB
+  span) stands.

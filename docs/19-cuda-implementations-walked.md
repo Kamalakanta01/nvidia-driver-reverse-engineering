@@ -73,3 +73,13 @@ marshalling/thunk layer; the work happens in ~5 KB of shared terminal code and w
   (`blr` targets, and the 525-target `bl` census above stops at the first level) are not walked.
 - Everything above is the Windows ARM64EC `nvcuda64.dll`; the ARM64 siblings and the KMD-side GSP
   path are covered in docs 04/16/17.
+## Verification-round notes (2026-12-27)
+- "doc 18's terminal handler region … 14 functions, 4,920 B, median 202 B": doc 18 itself recorded
+  **7 distinct branch targets** and no 14-function table — the 14-function decode came from the
+  later docs 20/21 walks. Attribution corrected in spirit (docs 20/21 carry the same slip).
+- The region accounting (767 gates × 52 B + 742 bodies ≈ 230 B) sums to ≈210 KB, not the 729 KB
+  span: the accounted bodies fill ~30%; the remainder is shared-tail/helper code not censused. The
+  "≈ the 729 KB span" claim is withdrawn.
+- The headline "765/767 → 742 distinct bodies, 1 shared by 24" is superseded by docs 30/32 (doc 06
+  Round 25): 767/767 exports → 767 distinct `.text` bodies, no sharing; the "742/24-shared" figures
+  were null-pointer-slot decoder artifacts.

@@ -1,6 +1,6 @@
 # Chunk 531 — enumerated: it *was* statically enumerable, and it's not NVIDIA code
 
-Date: 2026-12-10. Closes doc 29 §3's "chunk 531's runtime require-factory map is not statically
+Date: 2026-12-10. Closes doc 29 §4/§1's "chunk 531's runtime require-factory map is not statically
 enumerable".
 
 ## 1. The map is in the file

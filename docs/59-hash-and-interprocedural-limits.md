@@ -69,3 +69,7 @@ wrapper-return class is unproven-as-exemplified. Doc 51's 3 x86 BFS mismatches a
 The "hash" search assumed hashed names. The blob is transform-obfuscated plaintext
 (decoder = the registry's own `0x2d6ced0`); all 527 names decode cleanly (doc 61).
 §1's candidate rejections stand as executed, but the premise is retracted.
+
+> **Correction (verification round):** §3's "5 mismatches" omitted doc 57's retracted D3DX pairing;
+> the standing at this point was **6 mismatches / 183 unresolved** (147 + 6 + 183 = 336). D3DX was
+> later proven via token (doc 69 §1); the final union stands at 262 + 74 = 336 (doc 72).

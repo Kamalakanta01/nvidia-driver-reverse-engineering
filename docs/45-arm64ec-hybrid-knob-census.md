@@ -11,7 +11,7 @@ the stub-map census superseded that approach before it was needed.
 
 `.text` is ARM64 code (verified: `.hexpthk` hotpatch thunks `jmp` to sites that decode as clean
 ARM64 prologues, e.g. `str x19,[sp,#-0x10]!; stp x29,x30,[sp,#-0x10]!`). The x64 stream is only
-~5 KB of `ff 25` (`jmp [rip+slot]`) import thunks at the end of `.text` (RVA `0x6e0a00..0x6e1600`
+3 KB (0xC00; originally printed "~5 KB") of `ff 25` (`jmp [rip+slot]`) import thunks at the end of `.text` (RVA `0x6e0a00..0x6e1600`
 in `nvcuda64`, coverage-mapped) — there is almost no x64 application code. ARM64 callers reach
 imports via **dispatch stubs**:
 
@@ -110,3 +110,7 @@ censused for every importing binary in `Display.Driver`, all four architectures/
   agent-2's axis in the parallel sweep, synthesis doc 46).
 - `.pdata` interleaving was characterized empirically (coverage classification) but the exact
   field semantics for the odd stream's entries were not needed and not fully decoded.
+
+## Verification-round note (2026-12-27)
+- §4's "Windows total (96 importing)" vs the table's own 83 binaries: same root cause as doc 44's
+  note — 13 importers unaccounted; the sites/literals columns do sum correctly (1,493 / 1,290 ✓).

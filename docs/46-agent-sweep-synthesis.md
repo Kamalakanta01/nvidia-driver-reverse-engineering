@@ -20,7 +20,7 @@ be re-verified are graded and flagged. Corrections to earlier docs are appended 
 | 44 §4 | EC hybrids: 0 sites, `.pdata`-bounded census needed | superseded by doc 45 (stub-map census, 606/550). Agent 2 independently confirms via the same mechanism for registry (454 EC sites) | doc 45; agent-2 census |
 | 03 Tier 0 #1 | "default ~1 GB gets pruned → recompiles every launch"; 10 GiB raise recommended | **Not binding on this machine**: live cache is 154 MiB (15% of default), oldest entries 2026-06-13, no prune wipe observed. Bucket churn (orphaned per-app buckets), not size, is the observed pressure | agent-4 live measurement (`du`, mtimes, header census) |
 | 03 | omits `/.nv/` path cap | **128 MiB forced cap** when the cache path contains `/.nv/` (595 glcore `0xfce7d8`, 620 `0xfdd225`) — below current live usage; default path already optimal | agent-4 disassembly of both glcore builds |
-| 03 | CPU governor "already tuned" | **Stale**: live governor is `powersave` + EPP `power` on all 12 policies (`amd-pstate-epp`) — the doc-44 fix, not doc 03's assumption. GameMode (installed, daemon **disabled**) would set `performance` on entry and undo it during compile storms | agent-5 live sysfs reads |
+| 03 | CPU governor "already tuned" | **Stale**: live governor is `powersave` + EPP `power` on all 12 policies (`amd-pstate-epp`) — the agent-5 sysfs finding (doc 56 for thermal context; the "doc-44" citation was wrong — verification round), not doc 03's assumption. GameMode (installed, daemon **disabled**) would set `performance` on entry and undo it during compile storms | agent-5 live sysfs reads |
 | 03 Tier 1 | `NVreg_EnablePCIeGen3`, `NVreg_MemoryPoolSize` as testable levers | Both are no-ops on TU117: EnablePCIeGen3 is Kepler-scoped ("completely unsupported", `nv-reg.h:314-321`); MemoryPoolSize is ESXi-only (`nv-reg.h:337-340`) | agent-6 + agent-3 source reads |
 | 02 | "all `NVreg_*` in `nv-reg.h:1060-1114`"; 8 params named | Live `/proc/driver/nvidia/params` has **44 entries** (verified: `wc -l` = 44); `modinfo` declares 52 parms, 8 not exported. Doc 02 named only 8 | agent-5 live cat; main-agent line count agrees |
 | 04 §2 | `0x20800a9a` "inferred (bare CTRL_PERF_BOOST string)" | `0x20800a9a` is `INTERNAL_PERF_BOOST_SET_2X` (`ctrl2080internal.h`, `kern_perf_boost.c:118` in 595 source); RPC 92 is the separate public-ctrl forwarding. Two layers, conflated in doc 04 | agent-3 source evidence |
@@ -157,7 +157,7 @@ as doc 40 phrased it; and `LIBNVVM_DISABLE_CONCURRENT_API` **serializes** compil
 | 4 | `RATED_TDP` FORCE_EXCEED via `0x2080206f` (GLOBAL client) | Prevents GSP capping boost at rated point | Set DEFAULT back; readback `0x2080206e` | Low-Med — likely zero if rated = 50 W cap; admin-gated |
 | 5 | Lock clocks `-lgc/-lmc` (unchanged) | Frametime consistency | Reset API | Med — heat soak on CPU-thermal-bound chassis; **not** gated by `NVSMI_PSTATE_LOCK` |
 | 6 | Pin `VK_ICD_FILENAMES=nvidia_icd.json` per launch | Excludes llvmpipe/RADV fall-through | Remove env | Low |
-| 7 | Leave GameMode daemon disabled | Avoids `performance` governor undoing doc-44 thermal fix during compile storms | `gamemoderun` per game | Low |
+| 7 | Leave GameMode daemon disabled | Avoids `performance` governor undoing the thermal fix (doc 56) during compile storms | `gamemoderun` per game | Low |
 | 8 | Do **not** set: `LIBNVVM_DISABLE_CONCURRENT_API` (serializes), `FINALIZER_CUBIE` (dump IO), blind `NVOMEGA_KNOBS`, `__RM_NO_VERSION_CHECK`, `NVSMI_PSTATE_LOCK` (wrong target), registry RID/GR flags (unknown semantics) | — | — | Compile breakage / hangs |
 
 No BIOS/reboot-gated lever is recommended (NVreg params, NVK switch, ReBAR — all reload-gated).
@@ -191,3 +191,12 @@ The "UNRECOVERED (wrapper/dynamic)" hive path for the UMD encoder values is trac
 present; single caller passes the path at struct `+0xb760`. All ~15 encoder values (incl.
 `NvEncDisableTDR`) read from that one opened adapter key. §2.1's "key path UNRECOVERED" is
 superseded accordingly; semantics remain unknown and the values should not be set blind.
+
+## Verification-round notes (2026-12-27)
+- §4's registry row "**1,555** recovered args (**1,406** strict+lenient arg2, **259** arg3)":
+  1,406 + 259 = **1,665** ≠ 1,555. One of the three is miscounted; components retained verbatim,
+  flagged for re-walk.
+- §2.4's "full `.run` adds cudadebugger (319/316) et al. → **1,010 sites / 978 literal** / 203
+  distinct": additions-only cannot reach 1,010 from the stated 848/809 base (848+319 = 1,167 >
+  1,010). Agent-1's actual file set/bases were never restated; the 1,010/978/203 figures are
+  retained as reported output, flagged as unreconstructed.

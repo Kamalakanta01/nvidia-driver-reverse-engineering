@@ -69,3 +69,8 @@ So the terminus is structural, not an artefact of effort:
 3. Everything else in doc 06 §6's list is either user-dependent (real-game measurement, applying
    live changes) or bulk decompilation of already-characterised components (409 binaries
    classified with API surfaces; the pattern is established).
+## Verification-round note (2026-12-27)
+- Superseded by doc 21 §2 (12 `blr` sites, not 16; 0 `udf`; 2 resolved + 1 flag + 9 caller-side, not
+  2/16) and doc 34 (12 sites → 3 distinct targets; zero runtime-object slots). Doc 06's open list
+  carried this doc's stale numbers until the verification round. Internal arithmetic of this doc is
+  sound as far as it goes.

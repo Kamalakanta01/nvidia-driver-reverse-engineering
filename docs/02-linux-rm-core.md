@@ -4,7 +4,7 @@ Extracted (now deleted; contents re-listed from the `.run` archive index without
 re-extracted on demand by streaming — see doc 06 §2/§5).
 `kernel-open/` (MIT/GPL): **449 `.c`/`.h` files (203 `.c` + 246 `.h`), 249,785 SLOC** — file counts per
 component (files only, not dirs): nvidia-uvm 225, nvidia 106, common 67, nvidia-drm 44,
-nvidia-modeset 5, nvidia-peermem 3. The prebuilt installable mirror `kernel/` holds the same set
+nvidia-modeset 5, nvidia-peermem 3 (verification-round note: these component counts sum to 450, one more than the 449 `.c`/`.h` headline — the extra entry's type was not recorded at extraction; flagged). The prebuilt installable mirror `kernel/` holds the same set
 (494 entries). Prebuilt closed blobs: `kernel-open/nvidia/nv-kernel.o_binary` (ELF relocatable x86-64,
 **not stripped: 21,000 symbols**, sha256 `4c9883c8…`; Ghidra: 16,003 procs, 44,145 strings, original
 `src/…:line` paths intact) **and** `kernel-open/nvidia-modeset/nv-modeset-kernel.o_binary` (2,150,784 B,
@@ -104,3 +104,9 @@ github.com/NVIDIA/open-gpu-kernel-modules.
 4. `NVSMI_PSTATE_LOCK` gates one internal ML setter only — **not** locked clocks or persistence
    mode (doc 46 §2.2). Doc 02's `0x2080205b` wire behaviour is unchanged; the layering runs
    through the internal client (`pRmApi->Control`).
+
+## Verification-round note (2026-12-27)
+- The knob triple in the module-param section (67 found / 22 documented / 46 binary-only) does not
+  reconcile with doc 07's own list (68 unique names: 21 `[D]` + 47 `[U]`); it closes only if the
+  truncated `__VK_LAYER_NV_` grep artifact is excluded, which was never stated. Superseded by
+  docs 40/41 (96 sites / 90 literals in five libs; 848/809 package-wide).

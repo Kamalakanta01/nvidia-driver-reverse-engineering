@@ -56,3 +56,9 @@ per site — a recurring bookkeeping gap noted in docs 57/64). Floors only: x64 
 - Nothing written to any registry (read-only).
 
 Doc 06 §6: 32 ✅ / 0 ⚠️.
+
+## Verification-round note (2026-12-27)
+- §1's "consistent with docs 51/57/64's … single standing mismatch, `DriverDate`": doc 57's
+  mismatch was **D3DX** (nvgames), not DriverDate (doc 51's). Per-doc attribution: doc 51 →
+  DriverDate; doc 57 → D3DX (later proven via token, doc 69 §1); doc 64 → none standing. Especially
+  apt to mislead here because this run resolved 6 nvgames sites.

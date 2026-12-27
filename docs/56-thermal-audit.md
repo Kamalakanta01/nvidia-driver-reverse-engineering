@@ -226,7 +226,7 @@ dGPU temp (nvidia-smi), loadavg in logs, rate-of-rise over ~10 s.
 
 - **MAX when:** CPU ≥ on-threshold sustained 10 s (short bursts ignored), **or**
   CPU ≥ 75 °C rising ≥ 3 °C/10 s (anticipation), **or** ACPI ≥ 95 °C, **or**
-  GPU ≥ 82 °C with CPU ≥ 72 °C. **AUTO when:** CPU ≤ off-threshold (on − 8 °C)
+  GPU ≥ 82 °C (or ≥ 40 W) with CPU ≥ 72 °C. **AUTO when:** CPU ≤ off-threshold (on − 8 °C)
   and min dwell met. Every switch logged to `~/fan-policy.log` with temp/load.
 - **Presets:** `quiet` 88/80 °C dwell 30 s · `balanced` 82/74 °C dwell 20 s ·
   `max-cooling` 75/67 °C dwell 10 s. Trade-off is noise and how close to the

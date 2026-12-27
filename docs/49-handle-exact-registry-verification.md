@@ -60,7 +60,7 @@ Medium-High to slot-proven for this binary); `nvcuvida64` `ToolSetting` → `…
 (open phk slot 824 vs query hKey slot 56, sites 5.6 KB apart) — agent 2's proximity heuristic
 paired across a function boundary. The pair is **retracted** as stated: `EnableCE`'s true key
 is whatever slot 56's open used, not proven here. This is exactly the failure mode handle-exact
-exists to catch; 1 false pair in 93 resolved ARM64 sites bounds the proximity error rate.
+exists to catch; 1 false pair in 45 resolved ARM64 sites (verification-round correction: §2's table gives 44 MATCH + 1 MISMATCH = 45 resolved; 93 is the total ARM64 site count, and §3 already says 1/45) bounds the proximity error rate.
 
 ## 3. What this changes
 
@@ -95,3 +95,9 @@ mismatch (nvsvc64 DriverDate, retracted), 192 unresolved. x86 pairs are cross-fu
 construction (open in wrapper, query in caller — walked example in doc 50 §2). §2's EnableCE
 mismatch does not reproduce under the wider backscan and lands in unresolved; its retraction
 wording stands. §4's "243 not covered" is closed.
+
+## Verification-round note (2026-12-27)
+- §1's chain "`adrp x8,#0x181c6c000; add x1,x8,#0x828` → 0x181c6c828 … `ldr x8,[x8,#0x18]` → slot
+  0x181ca2018": as transcribed, x8+0x18 = 0x181c6c018, not 0x181ca2018 — the slot requires a second
+  adrp (`#0x181ca2000`) that the transcription elided. The conclusion is unaffected; the chain was
+  incomplete. §'s "doc 46 F1" citation: doc 46 has no F-numbered labels.

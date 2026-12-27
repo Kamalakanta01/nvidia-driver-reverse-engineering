@@ -92,3 +92,10 @@ builds is the offset of the version field (ARM64 struct has an extra leading poi
   d3d9/11/12/OGL/GL table calls.
 - The ARM64 `SetDependencyInfo` tail was read at instruction level (a `ldp`/`stp` pair) — the exact
   struct field split (32 vs 36 bytes) is inferred from the copy width, not from a header.
+## Verification-round notes (2026-12-27)
+- §3's "NVDA magic (0x4e564441 …)": the constant 0x4e564441 occupies bytes `41 44 56 4e` (ASCII
+  "ADVN") in little-endian memory; "NVDA" is the MSB-first reading of the immediate. State both
+  when quoting.
+- §3's "`ldrh w9, [x8, #6]` … word at +6": `ldrh` loads a **halfword** (the x86 side's "word ptr"
+  is correct 16-bit terminology; the ARM64 comment wasn't). §1's "all 6 exports" = 3 exports × 2
+  builds ("exactly three entry points").

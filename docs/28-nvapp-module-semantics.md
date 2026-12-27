@@ -82,3 +82,9 @@ getIsLaptopSystem() { return this.getGenericInfo(false).pipe(oe => _.KP.include(
   (`HardwareInformationService`, `getOptimusStatus`, `NVCPLAPI_VALUE_*`), not from identifiers.
 - The JS→DLL bridge is identified by message *names*; the DLL-side implementations are the
   doc 10/11/26 entry points.
+## Verification-round notes (2026-12-27)
+- §1's breakdown sums to **1,098** (1,056 + 16 + 22 + 4), not the 1,099 headline (repeated in doc
+  29 and doc 06's round log). Post-doc-29 the per-chunk accounting changes anyway (531 = 1 module,
+  not 2; 496 = one lazy module): docs 29/35 are authoritative for chunk semantics; the 1,099 figure
+  is flagged, not re-parsed.
+- §2's "nvcpl.dll's 383 exports, doc 10": the figure is in **doc 11** (doc 10 never mentions nvcpl).

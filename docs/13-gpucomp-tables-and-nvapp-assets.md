@@ -97,3 +97,18 @@ comparable exists in the Linux `.run` (its closed components are libraries, not 
   (version? ABI revision?) is inferred, not proven.
 - The ioctl-constant scan is exhaustive over the 152 `Display.Driver` binaries but only for the
   three KMD codes; other user→kernel codes were not scanned (they are in the open-source headers).
+## Verification-round recount note (2026-12-27)
+- The six table entry-counts are stated inconsistently across the audit: this doc's table
+  (16/15/13/13/16/14 = 87), doc 15 §1 (T1–T5: 17/17/15/18/15 = 82), doc 06's "13–16 each", and a
+  raw consecutive-`.text`-slot recount from our 620.85.02 Linux `libnvidia-gpucomp.so`
+  (17/15/5/13/40/12 — slot `0x79fa920` holds 40+ consecutive `.text` pointers, far above any
+  stated count).
+- What **is** solid and cross-confirmed: the six table addresses (`0x79fa7d0..0x79fab00`) and every
+  table's first functions (0x512fa0, 0x515c70, 0x557aa0, 0x55a190, 0x1669470, 0x36a74e0 — exact
+  match against the .so).
+- The counts therefore used different, undocumented rules (consecutive slots vs sentinel-terminated
+  vs dispatcher-returned subsets). Flagged unreconciled; a re-walk with the original counting script
+  would settle it. No downstream conclusion depends on the exact counts.
+- §2/§4's "152 `Display.Driver` binaries" population was never defined here; doc 10's classified
+  population is 207 files (206 binaries + 1 catalog). "Exhaustive over the 152" should read "over
+  the 152-file subset scanned".

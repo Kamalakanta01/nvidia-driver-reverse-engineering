@@ -3,7 +3,7 @@
 Date: 2026-12-13. Final registry-tracking pass: token-based interprocedural BFS on ARM64
 (doc 64's method ported: x0 threading, EC stub-map resolution, depth-1 helper inlining),
 plus x64 depth-2 inlining rerun. All runs sequential (8 GB RAM ceiling — three earlier
-attempts OOM-killed under concurrency; recorded in docs 49–52).
+attempts OOM-killed under concurrency; recorded at the time; the surviving OOM notes are in docs 66/67 — verification-round citation fix).
 
 ## 1. ARM64 token results (93 sites, 12 binaries)
 
@@ -19,7 +19,7 @@ attempts OOM-killed under concurrency; recorded in docs 49–52).
 | `nvcudaa64.dll` | 1 | 0 |
 | `nvopencla64.dll` | 1 | 0 |
 | `nvapia64_impl.dll` | **0** | **19** |
-| others (dbInstaller, nvcuvida64, nvfbca64, nvngx_update) | 7 | 12 |
+| others (dbInstaller, nvcuvida64, nvfbca64, nvngx_update) | 7 | 8 (verification round: printed 12; corrected to reconcile with this doc's own 47/0/46 headline and doc 66's breakout of the same four binaries: 3+1+2+2=8) |
 
 The encoder UMDs (`nvd3dumax`/`nvwgf2umax`) resolve under token semantics exactly as their
 x86/x64 twins did — same single-open pattern (doc 48/49). `nvapia64_impl` resists entirely
@@ -76,3 +76,8 @@ the "memory-resident" handles were struct-field slots off callee-saved base regi
 (hand-walked in nvapia64_impl: phk=[x26+0xd0], query ldr x0,[x26+0xd0]). §3's ARM64 row
 superseded: 69 MATCH / 1 mismatch (dbInstaller PathPrefix, new) / 23 unresolved.
 Combined proven ≥193/336. x64 shape-aware pass not run (doc 57 anchored sim covers exemplar).
+
+## Verification-round note (2026-12-27)
+- §3's "~165" unresolved does not sum exactly with the printed columns (46+114+4 = 164; and
+  171+2+165 = 338 ≠ 336). The totals tables of docs 63/65 predate doc 72's final reconciliation
+  (262 proven + 74 unresolved = 336) — doc 72 is authoritative.

@@ -51,3 +51,9 @@ single-function (doc 51 §1), so the residual is dominated by (b)+(c).
 - Nothing written to any registry (read-only).
 
 Doc 06 §6: 32 ✅ / 0 ⚠️.
+
+## Verification-round note (2026-12-27)
+- §2's cross-ref "doc 46 §2.1 F5": doc 46 §2.1 has no F-numbered items — the overlap is the
+  unnumbered bullet "Cross-channel overlap with the env census is exactly 2 names: D3DXOptMagicNumber,
+  D3DXVertexCacheSize". The mismatched name's full identity is `D3DXOptMagicNumber` (truncated to
+  "D3DX" in the tallies).

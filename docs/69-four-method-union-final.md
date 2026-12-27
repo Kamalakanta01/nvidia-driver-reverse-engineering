@@ -38,13 +38,13 @@ retracted (doc 51). No site is proven by a method whose own reasoning was later 
 | arch | proven | mismatches | unresolved |
 |---|---|---|---|
 | ARM64 | 69 (shape-aware, doc 66) | 1 (PathPrefix) | 23 |
-| x64 | **107** (this doc) | 2 sites retracted-pairings | 107 |
+| x64 | **107** (this doc) | 1 (DriverDate; D3DX proven via token, §1) | 107 |
 | x86 | 25 (docs 60/63) | 0 | 4 |
 | **total** | **201 (60%)** | **2 standing** | **134** |
 
 > **Correction (verification round):** this table predates doc 72's ARM64EC resolution. Final
 > standing: **262 proven + 74 unresolved = 336**; the PathPrefix mismatch site is classified in
-> doc 72 (and the mismatch column here sums to 3, not the "2 standing" printed). Original text
+> doc 72 (the x64 mismatch cell printed "2" but §1 resolves D3DX as proven via token — corrected to 1 in place; the column then sums to the "2 standing" total as printed). Original text
 > kept verbatim per the no-silent-edits rule.
 
 ## 3. Residue classification (134 unresolved, by obstruction)
@@ -81,5 +81,5 @@ Doc 06 §6: 32 ✅ / 0 ⚠️.
 
 §1's 107-MATCH union covered offset ∪ anchored ∪ token only. Doc 72 adds the ARM64EC-stream
 shape-aware method: **exact five-method union = 168/214** (+60 net from the EC stream, +1 from
-x64 shape). §3's "≥195/336" → **262/336 (78%)**. The per-site persistence gap flagged in §5
+x64 shape). §2's "201/336 (60%)" → **262/336 (78%)** (verification-round citation fix: "≥195/336" is doc 68's number; this doc's §2 total is 201, and 201+61=262 is the addendum's own arithmetic). The per-site persistence gap flagged in §5
 is now closed (all five methods persisted; `union-final.json`).

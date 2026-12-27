@@ -129,3 +129,10 @@ prologues — **104 and 59 instructions to `ret`**: standard KMDF bind stubs ret
 nvpcf is a **KMDF driver** (EvtDriverDeviceAdd `0x140005650`, EvtIoDeviceControl
 `0x1400078b0` with exactly 3 IOCTLs `0x00320000/04/08`); no MajorFunction table is written.
 The zword pseudocode's `return 0` carried its own unauthenticated-cache note. Doc 55 §3.
+
+## Verification-round note (2026-12-27)
+- §1's heading ("WDM core, **not KMDF**") and "literally `return 0;`" are retracted by the CORRECTION
+  at the end of this file: nvpcf **is** KMDF and the stubs are standard bind stubs (`pacibsp`,
+  104/59 insns to `ret`). 
+- ~Line 52's "The ⚠️ row's uncertainty" refers to a doc-06 ⚠️ row that no longer exists
+  (doc 06 §6: 0 ⚠️).

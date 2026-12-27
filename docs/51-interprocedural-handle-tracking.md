@@ -1,7 +1,7 @@
 # Interprocedural handle tracking — 147 slot-proven; x86 "wrapper" pairs are single functions
 
 Date: 2026-12-13. Final pass on doc 46 §2.1's registry pairs: path-sensitive (BFS) esp-delta
-simulation for x86, callee-saved-preserving register tracking for ARM64/x64. Closes doc 50 §3's
+simulation for x86, callee-saved-preserving register tracking for ARM64/x64. Closes doc 50 §5's
 "interprocedural tracking needed" limit as far as linear/BFS methods reach.
 
 ## 1. Correction to doc 50 §2 first: the x86 pairs are single functions

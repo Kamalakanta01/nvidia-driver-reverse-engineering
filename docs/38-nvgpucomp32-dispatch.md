@@ -111,3 +111,9 @@ LIBNVVMC here [unlike x64]") is wrong. A recount of `nvgpucomp64` (doc 46 §1) s
 including PROFAGGR and RTCORECP, with DXILCOMP in the same position. So: x64 = 11 (superset),
 x86 = 10 (missing only RTCORECP). This doc's x86-internal enumeration (10 tags, dword-pair
 compares, 128-bit checks, descriptor page) is unaffected. **`PROFAGGR` is not x86-only.**
+
+## Verification-round note (2026-12-27)
+- The correction block mixes notations: §2 uses absolute VAs (base 0x10000000, e.g. `0x1013e600`)
+  while the correction uses RVAs (`0x13e600`, `0x29c391`) alongside "RVA 0x38f2000". The
+  correction's "16-insn reset" for slot [4] is stale — doc 43 corrects slot [4] to a deleting
+  destructor.

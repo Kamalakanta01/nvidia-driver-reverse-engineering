@@ -36,7 +36,7 @@ So the "12 indirect calls" split as:
 
 **Correction to doc 21 §2:** the count is not "2 of 12 resolved, 9 runtime-interface" — it is
 **2 slot values resolved + 1 flag word, 9 calls through caller-supplied values**. Both statements
-say the same thing; the per-call table is the honest form.
+agree on the 12 total and the 2 resolved slot values but **not** on the split (verification round: doc 21 counted a third global-slot site, `[x8,#0x10]`, at `0x23b3f8`; this doc's table reassigns `0x23b3f8` to `mov x20,x0` — the session-local Ghidra dump is gone, so the conflict is recorded, not re-adjudicated); the per-site table is this doc's authoritative form.
 
 ## 2. NvApp's module graph (31 bundles, 15.9 MB)
 
@@ -78,3 +78,14 @@ that explains *why*.
 - 9 of the 12 terminal calls need execution; REA's Rizin/GDB providers refuse AArch64 targets on
   this host and no ARM64 process exists here — documented per call above, not hand-waved.
 - The webpack module counts are structural (chunk payloads), not a semantic analysis of each module.
+## Verification-round notes (2026-12-27)
+- §1's bullets vs its own table: the table has **4** global-slot rows (`0x23b3f8` is *not* among
+  them — it is `mov x20,x0`, first argument) and **8** caller-side rows (6 via `x20`, 1 via `[x25]`,
+  1 register-flow `0x23b5fc`). The bullets' "6 × global-slot" / "6 × caller-argument" do not match
+  the table; the table is this doc's authoritative per-site form (the in-text "Both statements …"
+  line was corrected in place). The `[x8,#0x10]` flag-word reading belongs to doc 21's assignment of
+  `0x23b3f8`; the Ghidra dump was session-local and is gone, so the conflict is recorded, not
+  re-adjudicated.
+- §2's module figures (~7,489 definitions; chunk 496 = 4,354; 531 = 1,369) are superseded by
+  docs 28/29/35: 496 = one 647 KB lazy module with ~107 nested vendor entries; 531 = 215 modules
+  (Red5 SDK); doc 06 Round 22 retired the "~7,489 modules" figure as a regex artifact.

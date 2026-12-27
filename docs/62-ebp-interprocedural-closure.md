@@ -20,7 +20,7 @@ window size — masquerading as "wrapper/interprocedural" cases in docs 59–60.
 `nvcuda32` 3 + `nvopencl32` 3 (esp-frame — resolved by doc 51's BFS for the TdrLevel triplets;
 ebp tracker correctly abstains), `nvd3dum` 3, `opencl32` 2 (long-range tainted).
 
-Same fix applied to the x64 offset tracker: **no change** (143 MATCH stands) — x64's
+Same fix applied to the x64 offset tracker: **no change** (99 MATCH stands — verification-round correction: 143 was doc 50's stale all-arch total; doc 51's x64 offset tracker is 99/1/114) — x64's
 unresolved are the r11-frame/entry-anchor classes of doc 57, not decimal-immediates.
 ARM64 patterns already accepted `\d+` — unaffected. The bug class was x86-only in practice.
 

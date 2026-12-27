@@ -37,3 +37,7 @@ are superseded.
   `[x8, #imm]` regex despite loading `ldr x11,[x8,#8]` from `0xae5000` — resolved by hand above
   (`.data 0xae5008` → `0x3a5f78`).
 - Body sizes were not re-measured with the corrected mapping.
+## Verification-round note (2026-12-27)
+- §2's "those 2 exports really do use `adrp #0xae5000` — but so do 396 others": the 396 use
+  `adrp #0xae4000` + `add #0x220`; what they share with the 2 is that their *slot addresses* land
+  on the 0xae5000 page once the shift is applied (span `0xae4228…0xae5d80`, §1).

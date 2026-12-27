@@ -784,3 +784,14 @@ Two facts fall out of the build, both new to the docs:
   surface our user-mode census never covered. Corroborates our independent NvlEscapeHeader /
   0x08DE0008 findings (docs 37/55). Cleanroom boundary stated: no third-party spec adopted,
   no address transfer (different binaries). Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 67 additions (this pass):** new `docs/74-display-settings-census.md` — applied
+  Orbmu2k's methodology to our own ARM64 621.47 nvlddmkm.sys. Key structural finding: the
+  driver has ~30 sections (.text/_DDTEXT/_KTEXT/PAGE_*); settings code is spread across paged
+  display sections, so single-section scans found nothing (text: 0 hits, _DDTEXT: 2 unrelated,
+  all-code: 117 _DDRDATA refs). Enumerated **98 distinct kernel-registry setting names** (95 new
+  beyond Orbmu2k's VRR list, 3 exact corroborations: vblCooldownTimeMs/disableOSVRR/
+  enableVrrFlipMetering), spanning power-gating/HDR-color/MPO/PSR/VR-Mosaic/medical policy.
+  Coverage extension: the kernel Zw* settings surface of nvlddmkm.sys (name-level), which our
+  user-mode census never covered. Honest limits: not a Linux perf lever; the single 248-entry
+  table builder + reader loop not isolated (refs distributed across paged sections); per-entry
+  {dest,default} offsets not extracted. Doc 06 §6: 32 ✅ / 0 ⚠️.
